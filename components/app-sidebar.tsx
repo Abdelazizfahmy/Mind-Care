@@ -1,13 +1,18 @@
+'use client'
+
 import { Suspense } from 'react'
 import Link from 'next/link'
+import { User } from '@supabase/supabase-js'
 
 import { Plus } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/lib/contexts/language-context'
 
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -19,14 +24,22 @@ import {
 import { ChatHistorySection } from './sidebar/chat-history-section'
 import { ChatHistorySkeleton } from './sidebar/chat-history-skeleton'
 import { IconLogo } from './ui/icons'
+import UserMenu from './user-menu'
 
-export default function AppSidebar() {
+interface AppSidebarProps {
+  user: User | null
+  dbRole?: string
+}
+
+export default function AppSidebar({ user, dbRole = 'user' }: AppSidebarProps) {
+  const { t, isRTL } = useLanguage()
+
   return (
-    <Sidebar side="left" variant="sidebar" collapsible="offcanvas">
+    <Sidebar side={isRTL ? 'right' : 'left'} variant="sidebar" collapsible="offcanvas">
       <SidebarHeader className="flex flex-row justify-between items-center">
         <Link href="/" className="flex items-center gap-2 px-2 py-3">
           <IconLogo className={cn('size-5')} />
-          <span className="font-semibold text-sm">Morphic</span>
+          <span className="font-semibold text-sm">{t('appName')}</span>
         </Link>
         <SidebarTrigger />
       </SidebarHeader>
@@ -36,7 +49,7 @@ export default function AppSidebar() {
             <SidebarMenuButton asChild>
               <Link href="/" className="flex items-center gap-2">
                 <Plus className="size-4" />
-                <span>New</span>
+                <span>{t('newChat')}</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -47,6 +60,9 @@ export default function AppSidebar() {
           </Suspense>
         </div>
       </SidebarContent>
+      <SidebarFooter className="border-t border-sidebar-border px-2 py-2">
+        {user && <UserMenu user={user} dbRole={dbRole} type="sidebar" />}
+      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   )

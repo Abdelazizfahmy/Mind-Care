@@ -2,8 +2,10 @@
 import { UploadCloud } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/lib/contexts/language-context'
 
 export function DragOverlay({ visible }: { visible: boolean }) {
+  const { t } = useLanguage()
   return (
     <div
       className={cn(
@@ -13,7 +15,7 @@ export function DragOverlay({ visible }: { visible: boolean }) {
     >
       <div className="text-center text-muted-foreground">
         <UploadCloud className="mx-auto mb-4 size-10" />
-        <p className="text-lg font-semibold">Drop files here</p>
+        <p className="text-lg font-semibold">{t('dropFilesHere')}</p>
       </div>
     </div>
   )

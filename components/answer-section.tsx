@@ -70,8 +70,6 @@ export function AnswerSection({
           <MessageActions
             message={content} // Provide original message; copy path remaps citations
             messageId={messageId}
-            traceId={metadata?.traceId}
-            feedbackScore={metadata?.feedbackScore}
             chatId={chatId}
             enableShare={enableShare}
             reload={handleReload}

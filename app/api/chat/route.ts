@@ -121,6 +121,18 @@ export async function POST(req: Request) {
       `createChatStreamResponse - Start: model=${selectedModel.providerId}:${selectedModel.id}, searchMode=${searchMode}`
     )
 
+    let userProfile = null
+    let personalityProfile = null
+    if (userId && userId !== 'anonymous-user' && userId !== 'anonymous') {
+      try {
+        const { getUserProfile, getPersonalityProfile } = await import('@/lib/db/profile-actions')
+        userProfile = await getUserProfile(userId)
+        personalityProfile = await getPersonalityProfile(userId)
+      } catch (error) {
+        console.error('Failed to load user profile in chat api:', error)
+      }
+    }
+
     const response = isGuest
       ? await createEphemeralChatStreamResponse({
           messages: Array.isArray(messages) ? messages : [],
@@ -138,7 +150,9 @@ export async function POST(req: Request) {
           messageId,
           abortSignal,
           isNewChat,
-          searchMode
+          searchMode,
+          userProfile,
+          personalityProfile
         })
 
     perfTime('createChatStreamResponse resolved', streamStart)

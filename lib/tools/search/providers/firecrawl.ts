@@ -18,7 +18,8 @@ export class FirecrawlSearchProvider extends BaseSearchProvider {
     const apiKey = process.env.FIRECRAWL_API_KEY
     this.validateApiKey(apiKey, 'FIRECRAWL')
 
-    const firecrawl = new FirecrawlClient(apiKey)
+    const baseUrl = process.env.FIRECRAWL_BASE_URL
+    const firecrawl = new FirecrawlClient(apiKey, baseUrl)
 
     const sources: ('web' | 'news' | 'images')[] = ['web']
     if (searchDepth === 'advanced') {

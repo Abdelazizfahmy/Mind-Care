@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 
 import { useHasUser } from '@/lib/contexts/user-context'
+import { useLanguage } from '@/lib/contexts/language-context'
 import { cn } from '@/lib/utils'
 
 import { SidebarTrigger, useSidebar } from '@/components/ui/sidebar'
@@ -42,6 +43,7 @@ export function ChatArtifactContainer({
   children: React.ReactNode
 }) {
   const { state } = useArtifact()
+  const { isRTL } = useLanguage()
   const [containerElement, setContainerElement] =
     useState<HTMLDivElement | null>(null)
   const hasAppliedSavedWidthRef = useRef(false)
@@ -132,13 +134,13 @@ export function ChatArtifactContainer({
 
   return (
     <div className="flex-1 min-h-0 min-w-0 h-full flex">
-      <div className="absolute p-4 z-50 transition-opacity duration-1000">
+      <div className={cn("absolute p-4 z-50 transition-opacity duration-1000", isRTL ? "right-0" : "left-0")}>
         {hasUser && (!open || isMobileSidebar) && (
           <SidebarTrigger className="animate-fade-in" />
         )}
       </div>
 
-      {/* Desktop: Independent panels like morphic-studio */}
+      {/* Desktop: Independent panels like mindcare-studio */}
       <div
         ref={setContainerRef}
         className="hidden md:flex flex-1 min-w-0 overflow-hidden"

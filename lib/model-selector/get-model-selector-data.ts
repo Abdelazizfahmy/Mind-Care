@@ -19,6 +19,17 @@ function modelKey(model: Model): string {
 function pickFirstAvailableModel(
   modelsByProvider: Record<string, Model[]>
 ): Model | null {
+  const defaultProviderModels = modelsByProvider[DEFAULT_MODEL.provider]
+  const matchingDefaultModel = defaultProviderModels?.find(
+    model =>
+      model.providerId === DEFAULT_MODEL.providerId &&
+      model.id === DEFAULT_MODEL.id
+  )
+
+  if (matchingDefaultModel) {
+    return matchingDefaultModel
+  }
+
   const providers = Object.keys(modelsByProvider).sort((a, b) =>
     a.localeCompare(b)
   )
@@ -59,7 +70,7 @@ function resolveSelectedModelKey(
 }
 
 export async function getModelSelectorData(): Promise<ModelSelectorData> {
-  if (process.env.MORPHIC_CLOUD_DEPLOYMENT === 'true') {
+  if (process.env.MINDCARE_CLOUD_DEPLOYMENT === 'true') {
     return {
       enabled: false,
       modelsByProvider: {},

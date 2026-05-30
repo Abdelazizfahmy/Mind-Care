@@ -26,7 +26,7 @@ export const SEARCH_MODE_CONFIGS: SearchModeConfig[] = [
     label: 'Adaptive',
     description: 'Adaptive agentic search with intelligent query understanding',
     icon: IconLogoOutline,
-    color: 'text-violet-500'
+    color: 'text-emerald-500'
   }
 ]
 

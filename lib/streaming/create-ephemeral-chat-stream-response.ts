@@ -62,7 +62,8 @@ export async function createEphemeralChatStreamResponse(
   }
 
   try {
-    const isOpenAI = `${model.providerId}:${model.id}`.startsWith('openai:')
+    const modelId = `${model.providerId}:${model.id}`
+    const isOpenAI = modelId.startsWith('openai:') || modelId.startsWith('openai-compatible:')
     const messagesWithoutSpec = stripSpecFromMessages(messages)
     const messagesToConvert = isOpenAI
       ? stripReasoningParts(messagesWithoutSpec)

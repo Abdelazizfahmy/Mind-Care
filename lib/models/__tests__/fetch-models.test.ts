@@ -143,6 +143,12 @@ describe('fetch-models', () => {
     const models = await fetchModels.fetchGatewayModels()
     expect(models).toEqual([
       {
+        id: 'google/gemini-2.0-flash',
+        name: 'Gemini 2.0 Flash',
+        provider: 'Gateway',
+        providerId: 'gateway'
+      },
+      {
         id: 'openai/gpt-5-mini',
         name: 'GPT-5 Mini',
         provider: 'Gateway',
@@ -151,7 +157,7 @@ describe('fetch-models', () => {
     ])
   })
 
-  it('filters google models to active gemini chat models', async () => {
+  it('keeps usable Gemini models from the Google models API', async () => {
     mockIsProviderEnabled.mockImplementation(
       providerId => providerId === 'google'
     )
@@ -181,6 +187,16 @@ describe('fetch-models', () => {
             name: 'models/gemini-2.0-flash',
             displayName: 'Gemini 2.0 Flash',
             supportedGenerationMethods: ['generateContent']
+          },
+          {
+            name: 'models/text-embedding-004',
+            displayName: 'Text Embedding 004',
+            supportedGenerationMethods: ['embedContent']
+          },
+          {
+            name: 'models/gemini-2.0-flash-live-001',
+            displayName: 'Gemini 2.0 Flash Live',
+            supportedGenerationMethods: ['generateContent']
           }
         ]
       })
@@ -188,7 +204,12 @@ describe('fetch-models', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     const models = await fetchModels.fetchGoogleModels()
-    expect(models.map(model => model.id)).toEqual(['gemini-2.5-pro'])
+    expect(models.map(model => model.id)).toEqual([
+      'gemini-2.0-flash',
+      'gemini-2.5-flash-image',
+      'gemini-2.5-pro',
+      'gemini-2.5-pro-preview-09-2025'
+    ])
   })
 
   it('adds think provider options for ollama thinking models', async () => {

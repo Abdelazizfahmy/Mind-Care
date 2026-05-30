@@ -3,8 +3,11 @@ import { stepCountIs, tool, ToolLoopAgent } from 'ai'
 import type { ResearcherTools } from '@/lib/types/agent'
 import { type Model } from '@/lib/types/models'
 
+import { crawlTool } from '../tools/crawl'
 import { fetchTool } from '../tools/fetch'
+import { mapTool } from '../tools/map'
 import { createQuestionTool } from '../tools/question'
+import { scrapeTool } from '../tools/scrape'
 import { createSearchTool } from '../tools/search'
 import { createTodoTools } from '../tools/todo'
 import { SearchMode } from '../types/search'
@@ -15,6 +18,12 @@ import {
   getAdaptiveModePrompt,
   QUICK_MODE_PROMPT
 } from './prompts/search-mode-prompts'
+import {
+  COACHING_ALGORITHM,
+  CRISIS_DATABASE,
+  CASE_INSTRUCTIONS,
+  CULTURAL_PERSONALIZATION
+} from './prompts/coaching-core'
 
 // Enhanced wrapper function with better type safety and streaming support
 function wrapSearchToolForQuickMode<
@@ -68,12 +77,16 @@ export function createResearcher({
   model,
   modelConfig,
   parentTraceId,
-  searchMode = 'adaptive'
+  searchMode = 'adaptive',
+  userProfile,
+  personalityProfile
 }: {
   model: string
   modelConfig?: Model
   parentTraceId?: string
   searchMode?: SearchMode
+  userProfile?: any
+  personalityProfile?: any
 }) {
   try {
     const currentDate = new Date().toLocaleString()
@@ -103,7 +116,7 @@ export function createResearcher({
       case 'adaptive':
       default:
         systemPrompt = getAdaptiveModePrompt()
-        activeToolsList = ['search', 'fetch', 'todoWrite']
+        activeToolsList = ['search', 'fetch', 'scrape', 'crawl', 'map', 'todoWrite']
         console.log(
           `[Researcher] Adaptive mode: maxSteps=50, tools=[${activeToolsList.join(', ')}]`
         )
@@ -116,14 +129,42 @@ export function createResearcher({
     const tools: ResearcherTools = {
       search: searchTool,
       fetch: fetchTool,
+      scrape: scrapeTool,
+      crawl: crawlTool,
+      map: mapTool,
       askQuestion: askQuestionTool,
       ...todoTools
     } as ResearcherTools
 
+    let userProfileContext = ''
+    if (userProfile || personalityProfile) {
+      userProfileContext = `\n=== USER PROFILE & PERSONALITY CONTEXT ===
+You are acting as a supportive life coach and positive psychology guide for this user. Under no circumstances should you provide clinical psychiatric diagnoses or claims of clinical therapy, but you should personalize your responses based on their background:
+`
+      if (userProfile) {
+        userProfileContext += `- Age Group: ${userProfile.ageGroup || 'Unknown'}
+- Location: ${userProfile.city || 'Unknown'}, ${userProfile.country || 'Unknown'}
+- Interests: ${userProfile.interests ? JSON.stringify(userProfile.interests) : '[]'}
+- Focus Areas: ${userProfile.focusAreas ? JSON.stringify(userProfile.focusAreas) : '[]'}
+- Hobbies: ${userProfile.hobbies ? JSON.stringify(userProfile.hobbies) : '[]'}
+- Location Permission: ${userProfile.locationPermission ? 'Granted' : 'Denied'}
+`
+
+      }
+      if (personalityProfile) {
+        userProfileContext += `- User Strengths: ${personalityProfile.strengths || 'Not analyzed yet'}
+- User Weaknesses: ${personalityProfile.weaknesses || 'Not analyzed yet'}
+- User Secret Powers: ${personalityProfile.secretPowers || 'Not analyzed yet'}
+- Active Coaching Notes: ${personalityProfile.notes || 'No notes yet'}
+`
+      }
+      userProfileContext += `==========================================\n`
+    }
+
     // Create ToolLoopAgent with all configuration
     const agent = new ToolLoopAgent({
       model: getModel(model),
-      instructions: `${systemPrompt}\nCurrent date and time: ${currentDate}`,
+      instructions: `${systemPrompt}\n${COACHING_ALGORITHM}\n${CASE_INSTRUCTIONS}\n${CRISIS_DATABASE}\n${CULTURAL_PERSONALIZATION}\n${userProfileContext}\nCurrent date and time: ${currentDate}`,
       tools,
       activeTools: activeToolsList,
       stopWhen: stepCountIs(maxSteps),

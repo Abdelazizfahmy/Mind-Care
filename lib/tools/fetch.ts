@@ -1,26 +1,25 @@
 import { tool, UIToolInvocation } from 'ai'
 
+import { FirecrawlClient } from '@/lib/firecrawl'
 import { fetchSchema } from '@/lib/schema/fetch'
 import { SearchResults as SearchResultsType } from '@/lib/types'
 
 const CONTENT_CHARACTER_LIMIT = 50000
 const TITLE_CHARACTER_LIMIT = 100
 
-async function fetchRegularData(url: string): Promise<SearchResultsType> {
-  try {
-    const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 10000) // 10 second timeout
+export async function fetchRegularData(url: string): Promise<SearchResultsType> {
+  const controller = new AbortController()
+  const timeoutId = setTimeout(() => controller.abort(), 10000) // 10 second timeout
 
+  try {
     const response = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; Morphic/1.0)',
+        'User-Agent': 'Mozilla/5.0 (compatible; Mind Care/1.0)',
         Accept:
           'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
       }
     })
-
-    clearTimeout(timeoutId)
 
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}: ${response.statusText}`)
@@ -84,13 +83,19 @@ async function fetchRegularData(url: string): Promise<SearchResultsType> {
     }
     console.error('Fetch error:', error)
     throw error instanceof Error ? error : new Error('Unknown fetch error')
+  } finally {
+    clearTimeout(timeoutId)
   }
 }
 
 async function fetchJinaReaderData(url: string): Promise<SearchResultsType> {
+  const controller = new AbortController()
+  const timeoutId = setTimeout(() => controller.abort(), 15000) // 15 second timeout
+
   try {
     const response = await fetch(`https://r.jina.ai/${url}`, {
       method: 'GET',
+      signal: controller.signal,
       headers: {
         Accept: 'application/json',
         'X-With-Generated-Alt': 'true'
@@ -115,16 +120,25 @@ async function fetchJinaReaderData(url: string): Promise<SearchResultsType> {
       images: []
     }
   } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError') {
+      throw new Error('Jina Reader request timeout after 15 seconds')
+    }
     console.error('API Error:', error)
     throw error instanceof Error ? error : new Error('Jina Reader API failed')
+  } finally {
+    clearTimeout(timeoutId)
   }
 }
 
 async function fetchTavilyExtractData(url: string): Promise<SearchResultsType> {
+  const controller = new AbortController()
+  const timeoutId = setTimeout(() => controller.abort(), 15000) // 15 second timeout
+
   try {
     const apiKey = process.env.TAVILY_API_KEY
     const response = await fetch('https://api.tavily.com/extract', {
       method: 'POST',
+      signal: controller.signal,
       headers: {
         'Content-Type': 'application/json'
       },
@@ -150,10 +164,54 @@ async function fetchTavilyExtractData(url: string): Promise<SearchResultsType> {
       images: []
     }
   } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError') {
+      throw new Error('Tavily extract request timeout after 15 seconds')
+    }
     console.error('API Error:', error)
     throw error instanceof Error
       ? error
       : new Error('Content extraction service failed')
+  } finally {
+    clearTimeout(timeoutId)
+  }
+}
+
+async function fetchFirecrawlScrapeData(
+  url: string
+): Promise<SearchResultsType> {
+  const apiKey = process.env.FIRECRAWL_API_KEY
+  const baseUrl = process.env.FIRECRAWL_BASE_URL
+
+  if (!apiKey || !baseUrl) {
+    throw new Error('Firecrawl not configured for scraping')
+  }
+
+  const firecrawl = new FirecrawlClient(apiKey, baseUrl)
+  const response = await firecrawl.scrape({
+    url,
+    formats: ['markdown'],
+    onlyMainContent: true
+  })
+
+  if (!response.success || !response.data.markdown) {
+    throw new Error('Firecrawl scrape returned no content')
+  }
+
+  const content = response.data.markdown.slice(0, CONTENT_CHARACTER_LIMIT)
+  const title =
+    response.data.metadata?.title ||
+    content.slice(0, TITLE_CHARACTER_LIMIT)
+
+  return {
+    results: [
+      {
+        title,
+        content,
+        url: response.data.metadata?.sourceURL || url
+      }
+    ],
+    query: '',
+    images: []
   }
 }
 
@@ -174,12 +232,27 @@ export const fetchTool = tool({
       // Use regular fetch for direct HTML retrieval
       results = await fetchRegularData(url)
     } else {
-      // Use API-based extraction (Jina or Tavily)
-      const useJina = process.env.JINA_API_KEY
-      if (useJina) {
-        results = await fetchJinaReaderData(url)
+      // Use API-based extraction: Firecrawl (free local) → Jina → Tavily
+      if (process.env.FIRECRAWL_BASE_URL && process.env.FIRECRAWL_API_KEY) {
+        try {
+          results = await fetchFirecrawlScrapeData(url)
+        } catch (fcError) {
+          console.warn('Firecrawl scrape fallback failed, trying alternatives:', fcError)
+          // Fall through to Jina/Tavily
+          const useJina = process.env.JINA_API_KEY
+          if (useJina) {
+            results = await fetchJinaReaderData(url)
+          } else {
+            results = await fetchTavilyExtractData(url)
+          }
+        }
       } else {
-        results = await fetchTavilyExtractData(url)
+        const useJina = process.env.JINA_API_KEY
+        if (useJina) {
+          results = await fetchJinaReaderData(url)
+        } else {
+          results = await fetchTavilyExtractData(url)
+        }
       }
     }
 

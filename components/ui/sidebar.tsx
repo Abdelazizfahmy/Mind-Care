@@ -4,9 +4,10 @@ import * as React from 'react'
 
 import { Slot } from '@radix-ui/react-slot'
 import { cva, VariantProps } from 'class-variance-authority'
-import { PanelLeft } from 'lucide-react'
+import { PanelLeft, PanelRight } from 'lucide-react'
 
 import { cn } from '@/lib/utils/index'
+import { useLanguage } from '@/lib/contexts/language-context'
 
 import { useIsMobile } from '@/hooks/use-mobile'
 
@@ -287,6 +288,7 @@ const SidebarTrigger = React.forwardRef<
   React.ComponentProps<typeof Button>
 >(({ className, onClick, ...props }, ref) => {
   const { toggleSidebar } = useSidebar()
+  const { isRTL } = useLanguage()
 
   return (
     <Button
@@ -301,8 +303,8 @@ const SidebarTrigger = React.forwardRef<
       }}
       {...props}
     >
-      <PanelLeft size={18} />
-      <span className="sr-only">Toggle Sidebar</span>
+      {isRTL ? <PanelRight size={18} /> : <PanelLeft size={18} />}
+      <span className="sr-only">{isRTL ? 'تبديل الشريط الجانبي' : 'Toggle Sidebar'}</span>
     </Button>
   )
 })
@@ -313,15 +315,16 @@ const SidebarRail = React.forwardRef<
   React.ComponentProps<'button'>
 >(({ className, ...props }, ref) => {
   const { toggleSidebar } = useSidebar()
+  const { isRTL } = useLanguage()
 
   return (
     <button
       ref={ref}
       data-sidebar="rail"
-      aria-label="Toggle Sidebar"
+      aria-label={isRTL ? 'تبديل الشريط الجانبي' : 'Toggle Sidebar'}
       tabIndex={-1}
       onClick={toggleSidebar}
-      title="Toggle Sidebar"
+      title={isRTL ? 'تبديل الشريط الجانبي' : 'Toggle Sidebar'}
       className={cn(
         'absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] hover:after:bg-sidebar-border group-data-[side=left]:-right-4 group-data-[side=right]:left-0 sm:flex',
         'in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize',

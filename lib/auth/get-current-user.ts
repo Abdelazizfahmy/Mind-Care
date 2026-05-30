@@ -1,12 +1,10 @@
+import { hasSupabaseServerConfig } from '@/lib/supabase/env'
 import { createClient } from '@/lib/supabase/server'
 import { perfLog } from '@/lib/utils/perf-logging'
 import { incrementAuthCallCount } from '@/lib/utils/perf-tracking'
 
 export async function getCurrentUser() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
-  if (!supabaseUrl || !supabaseAnonKey) {
+  if (!hasSupabaseServerConfig()) {
     return null // Supabase is not configured
   }
 
@@ -21,10 +19,10 @@ export async function getCurrentUserId() {
 
   // Skip authentication mode (for personal Docker deployments)
   if (process.env.ENABLE_AUTH === 'false') {
-    // Guard: Prevent disabling auth in Morphic Cloud deployments
-    if (process.env.MORPHIC_CLOUD_DEPLOYMENT === 'true') {
+    // Guard: Prevent disabling auth in Mind Care Cloud deployments
+    if (process.env.MINDCARE_CLOUD_DEPLOYMENT === 'true') {
       throw new Error(
-        'ENABLE_AUTH=false is not allowed in MORPHIC_CLOUD_DEPLOYMENT'
+        'ENABLE_AUTH=false is not allowed in MINDCARE_CLOUD_DEPLOYMENT'
       )
     }
 

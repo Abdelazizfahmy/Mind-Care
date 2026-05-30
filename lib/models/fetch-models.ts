@@ -7,7 +7,6 @@ export type ModelsByProvider = Record<string, Model[]>
 
 const MODEL_CACHE_TTL_MS = 2 * 60 * 1000
 const DATE_SNAPSHOT_SUFFIX_REGEX = /-\d{4}-\d{2}-\d{2}$/
-const GOOGLE_PREVIEW_SNAPSHOT_REGEX = /preview-\d{2}-\d{2,4}$/i
 const OPENAI_ALLOWED_PREFIXES = ['gpt-5', 'o1', 'o3', 'o4']
 const OPENAI_EXCLUDED_KEYWORDS = [
   'embed',
@@ -33,8 +32,7 @@ const ANTHROPIC_ALLOWED_PREFIXES = [
   'claude-sonnet-4',
   'claude-haiku-4'
 ]
-const GOOGLE_ALLOWED_PREFIXES = ['gemini-2.5', 'gemini-3']
-const GOOGLE_EXCLUDED_KEYWORDS = ['image', 'live', 'native-audio', 'embedding']
+const GOOGLE_EXCLUDED_KEYWORDS = ['live', 'native-audio', 'embedding']
 
 let modelsCache:
   | {
@@ -102,15 +100,7 @@ function passesAnthropicFilters(id: string): boolean {
 }
 
 function passesGoogleFilters(id: string): boolean {
-  if (hasDateSnapshotSuffix(id)) {
-    return false
-  }
-
-  if (GOOGLE_PREVIEW_SNAPSHOT_REGEX.test(id)) {
-    return false
-  }
-
-  if (!GOOGLE_ALLOWED_PREFIXES.some(prefix => id.startsWith(prefix))) {
+  if (!id.startsWith('gemini-')) {
     return false
   }
 
@@ -379,6 +369,36 @@ export async function fetchGatewayModels(): Promise<Model[]> {
   }
 }
 
+export async function fetchOpenAICompatibleModels(): Promise<Model[]> {
+  if (!isProviderEnabled('openai-compatible')) {
+    return []
+  }
+
+  try {
+    const json = await fetchJson(`${process.env.OPENAI_COMPATIBLE_API_BASE_URL}/models`, {
+      Authorization: `Bearer ${process.env.OPENAI_COMPATIBLE_API_KEY}`
+    })
+
+    const data = Array.isArray(json?.data) ? json.data : []
+    return sortModels(
+      dedupeModels(
+        data
+          .map(item => String(item?.id ?? ''))
+          .filter(Boolean)
+          .map(id => ({
+            id,
+            name: id,
+            provider: 'OpenAI Compatible',
+            providerId: 'openai-compatible'
+          }))
+      )
+    )
+  } catch (error) {
+    console.warn('[ModelFetch] Failed to fetch OpenAI Compatible models:', error)
+    return []
+  }
+}
+
 export async function fetchAvailableModels(options?: {
   forceRefresh?: boolean
 }): Promise<ModelsByProvider> {
@@ -389,16 +409,24 @@ export async function fetchAvailableModels(options?: {
     return modelsCache.value
   }
 
-  const [openai, anthropic, google, ollama, gateway] = await Promise.all([
+  const [ollama, openaiCompatible, openai, anthropic, google, gateway] = await Promise.all([
+    fetchOllamaModels(),
+    fetchOpenAICompatibleModels(),
     fetchOpenAIModels(),
     fetchAnthropicModels(),
     fetchGoogleModels(),
-    fetchOllamaModels(),
     fetchGatewayModels()
   ])
 
   const grouped = groupByProvider(
-    dedupeModels([...openai, ...anthropic, ...google, ...ollama, ...gateway])
+    dedupeModels([
+      ...ollama,
+      ...openaiCompatible,
+      ...openai,
+      ...anthropic,
+      ...google,
+      ...gateway
+    ])
   )
 
   // Keep stable ordering for each provider list.

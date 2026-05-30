@@ -1,4 +1,4 @@
-import { generateText } from 'ai'
+import { streamText } from 'ai'
 
 import { getModel } from '../utils/registry'
 import { isTracingEnabled } from '../utils/telemetry'
@@ -28,7 +28,7 @@ export async function generateChatTitle({
   try {
     const systemPrompt = `System: You are an AI assistant specialized in creating very short, concise, and informative titles for chat conversations based on the user's first message. The title should ideally be 3-5 words long, and no more than 10 words. Only output the title itself, with no prefixes, labels, or quotation marks.`
 
-    const { text: generatedTitle } = await generateText({
+    const { textStream } = streamText({
       model: getModel(modelId),
       system: systemPrompt,
       prompt: userMessageContent,
@@ -47,6 +47,11 @@ export async function generateChatTitle({
         }
       }
     })
+
+    let generatedTitle = ''
+    for await (const chunk of textStream) {
+      generatedTitle += chunk
+    }
 
     const cleanedTitle = generatedTitle.trim()
 

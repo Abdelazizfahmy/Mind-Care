@@ -1,0 +1,11 @@
+# Supabase
+.branches
+.temp
+
+# dotenvx
+.env.keys
+.env.local
+.env.*.local
+volumes/db/data/
+volumes/storage/*
+!volumes/storage/.gitkeep

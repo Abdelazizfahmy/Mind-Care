@@ -12,6 +12,7 @@ import {
   setCookie,
   subscribeToCookieChange
 } from '@/lib/utils/cookies'
+import { useLanguage } from '@/lib/contexts/language-context'
 
 import { Button } from './ui/button'
 import {
@@ -23,6 +24,7 @@ import {
 import { HoverCard, HoverCardContent, HoverCardTrigger } from './ui/hover-card'
 
 export function SearchModeSelector() {
+  const { t } = useLanguage()
   const value = useSyncExternalStore(
     subscribeToCookieChange,
     () => {
@@ -65,6 +67,16 @@ export function SearchModeSelector() {
   )
   const modeCount = SEARCH_MODE_CONFIGS.length
 
+  const getModeLabel = (mode?: SearchMode) => {
+    if (mode === 'adaptive') return t('adaptiveSearchMode')
+    return t('quickSearchMode')
+  }
+
+  const getModeDesc = (mode?: SearchMode) => {
+    if (mode === 'adaptive') return t('adaptiveSearchDesc')
+    return t('quickSearchDesc')
+  }
+
   return (
     <>
       {/* Mobile Dropdown */}
@@ -84,7 +96,7 @@ export function SearchModeSelector() {
                   )}
                 />
               )}
-              <span className="text-xs font-medium">{selectedMode?.label}</span>
+              <span className="text-xs font-medium">{getModeLabel(selectedMode?.value)}</span>
               <ChevronDown
                 className={cn(
                   'size-3 ml-0.5 opacity-50 transition-transform duration-200',
@@ -110,11 +122,11 @@ export function SearchModeSelector() {
                     <ModeIcon
                       className={cn('size-4 transition-colors', config.color)}
                     />
-                    <span className="text-sm font-medium">{config.label}</span>
+                    <span className="text-sm font-medium">{getModeLabel(config.value)}</span>
                   </div>
                   <div className="flex flex-col gap-0.5 ml-6">
                     <span className="text-xs text-muted-foreground">
-                      {config.description}
+                      {getModeDesc(config.value)}
                     </span>
                   </div>
                 </DropdownMenuItem>
@@ -164,7 +176,7 @@ export function SearchModeSelector() {
                           ? 'text-foreground'
                           : 'text-muted-foreground hover:text-foreground/80'
                       )}
-                      aria-label={`${config.label} mode`}
+                      aria-label={getModeLabel(config.value)}
                       aria-pressed={isSelected}
                     >
                       <Icon
@@ -185,11 +197,11 @@ export function SearchModeSelector() {
                       <div className="flex items-center gap-2">
                         <Icon className={cn('size-5', config.color)} />
                         <h4 className="text-sm font-semibold">
-                          {config.label}
+                          {getModeLabel(config.value)}
                         </h4>
                       </div>
                       <p className="text-xs text-muted-foreground leading-tight">
-                        {config.description}
+                        {getModeDesc(config.value)}
                       </p>
                     </div>
                   </HoverCardContent>

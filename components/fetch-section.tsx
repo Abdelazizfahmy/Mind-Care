@@ -31,7 +31,9 @@ export function FetchSection({
   const url = tool.input?.url
   const isLoading = status === 'submitted' || status === 'streaming'
   const isToolLoading =
-    tool.state === 'input-streaming' || tool.state === 'input-available'
+    tool.state === 'input-streaming' ||
+    tool.state === 'input-available' ||
+    (tool.state === 'output-available' && tool.output?.state === 'fetching')
 
   // Handle streaming output states
   const output = tool.state === 'output-available' ? tool.output : undefined

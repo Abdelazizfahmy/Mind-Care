@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import { toast } from 'sonner'
 
 import { Chat as DBChat } from '@/lib/db/schema'
+import { useLanguage } from '@/lib/contexts/language-context'
 
 import {
   SidebarGroup,
@@ -22,6 +23,7 @@ interface ChatPageResponse {
 }
 
 export function ChatHistoryClient() {
+  const { t, language } = useLanguage()
   const [chats, setChats] = useState<DBChat[]>([])
   const [nextOffset, setNextOffset] = useState<number | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -42,12 +44,12 @@ export function ChatHistoryClient() {
       setNextOffset(newNextOffset)
     } catch (error) {
       console.error('Failed to load initial chats:', error)
-      toast.error('Failed to load chat history.')
+      toast.error(language === 'ar' ? 'فشل تحميل سجل المحادثات.' : 'Failed to load chat history.')
       setNextOffset(null)
     } finally {
       setIsLoading(false)
     }
-  }, [])
+  }, [language])
 
   useEffect(() => {
     fetchInitialChats()
@@ -81,12 +83,12 @@ export function ChatHistoryClient() {
       setNextOffset(newNextOffset)
     } catch (error) {
       console.error('Failed to load more chats:', error)
-      toast.error('Failed to load more chat history.')
+      toast.error(language === 'ar' ? 'فشل تحميل المزيد من سجل المحادثات.' : 'Failed to load more chat history.')
       setNextOffset(null)
     } finally {
       setIsLoading(false)
     }
-  }, [nextOffset, isLoading])
+  }, [nextOffset, isLoading, language])
 
   useEffect(() => {
     const observerRefValue = loadMoreRef.current
@@ -116,14 +118,14 @@ export function ChatHistoryClient() {
     <div className="flex flex-col flex-1 h-full">
       <SidebarGroup>
         <div className="flex items-center justify-between w-full">
-          <SidebarGroupLabel className="p-0">History</SidebarGroupLabel>
+          <SidebarGroupLabel className="p-0">{t('history')}</SidebarGroupLabel>
           <ClearHistoryAction empty={isHistoryEmpty} />
         </div>
       </SidebarGroup>
       <div className="flex-1 overflow-y-auto mb-2 relative">
         {isHistoryEmpty && !isPending ? (
           <div className="px-2 text-foreground/30 text-sm text-center py-4">
-            No search history
+            {t('historyEmpty')}
           </div>
         ) : (
           <SidebarMenu>

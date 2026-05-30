@@ -1,0 +1,57 @@
+use_default_settings: true
+
+server:
+  secret_key: "s3cr3t_k3y_f0r_l0c4l_d3v_searxng_2025"
+  limiter: false
+  image_proxy: true
+
+search:
+  formats:
+    - html
+    - json
+
+engines:
+  - name: ahmia
+    engine: ahmia
+    disabled: true
+
+  - name: torch
+    engine: torch
+    disabled: true
+
+  - name: radio browser
+    engine: radio_browser
+    disabled: true
+
+  - name: wikidata
+    engine: wikidata
+    disabled: true
+
+  - name: unsplash
+    engine: unsplash
+    disabled: true
+
+  - name: brave
+    engine: brave
+    disabled: true
+
+  - name: google images
+    engine: google_images
+    disabled: true
+
+  - name: arxiv
+    engine: arxiv
+    disabled: true
+
+  - name: duckduckgo
+    engine: duckduckgo
+    disabled: false
+
+  - name: wikipedia
+    engine: wikipedia
+    disabled: false
+
+  - name: qwant
+    engine: qwant
+    disabled: false
+

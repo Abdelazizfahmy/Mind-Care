@@ -1,75 +1,301 @@
-# Docker Compose configuration for the morphic-stack development environment
+name: mindcare-webapp
 
-name: morphic-stack
+x-docker-env: &docker-env
+  - .env.docker
+
 services:
-  morphic:
-    image: ghcr.io/${GITHUB_REPOSITORY:-your-username/morphic}:latest
-    command: npx next start -H 0.0.0.0
+  mindcare:
+    image: mindcare-webapp:local
+    container_name: mindcare-webapp
     build:
       context: .
       dockerfile: Dockerfile
-      cache_from:
-        - morphic:builder
-        - morphic:latest
-    env_file: .env.local # Load environment variables
-    environment:
-      # Database connection for Docker Compose (override any cloud DB from .env.local)
-      DATABASE_URL: postgresql://${POSTGRES_USER:-morphic}:${POSTGRES_PASSWORD:-morphic}@postgres:5432/${POSTGRES_DB:-morphic}
-      DATABASE_RESTRICTED_URL: postgresql://${POSTGRES_USER:-morphic}:${POSTGRES_PASSWORD:-morphic}@postgres:5432/${POSTGRES_DB:-morphic}
-      DATABASE_SSL_DISABLED: 'true' # Disable SSL for local Docker PostgreSQL
-      # Authentication settings (default: disabled for personal Docker use)
-      ENABLE_AUTH: ${ENABLE_AUTH:-false}
-      ANONYMOUS_USER_ID: ${ANONYMOUS_USER_ID:-docker-anonymous}
-      MORPHIC_CLOUD_DEPLOYMENT: 'false'
-      # Docker-internal service URLs
-      LOCAL_REDIS_URL: ${LOCAL_REDIS_URL:-redis://redis:6379}
-      SEARCH_API: ${SEARCH_API:-searxng}
-      SEARXNG_API_URL: ${SEARXNG_API_URL:-http://searxng:8080}
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: http://localhost:8000
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzY0NjA2NDMxLCJleHAiOjIwNzk5NjY0MzF9.aA7s8yNgxw7uj_VQkjYAKhFOWX9BzndGol5TLT7ToGo
+    env_file: *docker-env
     ports:
-      - '3000:3000' # Maps port 3000 on the host to port 3000 in the container.
+      - '3100:3000'
+    networks:
+      - mindcare-network
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
     depends_on:
-      postgres:
+      mindcare-redis:
         condition: service_healthy
-      redis:
-        condition: service_started
+      supabase-db:
+        condition: service_healthy
+      supabase-kong:
+        condition: service_healthy
       searxng:
         condition: service_started
+    restart: unless-stopped
 
-  postgres:
-    image: postgres:17-alpine
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-morphic}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-morphic}
-      POSTGRES_DB: ${POSTGRES_DB:-morphic}
+  mindcare-redis:
+    image: redis:alpine
+    container_name: mindcare-redis
+    command: redis-server --appendonly yes
     ports:
-      - '${POSTGRES_PORT:-5432}:5432'
+      - '6380:6379'
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - redis_data:/data
+    networks:
+      - mindcare-network
+    restart: unless-stopped
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-morphic}']
+      test: ['CMD', 'redis-cli', 'ping']
       interval: 10s
       timeout: 5s
       retries: 5
 
-  redis:
-    image: redis:alpine
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: supabase-mailpit
     ports:
-      - '6379:6379'
-    volumes:
-      - redis_data:/data
-    command: redis-server --appendonly yes
+      - '54324:8025'
+    networks:
+      - mindcare-network
+    restart: unless-stopped
 
-  searxng:
-    image: searxng/searxng
+  supabase-db:
+    image: supabase/postgres:15.8.1.085
+    container_name: supabase-db
+    env_file: *docker-env
     ports:
-      - '${SEARXNG_PORT:-8080}:8080'
-    env_file: .env.local # can remove if you want to use env variables or in settings.yml
+      - '5433:5432'
     volumes:
-      - ./searxng-limiter.toml:/etc/searxng/limiter.toml
-      - ./searxng-settings.yml:/etc/searxng/settings.yml
-      - searxng_data:/data
+      - ./supabase/volumes/db/roles.sql:/docker-entrypoint-initdb.d/migrations/00-roles.sql:ro
+      - ./supabase/volumes/db/jwt.sql:/docker-entrypoint-initdb.d/migrations/01-jwt.sql:ro
+      - ./supabase/volumes/db/_supabase.sql:/docker-entrypoint-initdb.d/migrations/97-_supabase.sql:ro
+      - ./supabase/volumes/db/webhooks.sql:/docker-entrypoint-initdb.d/migrations/98-webhooks.sql:ro
+      - ./supabase/volumes/db/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql:ro
+      - ./supabase/volumes/db/logs.sql:/docker-entrypoint-initdb.d/migrations/99-logs.sql:ro
+      - ./supabase/volumes/db/pooler.sql:/docker-entrypoint-initdb.d/migrations/99-pooler.sql:ro
+      - ./supabase/volumes/db/data:/var/lib/postgresql/data
+    command:
+      [
+        'postgres',
+        '-c',
+        'config_file=/etc/postgresql/postgresql.conf',
+        '-c',
+        'log_min_messages=fatal'
+      ]
+    networks:
+      - mindcare-network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U postgres -d postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  supabase-analytics:
+    image: supabase/logflare:1.26.13
+    container_name: supabase-analytics
+    env_file: *docker-env
+    networks:
+      - mindcare-network
+    restart: unless-stopped
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'curl', 'http://localhost:4000/health']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  supabase-kong:
+    image: kong:2.8.1
+    container_name: supabase-kong
+    env_file: *docker-env
+    ports:
+      - '80:8000'
+      - '8000:8000'
+      - '8443:8443'
+    volumes:
+      - ./supabase/volumes/api/kong.yml:/home/kong/temp.yml:ro
+    entrypoint:
+      [
+        'bash',
+        '-c',
+        'eval "echo \"$$(cat ~/temp.yml)\"" > ~/kong.yml && /docker-entrypoint.sh kong docker-start'
+      ]
+    depends_on:
+      supabase-analytics:
+        condition: service_healthy
+    networks:
+      - mindcare-network
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD-SHELL', 'kong health']
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  supabase-auth:
+    image: supabase/gotrue:v2.183.0
+    container_name: supabase-auth
+    env_file: *docker-env
+    depends_on:
+      mailpit:
+        condition: service_started
+      supabase-db:
+        condition: service_healthy
+      supabase-analytics:
+        condition: service_healthy
+    networks:
+      - mindcare-network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'wget',
+          '--no-verbose',
+          '--tries=1',
+          '--spider',
+          'http://localhost:9999/health'
+        ]
+      timeout: 5s
+      interval: 5s
+      retries: 3
+
+  supabase-rest:
+    image: postgrest/postgrest:v13.0.7
+    container_name: supabase-rest
+    env_file: *docker-env
+    command: ['postgrest']
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+      supabase-analytics:
+        condition: service_healthy
+    networks:
+      - mindcare-network
+    restart: unless-stopped
+
+  supabase-imgproxy:
+    image: darthsim/imgproxy:v3.8.0
+    container_name: supabase-imgproxy
+    env_file: *docker-env
+    volumes:
+      - ./supabase/volumes/storage:/var/lib/storage
+    networks:
+      - mindcare-network
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'imgproxy', 'health']
+      timeout: 5s
+      interval: 5s
+      retries: 3
+
+  supabase-storage:
+    image: supabase/storage-api:v1.32.0
+    container_name: supabase-storage
+    env_file: *docker-env
+    environment:
+      DATABASE_URL: postgres://supabase_storage_admin:SupabaseLocalDev2025!@supabase-db:5432/postgres
+    volumes:
+      - ./supabase/volumes/storage:/var/lib/storage
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+      supabase-rest:
+        condition: service_started
+      supabase-imgproxy:
+        condition: service_started
+    networks:
+      - mindcare-network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'wget',
+          '--no-verbose',
+          '--tries=1',
+          '--spider',
+          'http://127.0.0.1:5000/status'
+        ]
+      timeout: 5s
+      interval: 5s
+      retries: 3
+
+  supabase-meta:
+    image: supabase/postgres-meta:v0.93.1
+    container_name: supabase-meta
+    env_file: *docker-env
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+      supabase-analytics:
+        condition: service_healthy
+    networks:
+      - mindcare-network
+    restart: unless-stopped
+
+  supabase-edge-functions:
+    image: supabase/edge-runtime:v1.69.25
+    container_name: supabase-edge-functions
+    env_file: *docker-env
+    command: ['start', '--main-service', '/home/deno/functions/main']
+    volumes:
+      - ./supabase/volumes/functions:/home/deno/functions
+    depends_on:
+      supabase-analytics:
+        condition: service_healthy
+    networks:
+      - mindcare-network
+    restart: unless-stopped
+
+  supabase-studio:
+    image: supabase/studio:2025.11.26-sha-8f096b5
+    container_name: supabase-studio
+    env_file: *docker-env
+    environment:
+      POSTGRES_HOST: supabase-db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: postgres
+    ports:
+      - '3000:3000'
+    depends_on:
+      supabase-analytics:
+        condition: service_healthy
+      supabase-meta:
+        condition: service_started
+    networks:
+      - mindcare-network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/api/platform/profile').then((response) => { if (response.status !== 200) throw new Error(String(response.status)) })"
+        ]
+      timeout: 10s
+      interval: 5s
+      retries: 3
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    ports:
+      - '8081:8080'
+    volumes:
+      - ./supabase/volumes/searxng:/etc/searxng
+    environment:
+      SEARXNG_BASE_URL: http://localhost:8081/
+    networks:
+      - mindcare-network
+    restart: unless-stopped
+
+networks:
+  mindcare-network:
+    name: mindcare-network
+    driver: bridge
 
 volumes:
-  postgres_data:
   redis_data:
-  searxng_data:

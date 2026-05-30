@@ -4,9 +4,12 @@ import { UseChatHelpers } from '@ai-sdk/react'
 
 import type { ToolPart, UIDataTypes, UIMessage, UITools } from '@/lib/types/ai'
 
+import { CrawlProgress } from './crawl-progress'
 import FetchSection from './fetch-section'
 import { QuestionConfirmation } from './question-confirmation'
+import { ScrapeSection } from './scrape-section'
 import { SearchSection } from './search-section'
+import { SitemapTree } from './sitemap-tree'
 import { ToolTodoDisplay } from './tool-todo-display'
 
 interface ToolSectionProps {
@@ -93,6 +96,42 @@ export function ToolSection({
           isLast={isLast}
         />
       )
+    case 'tool-scrape':
+      return (
+        <ScrapeSection
+          tool={tool as ToolPart<'scrape'>}
+          isOpen={isOpen}
+          onOpenChange={onOpenChange}
+          status={status}
+          borderless={borderless}
+          isFirst={isFirst}
+          isLast={isLast}
+        />
+      )
+    case 'tool-crawl':
+      return (
+        <CrawlProgress
+          tool={tool as ToolPart<'crawl'>}
+          isOpen={isOpen}
+          onOpenChange={onOpenChange}
+          status={status}
+          borderless={borderless}
+          isFirst={isFirst}
+          isLast={isLast}
+        />
+      )
+    case 'tool-map':
+      return (
+        <SitemapTree
+          tool={tool as ToolPart<'map'>}
+          isOpen={isOpen}
+          onOpenChange={onOpenChange}
+          status={status}
+          borderless={borderless}
+          isFirst={isFirst}
+          isLast={isLast}
+        />
+      )
     case 'tool-todoWrite':
       return (
         <ToolTodoDisplay
@@ -113,3 +152,4 @@ export function ToolSection({
       return null
   }
 }
+

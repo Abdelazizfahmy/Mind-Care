@@ -1,16 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-import { PutObjectCommand } from '@aws-sdk/client-s3'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 import { getCurrentUserId } from '@/lib/auth/get-current-user'
 import {
-  getR2Client,
-  R2_BUCKET_NAME,
-  R2_PUBLIC_URL
-} from '@/lib/storage/r2-client'
+  getRequiredSupabaseServiceRoleConfig,
+  hasSupabaseServiceRoleConfig
+} from '@/lib/supabase/env'
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'application/pdf']
+const STORAGE_BUCKET =
+  process.env.NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET || 'user-uploads'
+
+function createStorageClient() {
+  const { url, serviceRoleKey } = getRequiredSupabaseServiceRoleConfig()
+
+  return createClient(url, serviceRoleKey, {
+    auth: { autoRefreshToken: false, persistSession: false }
+  })
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -19,12 +28,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    if (!isObjectStorageConfigured()) {
+    if (!hasSupabaseServiceRoleConfig()) {
       return NextResponse.json(
         {
-          error: 'File upload storage is not configured',
+          error: 'Supabase storage is not configured',
           message:
-            'Set R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_PUBLIC_URL, and either R2_ACCOUNT_ID or S3_ENDPOINT.'
+            'Set SUPABASE_INTERNAL_URL or NEXT_PUBLIC_SUPABASE_URL, and SUPABASE_SERVICE_ROLE_KEY.'
         },
         { status: 400 }
       )
@@ -58,7 +67,10 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       )
     }
-    const result = await uploadFileToR2(file, userId, chatId)
+
+    const supabase = createStorageClient()
+    const result = await uploadFileToSupabase(supabase, file, userId, chatId)
+
     return NextResponse.json({ success: true, file: result }, { status: 200 })
   } catch (err: any) {
     console.error('Upload Error:', err)
@@ -73,43 +85,41 @@ function sanitizeFilename(filename: string) {
   return filename.replace(/[^a-z0-9.\-_]/gi, '_').toLowerCase()
 }
 
-async function uploadFileToR2(file: File, userId: string, chatId: string) {
+async function uploadFileToSupabase(
+  supabase: SupabaseClient,
+  file: File,
+  userId: string,
+  chatId: string
+) {
   const sanitizedFileName = sanitizeFilename(file.name)
   const filePath = `${userId}/chats/${chatId}/${Date.now()}-${sanitizedFileName}`
 
   try {
     const buffer = Buffer.from(await file.arrayBuffer())
-    const r2Client = getR2Client()
 
-    await r2Client.send(
-      new PutObjectCommand({
-        Bucket: R2_BUCKET_NAME,
-        Key: filePath,
-        Body: buffer,
-        ContentType: file.type,
-        CacheControl: 'max-age=3600'
+    const { error } = await supabase.storage
+      .from(STORAGE_BUCKET)
+      .upload(filePath, buffer, {
+        contentType: file.type,
+        cacheControl: '3600',
+        upsert: false
       })
-    )
 
-    const publicUrl = `${R2_PUBLIC_URL.replace(/\/+$/, '')}/${filePath}`
+    if (error) {
+      throw error
+    }
+
+    const { data: publicUrlData } = supabase.storage
+      .from(STORAGE_BUCKET)
+      .getPublicUrl(filePath)
 
     return {
       filename: file.name,
-      url: publicUrl,
+      url: publicUrlData.publicUrl,
       mediaType: file.type,
       type: 'file'
     }
   } catch (error: any) {
     throw new Error('Upload failed: ' + error.message)
   }
-}
-
-function isObjectStorageConfigured() {
-  const hasCredentials =
-    !!process.env.R2_ACCESS_KEY_ID && !!process.env.R2_SECRET_ACCESS_KEY
-  const hasEndpointOrAccount =
-    !!process.env.S3_ENDPOINT || !!process.env.R2_ACCOUNT_ID
-  const hasPublicUrl = !!R2_PUBLIC_URL
-
-  return hasCredentials && hasEndpointOrAccount && hasPublicUrl
 }

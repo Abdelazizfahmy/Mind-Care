@@ -49,6 +49,55 @@ export function RenderMessage({
     typeof part.text === 'string' &&
     part.text.trim().length > 0
 
+  // Pre-parse parts to extract <think> tags into reasoning parts
+  const parsedParts: any[] = []
+  message.parts?.forEach((part: any) => {
+    if (part.type === 'reasoning') {
+      // Ensure existing reasoning parts have a text property for ResearchProcessSection
+      parsedParts.push({
+        ...part,
+        text: part.text || part.reasoning || ''
+      })
+      return
+    }
+
+    if (part.type === 'text' && typeof part.text === 'string') {
+      const text = part.text
+      let currentIndex = 0
+
+      while (currentIndex < text.length) {
+        const thinkStart = text.indexOf('<think>', currentIndex)
+
+        if (thinkStart === -1) {
+          const remainingText = text.slice(currentIndex)
+          if (remainingText) {
+            parsedParts.push({ ...part, text: remainingText })
+          }
+          break
+        }
+
+        if (thinkStart > currentIndex) {
+          parsedParts.push({ ...part, text: text.slice(currentIndex, thinkStart) })
+        }
+
+        const thinkEnd = text.indexOf('</think>', thinkStart + 7)
+        if (thinkEnd === -1) {
+          // Unclosed <think> tag
+          parsedParts.push({ type: 'reasoning', text: text.slice(thinkStart + 7), reasoning: text.slice(thinkStart + 7) })
+          break
+        } else {
+          // Closed <think> tag
+          parsedParts.push({ type: 'reasoning', text: text.slice(thinkStart + 7, thinkEnd), reasoning: text.slice(thinkStart + 7, thinkEnd) })
+          currentIndex = thinkEnd + 8
+        }
+      }
+    } else {
+      parsedParts.push(part)
+    }
+  })
+
+  const parsedMessage = { ...message, parts: parsedParts }
+
   // Use provided citation maps (from all messages)
   if (message.role === 'user') {
     return (
@@ -91,7 +140,7 @@ export function RenderMessage({
     elements.push(
       <ResearchProcessSection
         key={`${messageId}-proc-${keySuffix}`}
-        message={message}
+        message={parsedMessage}
         messageId={messageId}
         parts={buffer}
         getIsOpen={getIsOpen}
@@ -103,7 +152,7 @@ export function RenderMessage({
     buffer = []
   }
 
-  message.parts?.forEach((part: any, index: number) => {
+  parsedParts.forEach((part: any, index: number) => {
     if (part.type === 'text') {
       // Ignore empty text chunks (some providers emit them before reasoning/tool parts).
       if (!isNonEmptyTextPart(part)) {
@@ -120,7 +169,7 @@ export function RenderMessage({
           elements.push(
             <ResearchProcessSection
               key={`${messageId}-proc-seg-${index}`}
-              message={message}
+              message={parsedMessage}
               messageId={messageId}
               parts={buffer}
               getIsOpen={getIsOpen}
@@ -134,7 +183,7 @@ export function RenderMessage({
         }
       }
 
-      const remainingParts = message.parts?.slice(index + 1) || []
+      const remainingParts = parsedParts.slice(index + 1)
       const hasMoreTextParts = remainingParts.some(isNonEmptyTextPart)
       const isLastTextPart = !hasMoreTextParts
       const isStreamingComplete =

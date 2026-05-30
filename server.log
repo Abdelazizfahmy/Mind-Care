@@ -1,0 +1,32 @@
+▲ Next.js 16.2.4
+- Local:         http://localhost:3100
+- Network:       http://172.23.240.1:3100
+✓ Ready in 216ms
+Langfuse secret key was not passed to constructor or not set as 'LANGFUSE_SECRET_KEY' environment variable. No observability data will be sent to Langfuse.
+Starting Ollama model validation at http://localhost:11434
+Found 17 Ollama models
+✗ gemma4:26b does not support tools (skipped)
+✓ gemma4-tuned:latest supports tools
+✗ gemma3:4b does not support tools (skipped)
+✓ glm-5:cloud supports tools
+✓ minimax-m2.5:cloud supports tools
+✓ qwen3.5:cloud supports tools
+✗ deepseek-r1:14b does not support tools (skipped)
+✓ qwen2.5:14b supports tools
+✓ qwen2.5-coder:14b supports tools
+✗ dolphin3:8b-llama3.1-q8_0 does not support tools (skipped)
+✓ deepseek-v3.1:671b-cloud supports tools
+✗ deepseek-ocr:latest does not support tools (skipped)
+✓ gpt-oss:120b-cloud supports tools
+✓ glm-4.6:cloud supports tools
+✓ gpt-oss:20b supports tools
+✗ embeddinggemma:300m does not support tools (skipped)
+✗ gemma3:latest does not support tools (skipped)
+Ollama validation complete: 10 models with tools support
+[ModelFetch] Failed to fetch OpenAI models: Error: HTTP 401: Unauthorized
+    at r (E:\Obsidian\FACEBOOK\mind_care\morphic\.next\server\chunks\ssr\[root-of-the-server]__0leus3n._.js:1:1134)
+    at async s (E:\Obsidian\FACEBOOK\mind_care\morphic\.next\server\chunks\ssr\[root-of-the-server]__0leus3n._.js:1:1275)
+    at async x (E:\Obsidian\FACEBOOK\mind_care\morphic\.next\server\chunks\ssr\[root-of-the-server]__0leus3n._.js:1:4476)
+    at async z (E:\Obsidian\FACEBOOK\mind_care\morphic\.next\server\chunks\ssr\[root-of-the-server]__0leus3n._.js:1:4929)
+    at async f (E:\Obsidian\FACEBOOK\mind_care\morphic\.next\server\chunks\ssr\[root-of-the-server]__0leus3n._.js:1:7157)
+^C

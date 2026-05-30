@@ -27,7 +27,14 @@ const nextConfig = {
         pathname: '/s2/favicons/**' // Google Favicon API
       }
     ]
-  }
+  },
+  // Suppress React 19 script tag warning from next-themes
+  logging: {
+    fetches: {
+      fullUrl: false
+    }
+  },
+  reactStrictMode: true
 }
 
 export default nextConfig

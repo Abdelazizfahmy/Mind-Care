@@ -1,11 +1,11 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import Textarea from 'react-textarea-autosize'
 import { useRouter } from 'next/navigation'
 
 import { UseChatHelpers } from '@ai-sdk/react'
-import { ArrowUp, ChevronDown, MessageCirclePlus, Square } from 'lucide-react'
+import { ArrowUp, ChevronDown, Download, MessageCirclePlus, Square } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { SHORTCUT_EVENTS } from '@/lib/keyboard-shortcuts'
@@ -13,6 +13,7 @@ import { UploadedFile } from '@/lib/types'
 import type { UIDataTypes, UIMessage, UITools } from '@/lib/types/ai'
 import type { ModelSelectorData } from '@/lib/types/model-selector'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/lib/contexts/language-context'
 
 import { useArtifact } from './artifact/artifact-context'
 import { Button } from './ui/button'
@@ -21,6 +22,7 @@ import { ActionButtons } from './action-buttons'
 import { FileUploadButton } from './file-upload-button'
 import { MessageNavigationDots } from './message-navigation-dots'
 import { ModelSelectorClient } from './model-selector-client'
+import { PromptTemplateChips } from './prompt-template-chips'
 import { SearchModeSelector } from './search-mode-selector'
 import { UploadedFileList } from './uploaded-file-list'
 
@@ -76,6 +78,7 @@ export function ChatPanel({
   modelSelectorData,
   sections = []
 }: ChatPanelProps) {
+  const { t, isRTL, language } = useLanguage()
   const router = useRouter()
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const isFirstRender = useRef(true)
@@ -141,6 +144,9 @@ export function ChatPanel({
     return (
       (lastPart?.type === 'tool-search' ||
         lastPart?.type === 'tool-fetch' ||
+        lastPart?.type === 'tool-scrape' ||
+        lastPart?.type === 'tool-crawl' ||
+        lastPart?.type === 'tool-map' ||
         lastPart?.type === 'tool-askQuestion') &&
       ((lastPart as any)?.state === 'input-streaming' ||
         (lastPart as any)?.state === 'input-available')
@@ -186,8 +192,8 @@ export function ChatPanel({
       {messages.length === 0 && (
         <div className="mb-6 md:mb-10 flex flex-col items-center gap-2 md:gap-4">
           <IconBlinkingLogo className="size-12" />
-          <h1 className="text-xl md:text-2xl font-medium text-foreground">
-            What would you like to know?
+          <h1 className="text-xl md:text-2xl font-medium text-foreground text-center">
+            {t('researchPrompt')}
           </h1>
         </div>
       )}
@@ -198,7 +204,7 @@ export function ChatPanel({
         onSubmit={e => {
           if (!hasAvailableModels) {
             e.preventDefault()
-            toast.error('No enabled model is available')
+            toast.error(t('noEnabledModel'))
             return
           }
           handleSubmit(e)
@@ -222,7 +228,10 @@ export function ChatPanel({
               type="button"
               variant="outline"
               size="icon"
-              className="absolute -top-10 right-0 z-20 size-8 rounded-full shadow-md"
+              className={cn(
+                'absolute -top-10 z-20 size-8 rounded-full shadow-md',
+                isRTL ? 'left-0' : 'right-0'
+              )}
               onClick={handleScrollToBottom}
               title="Scroll to bottom"
             >
@@ -261,11 +270,14 @@ export function ChatPanel({
             onCompositionEnd={handleCompositionEnd}
             onFocus={() => setIsInputFocused(true)}
             onBlur={() => setIsInputFocused(false)}
-            placeholder={messages.length > 0 ? 'Reply...' : 'Ask anything...'}
+            placeholder={messages.length > 0 ? t('replyPlaceholder') : t('askAnythingPlaceholder')}
             spellCheck={false}
             value={input}
             disabled={isLoading || isToolInvocationInProgress()}
-            className="resize-none w-full min-h-12 bg-transparent border-0 p-3 md:p-4 text-sm placeholder:text-muted-foreground focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
+            className={cn(
+              "resize-none w-full min-h-12 bg-transparent border-0 p-3 md:p-4 text-sm placeholder:text-muted-foreground focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+              isRTL ? "text-right" : "text-left"
+            )}
             onChange={handleInputChange}
             onKeyDown={e => {
               if (
@@ -289,8 +301,8 @@ export function ChatPanel({
           />
 
           {/* Bottom menu area */}
-          <div className="flex items-center justify-between p-2 md:p-3">
-            <div className="flex items-center gap-2">
+          <div className={cn("flex items-center justify-between p-1.5 min-[340px]:p-2 md:p-3 gap-1 min-[340px]:gap-2", isRTL && "flex-row-reverse")}>
+            <div className="flex items-center gap-1 min-[340px]:gap-2">
               {!isGuest && (
                 <FileUploadButton
                   onFileSelect={async files => {
@@ -305,31 +317,31 @@ export function ChatPanel({
                         formData.append('file', uf.file)
                         formData.append('chatId', chatId)
                         try {
-                          const res = await fetch('/api/upload', {
-                            method: 'POST',
-                            body: formData
-                          })
+                           const res = await fetch('/api/upload', {
+                             method: 'POST',
+                             body: formData
+                           })
 
-                          if (!res.ok) {
-                            throw new Error('Upload failed')
-                          }
+                           if (!res.ok) {
+                             throw new Error('Upload failed')
+                           }
 
-                          const { file: uploaded } = await res.json()
-                          setUploadedFiles(prev =>
-                            prev.map(f =>
-                              f.file === uf.file
-                                ? {
-                                    ...f,
-                                    status: 'uploaded',
-                                    url: uploaded.url,
-                                    name: uploaded.filename,
-                                    key: uploaded.key
-                                  }
-                                : f
-                            )
-                          )
+                           const { file: uploaded } = await res.json()
+                           setUploadedFiles(prev =>
+                             prev.map(f =>
+                               f.file === uf.file
+                                 ? {
+                                     ...f,
+                                     status: 'uploaded',
+                                     url: uploaded.url,
+                                     name: uploaded.filename,
+                                     key: uploaded.key
+                                   }
+                                 : f
+                             )
+                           )
                         } catch (e) {
-                          toast.error(`Failed to upload ${uf.file.name}`)
+                          toast.error(language === 'ar' ? `فشل تحميل الملف ${uf.file.name}` : `Failed to upload ${uf.file.name}`)
                           setUploadedFiles(prev =>
                             prev.map(f =>
                               f.file === uf.file ? { ...f, status: 'error' } : f
@@ -343,7 +355,7 @@ export function ChatPanel({
               )}
               <SearchModeSelector />
             </div>
-            <div className="flex items-center gap-2">
+            <div className={cn("flex items-center gap-1 min-[340px]:gap-2", isRTL && "flex-row-reverse")}>
               {!isCloudDeployment && modelSelectorData && (
                 <ModelSelectorClient data={modelSelectorData} />
               )}
@@ -364,7 +376,7 @@ export function ChatPanel({
                 size={'icon'}
                 className={cn(
                   isLoading && 'animate-pulse',
-                  'size-8 md:size-10 rounded-full'
+                  'size-8 md:size-10 rounded-full shrink-0'
                 )}
                 disabled={
                   (input.length === 0 && !isLoading) || !hasAvailableModels
@@ -373,7 +385,7 @@ export function ChatPanel({
                 title={
                   hasAvailableModels
                     ? undefined
-                    : 'No enabled model is available'
+                    : t('noEnabledModel')
                 }
               >
                 {isLoading ? (
@@ -388,31 +400,81 @@ export function ChatPanel({
 
         {/* Action buttons for prompt suggestions */}
         {messages.length === 0 && (
-          <ActionButtons
-            onSelectPrompt={message => {
-              // Set the input value and submit
-              handleInputChange({
-                target: { value: message }
-              } as React.ChangeEvent<HTMLTextAreaElement>)
-              // Submit the form after a small delay to ensure the input is updated
-              setTimeout(() => {
-                inputRef.current?.form?.requestSubmit()
-                // Reset focus state after action button submission
-                setIsInputFocused(false)
-                inputRef.current?.blur()
-              }, INPUT_UPDATE_DELAY_MS)
-            }}
-            onCategoryClick={category => {
-              // Set the category in the input
-              handleInputChange({
-                target: { value: category }
-              } as React.ChangeEvent<HTMLTextAreaElement>)
-              // Focus the input
-              inputRef.current?.focus()
-            }}
-            inputRef={inputRef}
-            className="mt-2"
-          />
+          <>
+            <ActionButtons
+              onSelectPrompt={message => {
+                // Set the input value and submit
+                handleInputChange({
+                  target: { value: message }
+                } as React.ChangeEvent<HTMLTextAreaElement>)
+                // Submit the form after a small delay to ensure the input is updated
+                setTimeout(() => {
+                  inputRef.current?.form?.requestSubmit()
+                  // Reset focus state after action button submission
+                  setIsInputFocused(false)
+                  inputRef.current?.blur()
+                }, INPUT_UPDATE_DELAY_MS)
+              }}
+              onCategoryClick={category => {
+                // Set the category in the input
+                handleInputChange({
+                  target: { value: category }
+                } as React.ChangeEvent<HTMLTextAreaElement>)
+                // Focus the input
+                inputRef.current?.focus()
+              }}
+              inputRef={inputRef}
+              className="mt-2"
+            />
+            <div className="mt-3">
+              <PromptTemplateChips
+                onSelectPrompt={prompt => {
+                  handleInputChange({
+                    target: { value: prompt }
+                  } as React.ChangeEvent<HTMLTextAreaElement>)
+                  setTimeout(() => {
+                    inputRef.current?.form?.requestSubmit()
+                    setIsInputFocused(false)
+                    inputRef.current?.blur()
+                  }, INPUT_UPDATE_DELAY_MS)
+                }}
+              />
+            </div>
+          </>
+        )}
+        {/* Export button when chat has messages */}
+        {messages.length > 0 && status === 'ready' && (
+          <div className="flex justify-center mt-2">
+            <button
+              type="button"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground bg-muted/50 border border-border/50 rounded-full hover:bg-accent transition-all"
+              onClick={async () => {
+                try {
+                  const response = await fetch('/api/export', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chatId, format: 'markdown' })
+                  })
+                  if (!response.ok) throw new Error('Export failed')
+                  const blob = await response.blob()
+                  const url = URL.createObjectURL(blob)
+                  const a = document.createElement('a')
+                  a.href = url
+                  a.download = response.headers.get('Content-Disposition')?.split('filename="')[1]?.replace('"', '') || `research_${Date.now()}.md`
+                  document.body.appendChild(a)
+                  a.click()
+                  document.body.removeChild(a)
+                  URL.revokeObjectURL(url)
+                  toast.success(language === 'ar' ? 'تم تصدير البحث بنجاح' : 'Research exported successfully')
+                } catch {
+                  toast.error(language === 'ar' ? 'فشل تصدير البحث' : 'Failed to export research')
+                }
+              }}
+            >
+              <Download className="h-3.5 w-3.5" />
+              {t('exportResearch')}
+            </button>
+          </div>
         )}
       </form>
     </div>

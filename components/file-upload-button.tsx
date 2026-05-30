@@ -6,6 +6,7 @@ import { Paperclip } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/lib/contexts/language-context'
 
 import { Button } from './ui/button'
 
@@ -22,6 +23,7 @@ export function FileUploadButton({
 }) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [isDragging, setIsDragging] = useState(false)
+  const { language } = useLanguage()
 
   const handleFiles = (files: FileList | null) => {
     if (!files) return
@@ -61,7 +63,7 @@ export function FileUploadButton({
         'relative rounded-full',
         isDragging && 'ring-2 ring-blue-500 ring-offset-2'
       )}
-      title="Drag and drop or click to upload"
+      title={language === 'ar' ? 'اسحب وأفلت أو انقر للتحميل' : 'Drag and drop or click to upload'}
     >
       <input
         ref={inputRef}
@@ -69,6 +71,7 @@ export function FileUploadButton({
         accept="image/png,image/jpeg,application/pdf"
         hidden
         multiple
+        aria-label="Upload files"
         onChange={e => {
           handleFiles(e.target.files)
           e.target.value = ''

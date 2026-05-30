@@ -16,6 +16,7 @@ const PasswordInput = React.forwardRef<HTMLInputElement, InputProps>(
           type={showPassword ? 'text' : type}
           className={className}
           ref={ref}
+          aria-label="Password Input"
           {...props}
         />
         <Button

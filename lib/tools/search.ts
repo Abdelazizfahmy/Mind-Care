@@ -8,6 +8,8 @@ import {
 } from '@/lib/utils/search-config'
 import { getBaseUrlString } from '@/lib/utils/url'
 
+import { performAdvancedSearch } from '@/app/api/advanced-search/route'
+
 import {
   createSearchProvider,
   DEFAULT_PROVIDER,
@@ -86,26 +88,14 @@ export function createSearchTool(fullModel: string) {
           searchAPI === 'searxng' &&
           effectiveSearchDepthForAPI === 'advanced'
         ) {
-          // Get the base URL using the centralized utility function
-          const baseUrl = await getBaseUrlString()
-
-          const response = await fetch(`${baseUrl}/api/advanced-search`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              query: filledQuery,
-              maxResults: effectiveMaxResults,
-              searchDepth: effectiveSearchDepthForAPI,
-              includeDomains: include_domains,
-              excludeDomains: exclude_domains
-            })
+          // Direct function call instead of HTTP loopback to fix Docker network isolation issues
+          searchResult = await performAdvancedSearch({
+            query: filledQuery,
+            maxResults: effectiveMaxResults,
+            searchDepth: effectiveSearchDepthForAPI,
+            includeDomains: include_domains,
+            excludeDomains: exclude_domains
           })
-          if (!response.ok) {
-            throw new Error(
-              `Advanced search API error: ${response.status} ${response.statusText}`
-            )
-          }
-          searchResult = await response.json()
         } else {
           // Use the provider factory to get the appropriate search provider
           const searchProvider = createSearchProvider(searchAPI)

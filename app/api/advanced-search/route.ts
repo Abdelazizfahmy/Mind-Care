@@ -134,28 +134,38 @@ async function cleanupExpiredCache() {
 // Set up periodic cache cleanup
 setInterval(cleanupExpiredCache, CACHE_EXPIRATION_CHECK_INTERVAL)
 
-export async function POST(request: Request) {
-  const { query, maxResults, searchDepth, includeDomains, excludeDomains } =
-    await request.json()
-
+export async function performAdvancedSearch({
+  query,
+  maxResults = 10,
+  searchDepth,
+  includeDomains = [],
+  excludeDomains = []
+}: {
+  query: string
+  maxResults?: number
+  searchDepth?: string
+  includeDomains?: string[]
+  excludeDomains?: string[]
+}) {
   const SEARXNG_DEFAULT_DEPTH = process.env.SEARXNG_DEFAULT_DEPTH || 'basic'
+  const effectiveDepth = searchDepth || SEARXNG_DEFAULT_DEPTH
 
   try {
-    const cacheKey = `search:${query}:${maxResults}:${searchDepth}:${
+    const cacheKey = `search:${query}:${maxResults}:${effectiveDepth}:${
       Array.isArray(includeDomains) ? includeDomains.join(',') : ''
     }:${Array.isArray(excludeDomains) ? excludeDomains.join(',') : ''}`
 
     // Try to get cached results
     const cachedResults = await getCachedResults(cacheKey)
     if (cachedResults) {
-      return NextResponse.json(cachedResults)
+      return cachedResults
     }
 
     // If not cached, perform the search
     const results = await advancedSearchXNGSearch(
       query,
       Math.min(maxResults, SEARXNG_MAX_RESULTS),
-      searchDepth || SEARXNG_DEFAULT_DEPTH,
+      effectiveDepth as 'basic' | 'advanced',
       Array.isArray(includeDomains) ? includeDomains : [],
       Array.isArray(excludeDomains) ? excludeDomains : []
     )
@@ -163,14 +173,26 @@ export async function POST(request: Request) {
     // Cache the results
     await setCachedResults(cacheKey, results)
 
-    return NextResponse.json(results)
+    return results
   } catch (error) {
     console.error('Advanced search error:', error)
+    throw error
+  }
+}
+
+export async function POST(request: Request) {
+  let body: any = {}
+  try {
+    body = await request.json()
+    const results = await performAdvancedSearch(body)
+    return NextResponse.json(results)
+  } catch (error) {
+    console.error('Advanced search POST error:', error)
     return NextResponse.json(
       {
         message: 'Internal Server Error',
         error: error instanceof Error ? error.message : String(error),
-        query: query,
+        query: body.query || '',
         results: [],
         images: [],
         number_of_results: 0
@@ -265,7 +287,7 @@ async function advancedSearchXNGSearch(
         .filter(result => result !== null && isQualityContent(result.content))
         .map(result => result as SearXNGResult)
 
-      const MIN_RELEVANCE_SCORE = 10
+      const MIN_RELEVANCE_SCORE = 0
       generalResults = generalResults
         .map(result => ({
           ...result,
@@ -294,7 +316,8 @@ async function advancedSearchXNGSearch(
       images: imageResults
         .map((result: SearXNGResult) => {
           const imgSrc = result.img_src || ''
-          return imgSrc.startsWith('http') ? imgSrc : `${apiUrl}${imgSrc}`
+          const publicApiUrl = process.env.NEXT_PUBLIC_SEARXNG_URL || 'http://localhost:8081'
+          return imgSrc.startsWith('http') ? imgSrc : `${publicApiUrl}${imgSrc}`
         })
         .filter(Boolean),
       number_of_results: data.number_of_results || generalResults.length
@@ -437,7 +460,7 @@ function calculateRelevanceScore(result: SearXNGResult, query: string): number {
     const lowercaseQuery = query.toLowerCase()
     const queryWords = lowercaseQuery
       .split(/\s+/)
-      .filter(word => word.length > 2)
+      .filter(word => word.length > 2 && !['and', 'for', 'with', 'the', 'this', 'that', 'api', 'apis', 'free', 'all'].includes(word))
       .map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) // Escape special characters
 
     let score = 0
@@ -448,11 +471,18 @@ function calculateRelevanceScore(result: SearXNGResult, query: string): number {
     }
 
     // Check for individual word matches
+    let matchedWords = 0;
     queryWords.forEach(word => {
       const regex = new RegExp(`\\b${word}\\b`, 'g')
       const wordCount = (lowercaseContent.match(regex) || []).length
+      if (wordCount > 0) matchedWords++;
       score += wordCount * 3
     })
+
+    // If it matched at least half of the important keywords, give a massive boost
+    if (matchedWords >= Math.ceil(queryWords.length / 2)) {
+      score += 20;
+    }
 
     // Boost score for matches in the title
     const lowercaseTitle = result.title.toLowerCase()

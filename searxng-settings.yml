@@ -18,7 +18,7 @@ server:
 
   secret_key: 'ursecretkey' # Is overwritten by ${SEARXNG_SECRET}
   # Proxy image results through SearXNG. Is overwritten by ${SEARXNG_IMAGE_PROXY}
-  image_proxy: false
+  image_proxy: true
   # 1.0 and 1.1 are supported
   http_protocol_version: '1.0'
   # POST queries are more secure as they don't show up in history but may cause
@@ -33,3 +33,99 @@ server:
 search:
   formats:
     - json
+  default_lang: 'en'
+  autocomplete: 'google'
+  safe_search: 0
+
+# Specialized engines for MindCare research capabilities
+engines:
+  # Academic & Research
+  - name: arxiv
+    engine: arxiv
+    shortcut: ar
+    categories: science
+    disabled: false
+
+  - name: google scholar
+    engine: google_scholar
+    shortcut: gs
+    categories: science
+    disabled: false
+
+  - name: semantic scholar
+    engine: semantic_scholar
+    shortcut: ss
+    categories: science
+    disabled: false
+
+  - name: pubmed
+    engine: pubmed
+    shortcut: pm
+    categories: science
+    disabled: false
+
+  # Code & Development
+  - name: github
+    engine: github
+    shortcut: gh
+    categories: it
+    disabled: false
+
+  - name: stackoverflow
+    engine: stackoverflow
+    shortcut: so
+    categories: it
+    disabled: false
+
+  - name: npm
+    engine: npm
+    shortcut: npm
+    categories: it
+    disabled: false
+
+  # Social & Community
+  - name: reddit
+    engine: reddit
+    shortcut: re
+    categories: social media
+    disabled: false
+
+  # Reference
+  - name: wikipedia
+    engine: wikipedia
+    shortcut: wp
+    categories: general
+    disabled: false
+
+  - name: wikidata
+    engine: wikidata
+    shortcut: wd
+    categories: general
+    disabled: false
+
+  # News
+  - name: google news
+    engine: google_news
+    shortcut: gn
+    categories: news
+    disabled: false
+
+  - name: bing news
+    engine: bing_news
+    shortcut: bn
+    categories: news
+    disabled: false
+
+  # Files & Documents
+  - name: z-library
+    engine: zlibrary
+    shortcut: zl
+    categories: files
+    disabled: true
+
+  # Currency & Finance
+  - name: currency
+    engine: currency_convert
+    shortcut: cc
+    categories: general
+    disabled: false

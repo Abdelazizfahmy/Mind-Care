@@ -6,15 +6,20 @@ import type {
   UIToolInvocation
 } from 'ai'
 
+import type { crawlTool } from '../tools/crawl'
 import type { fetchTool } from '../tools/fetch'
+import type { mapTool } from '../tools/map'
 import type { createQuestionTool } from '../tools/question'
+import type { scrapeTool } from '../tools/scrape'
 import type { createSearchTool } from '../tools/search'
 import type { createTodoTools } from '../tools/todo'
 
-// Define the tools type for researcher agent
 export type ResearcherTools = {
   search: ReturnType<typeof createSearchTool>
   fetch: typeof fetchTool
+  scrape: typeof scrapeTool
+  crawl: typeof crawlTool
+  map: typeof mapTool
   askQuestion: ReturnType<typeof createQuestionTool>
 } & ReturnType<typeof createTodoTools>
 
@@ -31,6 +36,9 @@ export type ResearcherUITools = InferUITools<ResearcherTools>
 // Tool invocation types for each tool
 export type SearchToolInvocation = UIToolInvocation<ResearcherTools['search']>
 export type FetchToolInvocation = UIToolInvocation<ResearcherTools['fetch']>
+export type ScrapeToolInvocation = UIToolInvocation<ResearcherTools['scrape']>
+export type CrawlToolInvocation = UIToolInvocation<ResearcherTools['crawl']>
+export type MapToolInvocation = UIToolInvocation<ResearcherTools['map']>
 export type QuestionToolInvocation = UIToolInvocation<
   ResearcherTools['askQuestion']
 >
@@ -38,10 +46,14 @@ export type TodoWriteToolInvocation = UIToolInvocation<
   ResearcherTools['todoWrite']
 >
 
+
 // Union type for all tool invocations
 export type ResearcherToolInvocation =
   | SearchToolInvocation
   | FetchToolInvocation
+  | ScrapeToolInvocation
+  | CrawlToolInvocation
+  | MapToolInvocation
   | QuestionToolInvocation
   | TodoWriteToolInvocation
 

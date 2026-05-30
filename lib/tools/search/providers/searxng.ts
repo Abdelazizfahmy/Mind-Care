@@ -29,11 +29,17 @@ export class SearXNGSearchProvider extends BaseSearchProvider {
       if (searchDepth === 'advanced') {
         url.searchParams.append('time_range', '')
         url.searchParams.append('safesearch', '0')
-        url.searchParams.append('engines', 'google,bing,duckduckgo,wikipedia')
+        url.searchParams.append(
+          'engines',
+          process.env.SEARXNG_ENGINES || 'google,bing,duckduckgo,wikipedia'
+        )
       } else {
         url.searchParams.append('time_range', 'year')
         url.searchParams.append('safesearch', '1')
-        url.searchParams.append('engines', 'google,bing')
+        url.searchParams.append(
+          'engines',
+          process.env.SEARXNG_ENGINES || 'google,bing,duckduckgo,wikipedia'
+        )
       }
 
       // Apply domain filters if provided
@@ -78,7 +84,8 @@ export class SearXNGSearchProvider extends BaseSearchProvider {
         images: imageResults
           .map(result => {
             const imgSrc = result.img_src || ''
-            return imgSrc.startsWith('http') ? imgSrc : `${apiUrl}${imgSrc}`
+            const publicApiUrl = process.env.NEXT_PUBLIC_SEARXNG_URL || 'http://localhost:8081'
+            return imgSrc.startsWith('http') ? imgSrc : `${publicApiUrl}${imgSrc}`
           })
           .filter(Boolean),
         number_of_results: data.number_of_results

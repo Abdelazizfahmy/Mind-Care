@@ -1,0 +1,14 @@
+{
+  "name": "supabase-mcp-server",
+  "version": "2.0.0",
+  "description": "Custom Model Context Protocol (MCP) Server for Local Hosted Supabase PostgreSQL Database",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.1",
+    "pg": "^8.11.3"
+  }
+}

@@ -1,6 +1,7 @@
 import { Langfuse } from 'langfuse'
 
 import { updateMessageFeedback } from '@/lib/actions/feedback'
+import { hasSupabaseServerConfig } from '@/lib/supabase/env'
 import { createClient } from '@/lib/supabase/server'
 import { isTracingEnabled } from '@/lib/utils/telemetry'
 
@@ -46,10 +47,8 @@ export async function POST(req: Request) {
 
     // Get current user for RLS context
     let userId: string | null = null
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-    if (supabaseUrl && supabaseAnonKey) {
+    if (hasSupabaseServerConfig()) {
       const supabase = await createClient()
       const {
         data: { user }

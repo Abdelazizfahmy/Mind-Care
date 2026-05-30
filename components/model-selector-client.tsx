@@ -13,6 +13,7 @@ import { ModelSelectorData } from '@/lib/types/model-selector'
 import { Model } from '@/lib/types/models'
 import { cn } from '@/lib/utils'
 import { setCookie } from '@/lib/utils/cookies'
+import { useLanguage } from '@/lib/contexts/language-context'
 
 import { Button } from './ui/button'
 import {
@@ -20,8 +21,8 @@ import {
   CommandEmpty,
   CommandGroup,
   CommandInput,
-  CommandItem,
-  CommandList
+  CommandList,
+  CommandItem
 } from './ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover'
 
@@ -60,6 +61,7 @@ interface ModelSelectorClientProps {
 }
 
 export function ModelSelectorClient({ data }: ModelSelectorClientProps) {
+  const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const [selectedModelKey, setSelectedModelKey] = useState<string>(
     data.selectedModelKey
@@ -98,10 +100,10 @@ export function ModelSelectorClient({ data }: ModelSelectorClientProps) {
         variant="outline"
         className="text-sm rounded-full shadow-none gap-1 transition-all px-3 py-2 h-auto bg-muted border-none"
         disabled
-        title="No enabled models are available"
+        title={t('noEnabledModel')}
       >
-        <span className="truncate max-w-52 text-xs font-medium">
-          No enabled model available
+        <span className="truncate max-w-24 min-[340px]:max-w-32 sm:max-w-52 text-xs font-medium">
+          {t('noEnabledModel')}
         </span>
       </Button>
     )
@@ -121,7 +123,7 @@ export function ModelSelectorClient({ data }: ModelSelectorClientProps) {
           className="text-sm rounded-full shadow-none gap-1 transition-all px-3 py-2 h-auto bg-muted border-none"
         >
           <ProviderLogo providerId={selectedModel.providerId} />
-          <span className="truncate max-w-40 text-xs font-medium">
+          <span className="truncate max-w-20 min-[340px]:max-w-28 sm:max-w-40 text-xs font-medium">
             {selectedModel.name}
           </span>
           <ChevronDown
@@ -134,9 +136,9 @@ export function ModelSelectorClient({ data }: ModelSelectorClientProps) {
       </PopoverTrigger>
       <PopoverContent className="w-[300px] p-0" align="end" sideOffset={6}>
         <Command>
-          <CommandInput placeholder="Search models..." />
+          <CommandInput placeholder={t('searchModels')} />
           <CommandList>
-            <CommandEmpty>No model found.</CommandEmpty>
+            <CommandEmpty>{t('noModelFound')}</CommandEmpty>
             {providerEntries.map(([provider, models]) => (
               <CommandGroup key={provider} heading={provider}>
                 {models.map(model => {

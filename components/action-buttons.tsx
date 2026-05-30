@@ -12,6 +12,8 @@ import {
 } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/lib/contexts/language-context'
+import type { TranslationKey } from '@/lib/i18n/translations'
 
 import { Button } from './ui/button'
 
@@ -20,68 +22,95 @@ const FOCUS_OUT_DELAY_MS = 100 // Delay to ensure focus has actually moved
 
 interface ActionCategory {
   icon: LucideIcon
-  label: string
   key: string
 }
 
 const actionCategories: ActionCategory[] = [
   {
     icon: Search,
-    label: 'Research',
     key: 'research'
   },
   {
     icon: Scale,
-    label: 'Compare',
     key: 'compare'
   },
   {
     icon: Newspaper,
-    label: 'Latest',
     key: 'latest'
   },
   {
     icon: FileText,
-    label: 'Summarize',
     key: 'summarize'
   },
   {
     icon: HelpCircle,
-    label: 'Explain',
     key: 'explain'
   }
 ]
 
-const promptSamples: Record<string, string[]> = {
+const promptSamplesEn: Record<string, string[]> = {
   research: [
-    'Why is Nvidia growing so rapidly?',
-    'Research the latest AI developments',
-    'What are the key trends in robotics?',
-    'What are the latest breakthroughs in renewable energy?'
+    'Research the efficacy of CBT for acute panic disorder',
+    'What are the latest clinical findings on ADHD treatment?',
+    'Research natural interventions for stress management',
+    'What does medical literature say about chronic fatigue syndrome?'
   ],
   compare: [
-    'Tesla vs BYD vs Toyota comparison',
-    'Compare Next.js, Remix, and Astro',
-    'AWS vs GCP vs Azure',
-    'iPhone vs Android ecosystem comparison'
+    'Compare ACT therapy vs Cognitive Behavioral Therapy (CBT)',
+    'Efficacy comparison of SSRIs vs talk therapy for depression',
+    'Compare mindfulness meditation vs deep breathing exercises',
+    'What is the difference between bipolar I and bipolar II disorder?'
   ],
   latest: [
-    'Latest news today',
-    'What happened in tech this week?',
-    'Recent breakthroughs in medicine',
-    'Latest AI model releases'
+    'Latest psychiatric treatments and FDA approvals',
+    'Recent breakthroughs in neuroplasticity research',
+    'Latest clinical guidelines for general anxiety disorder',
+    'What are the newest findings in gut-brain axis and mental health?'
   ],
   summarize: [
-    'Summarize: https://arxiv.org/pdf/2504.19678',
-    "Summarize this week's business news",
-    'Create an executive summary of AI trends',
-    'Summarize recent climate change research'
+    'Summarize DSM-5 diagnostic criteria for major depressive disorder',
+    'Summarize this health article: https://www.who.int/news-room/fact-sheets',
+    'Provide an executive summary of clinical guidelines for sleep hygiene',
+    'Summarize recent study findings on meditation and cortisol reduction'
   ],
   explain: [
-    'Explain neural networks simply',
-    'How does blockchain work?',
-    'What is quantum entanglement?',
-    'Explain CRISPR gene editing'
+    'Explain neuroplasticity simply to a patient',
+    'How does the amygdala trigger the panic response?',
+    'What is cognitive reframing in positive psychology?',
+    'Explain the role of serotonin and dopamine in mood regulation'
+  ]
+}
+
+const promptSamplesAr: Record<string, string[]> = {
+  research: [
+    'ابحث في مدى فعالية العلاج المعرفي السلوكي في علاج اضطراب الهلع الحاد',
+    'ما هي أحدث النتائج السريرية حول علاج تشتت الانتباه وفرط الحركة؟',
+    'ابحث في التدخلات الطبيعية والتمارين لإدارة الضغوط النفسية',
+    'ماذا يقول الأدب الطبي عن متلازمة التعب المزمن؟'
+  ],
+  compare: [
+    'قارن بين العلاج بالقبول والالتزام (ACT) والعلاج المعرفي السلوكي (CBT)',
+    'مقارنة فعالية مضادات الاكتئاب (SSRIs) مقابل العلاج بالكلام',
+    'قارن بين التأمل اليقظ وتمارين التنفس العميق للحد من القلق',
+    'ما الفرق بين الاضطراب ثنائي القطب من النوع الأول والنوع الثاني؟'
+  ],
+  latest: [
+    'أحدث العلاجات النفسية وموافقة هيئة الغذاء والدواء (FDA)',
+    'أحدث الطفرات العلمية في أبحاث المرونة العصبية للدماغ',
+    'أحدث الإرشادات السريرية للتعامل مع اضطراب القلق العام',
+    'ما هي أحدث النتائج حول محور الأمعاء والدماغ والصحة النفسية؟'
+  ],
+  summarize: [
+    'لخص معايير التشخيص الدليل التشخيصي (DSM-5) للاكتئاب الحاد',
+    'لخص هذه المقالة الصحية: https://www.who.int/news-room/fact-sheets',
+    'قدم ملخصاً تنفيذياً للإرشادات السريرية لنظافة وجودة النوم',
+    'لخص نتائج دراسة حديثة حول التأمل وخفض هرمون الكورتيزول'
+  ],
+  explain: [
+    'اشرح مفهوم المرونة العصبية (Neuroplasticity) ببساطة للمريض',
+    'كيف تحفز اللوزة الدماغية (Amygdala) استجابة الهلع والقلق؟',
+    'ما هو إعادة التأطير المعرفي في علم النفس الإيجابي؟',
+    'اشرح دور السيروتونين والدوبامين في تنظيم الحالة المزاجية'
   ]
 }
 
@@ -98,12 +127,25 @@ export function ActionButtons({
   inputRef,
   className
 }: ActionButtonsProps) {
+  const { t, language } = useLanguage()
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
+  const getCategoryLabel = (key: string): string => {
+    switch (key) {
+      case 'research': return t('actionResearch')
+      case 'compare': return t('actionCompare')
+      case 'latest': return t('actionLatest')
+      case 'summarize': return t('actionSummarize')
+      case 'explain': return t('actionExplain')
+      default: return key
+    }
+  }
+
   const handleCategoryClick = (category: ActionCategory) => {
+    const label = getCategoryLabel(category.key)
     setActiveCategory(category.key)
-    onCategoryClick(category.label)
+    onCategoryClick(label)
   }
 
   const handlePromptClick = (prompt: string) => {
@@ -164,6 +206,7 @@ export function ActionButtons({
 
   // Calculate max height needed for samples (4 items * ~40px + padding)
   const containerHeight = 'h-[180px]'
+  const promptSamples = language === 'ar' ? promptSamplesAr : promptSamplesEn
 
   return (
     <div
@@ -181,6 +224,7 @@ export function ActionButtons({
           <div className="flex flex-wrap justify-center gap-2 px-2">
             {actionCategories.map(category => {
               const Icon = category.icon
+              const label = getCategoryLabel(category.key)
               return (
                 <Button
                   key={category.key}
@@ -194,7 +238,7 @@ export function ActionButtons({
                   onClick={() => handleCategoryClick(category)}
                 >
                   <Icon className="h-3 w-3 sm:h-4 sm:w-4" />
-                  <span>{category.label}</span>
+                  <span>{label}</span>
                 </Button>
               )
             })}

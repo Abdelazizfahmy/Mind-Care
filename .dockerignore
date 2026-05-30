@@ -1,0 +1,7 @@
+.git
+.next
+node_modules
+.env.local
+.env.docker
+supabase/volumes/db/data
+supabase/volumes/storage
