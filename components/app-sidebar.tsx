@@ -2,12 +2,20 @@
 
 import { Suspense } from 'react'
 import Link from 'next/link'
+
 import { User } from '@supabase/supabase-js'
+import {
+  Activity,
+  Brain,
+  LayoutDashboard,
+  Pill,
+  Plus,
+  BookOpen,
+  Target
+} from 'lucide-react'
 
-import { Plus } from 'lucide-react'
-
-import { cn } from '@/lib/utils'
 import { useLanguage } from '@/lib/contexts/language-context'
+import { cn } from '@/lib/utils'
 
 import {
   Sidebar,
@@ -43,7 +51,8 @@ export default function AppSidebar({ user, dbRole = 'user' }: AppSidebarProps) {
         </Link>
         <SidebarTrigger />
       </SidebarHeader>
-      <SidebarContent className="flex flex-col px-2 py-4 h-full">
+      <SidebarContent className="flex flex-col px-2 py-4 h-full gap-4">
+        {/* Main Features Menu */}
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild>
@@ -53,7 +62,64 @@ export default function AppSidebar({ user, dbRole = 'user' }: AppSidebarProps) {
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
+
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <Link href="/dashboard" className="flex items-center gap-2">
+                <LayoutDashboard className="size-4" />
+                <span>{t('dashboard')}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <Link href="/assessments" className="flex items-center gap-2">
+                <Brain className="size-4" />
+                <span>{t('assessments')}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <Link href="/tracking" className="flex items-center gap-2">
+                <Activity className="size-4" />
+                <span>{t('tracking')}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <Link href="/pharmacology" className="flex items-center gap-2">
+                <Pill className="size-4" />
+                <span>{t('pharmacology')}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <Link href="/journal" className="flex items-center gap-2">
+                <BookOpen className="size-4" />
+                <span>{t('journal')}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <Link href="/goals" className="flex items-center gap-2">
+                <Target className="size-4" />
+                <span>{t('goals')}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
         </SidebarMenu>
+
+        <div className="border-t border-sidebar-border my-2" />
+
         <div className="flex-1 overflow-y-auto">
           <Suspense fallback={<ChatHistorySkeleton />}>
             <ChatHistorySection />

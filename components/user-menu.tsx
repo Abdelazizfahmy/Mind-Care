@@ -26,7 +26,9 @@ import {
 import {
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem} from '@/components/ui/sidebar'
+  SidebarMenuItem,
+  useSidebar
+} from '@/components/ui/sidebar'
 
 import { Button } from './ui/button'
 import { ThemeMenuItems } from './theme-menu-items'
@@ -40,6 +42,7 @@ interface UserMenuProps {
 export default function UserMenu({ user, dbRole = 'user', type = 'header' }: UserMenuProps) {
   const { t, language, isRTL } = useLanguage()
   const router = useRouter()
+  const { isMobile } = useSidebar()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [isUploading, setIsUploading] = useState(false)
   const [currentAvatarUrl, setCurrentAvatarUrl] = useState(
@@ -198,9 +201,9 @@ export default function UserMenu({ user, dbRole = 'user', type = 'header' }: Use
         )}
         <DropdownMenuContent
           className="w-60"
-          align={type === 'sidebar' ? (isRTL ? 'end' : 'start') : 'end'}
-          side={type === 'sidebar' ? (isRTL ? 'left' : 'right') : 'bottom'}
-          sideOffset={4}
+          align={type === 'sidebar' ? (isMobile ? 'start' : (isRTL ? 'end' : 'start')) : 'end'}
+          side={type === 'sidebar' ? (isMobile ? 'top' : (isRTL ? 'left' : 'right')) : 'bottom'}
+          sideOffset={8}
           forceMount
         >
           <DropdownMenuLabel className="font-normal">

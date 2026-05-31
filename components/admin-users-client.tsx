@@ -1,8 +1,9 @@
 'use client'
 
 import { useLanguage } from '@/lib/contexts/language-context'
-import { cn } from '@/lib/utils'
 import type { User } from '@/lib/db/schema'
+import { cn } from '@/lib/utils'
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 interface AdminUsersClientProps {

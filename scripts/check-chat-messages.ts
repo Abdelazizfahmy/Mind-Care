@@ -1,6 +1,7 @@
-import { db } from '../lib/db'
 import { eq } from 'drizzle-orm'
 import { sql } from 'drizzle-orm'
+
+import { db } from '../lib/db'
 
 async function check() {
   console.log('--- SHOW TABLES ---')

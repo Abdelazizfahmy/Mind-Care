@@ -30,7 +30,7 @@ async function setupStorage() {
     const { error: createError } = await supabase.storage.createBucket(STORAGE_BUCKET, {
       public: true,
       fileSizeLimit: 52428800, // 50MB
-      allowedMimeTypes: ['image/jpeg', 'image/png', 'application/pdf']
+      allowedMimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf']
     });
 
     if (createError) {
@@ -43,7 +43,7 @@ async function setupStorage() {
     await supabase.storage.updateBucket(STORAGE_BUCKET, {
       public: true,
       fileSizeLimit: 52428800,
-      allowedMimeTypes: ['image/jpeg', 'image/png', 'application/pdf']
+      allowedMimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf']
     });
   }
 }

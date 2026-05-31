@@ -55,7 +55,8 @@ export async function updateSession(request: NextRequest) {
     pathname === '/' ||
     pathname.startsWith('/auth') ||
     pathname.startsWith('/share') ||
-    pathname.startsWith('/api')
+    pathname.startsWith('/api') ||
+    pathname.startsWith('/supabase-api')
 
   // Redirect to login if the user is not authenticated and the path is not public
   if (!user && !isPublicPath) {

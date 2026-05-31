@@ -2,6 +2,7 @@
 
 import { useLanguage } from '@/lib/contexts/language-context'
 import { cn } from '@/lib/utils'
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 interface MonitoringClientProps {

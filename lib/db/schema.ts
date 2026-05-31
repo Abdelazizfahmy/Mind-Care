@@ -31,6 +31,7 @@ export const users = pgTable(
     id: varchar('id', { length: USER_ID_LENGTH }).primaryKey(),
     email: varchar('email', { length: VARCHAR_LENGTH }).notNull().unique(),
     role: varchar('role', { length: VARCHAR_LENGTH }).notNull().default('user'),
+    isDeleted: boolean('is_deleted').notNull().default(false),
     createdAt: timestamp('created_at').notNull().defaultNow(),
     updatedAt: timestamp('updated_at').defaultNow()
   },
@@ -65,7 +66,8 @@ export const chats = pgTable(
       enum: ['public', 'private']
     })
       .notNull()
-      .default('private')
+      .default('private'),
+    isDeleted: boolean('is_deleted').notNull().default(false)
   },
   table => [
     // Indexes
@@ -440,6 +442,17 @@ export const userProfiles = pgTable(
     locationPermission: boolean('location_permission').notNull().default(false),
     latitude: doublePrecision('latitude'),
     longitude: doublePrecision('longitude'),
+    
+    // Detailed Intake & Clinical History Columns
+    hasPreviousDiagnosis: varchar('has_previous_diagnosis', { length: VARCHAR_LENGTH }),
+    previousDiagnoses: jsonb('previous_diagnoses').$type<string[]>().default(sql`'[]'::jsonb`),
+    currentTherapy: boolean('current_therapy').notNull().default(false),
+    relationshipStatus: varchar('relationship_status', { length: VARCHAR_LENGTH }),
+    primaryStressors: jsonb('primary_stressors').$type<string[]>().default(sql`'[]'::jsonb`),
+    sleepHabits: varchar('sleep_habits', { length: VARCHAR_LENGTH }),
+    dietaryPreferences: varchar('dietary_preferences', { length: VARCHAR_LENGTH }),
+    isDeleted: boolean('is_deleted').notNull().default(false),
+
     createdAt: timestamp('created_at').notNull().defaultNow(),
     updatedAt: timestamp('updated_at').defaultNow()
   },
@@ -456,6 +469,42 @@ export const userProfiles = pgTable(
 
 export type UserProfile = InferSelectModel<typeof userProfiles>
 export type NewUserProfile = typeof userProfiles.$inferInsert
+
+// Medical Reports & Scans table
+export const medicalReports = pgTable(
+  'medical_reports',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    reportType: varchar('report_type', { length: VARCHAR_LENGTH }).notNull(),
+    fileUrl: text('file_url').notNull(),
+    fileType: varchar('file_type', { length: VARCHAR_LENGTH }).notNull(),
+    notes: text('notes'),
+    analysisResult: text('analysis_result'),
+    isDeleted: boolean('is_deleted').notNull().default(false),
+    createdAt: timestamp('created_at').notNull().defaultNow(),
+    updatedAt: timestamp('updated_at').defaultNow()
+  },
+  table => [
+    index('medical_reports_user_id_idx').on(table.userId),
+    
+    pgPolicy('users_manage_own_medical_reports', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type MedicalReport = InferSelectModel<typeof medicalReports>
+export type NewMedicalReport = typeof medicalReports.$inferInsert
 
 // Personality Profiles table
 export const personalityProfiles = pgTable(
@@ -670,3 +719,613 @@ export const userActivityLogs = pgTable(
 ).enableRLS()
 
 export type UserActivityLog = InferSelectModel<typeof userActivityLogs>
+
+// Mood Entries table
+export const moodEntries = pgTable(
+  'mood_entries',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    date: timestamp('date').notNull().defaultNow(),
+    moodScore: integer('mood_score').notNull(),
+    emotionTags: jsonb('emotion_tags').$type<string[]>().default(sql`'[]'::jsonb`),
+    energyLevel: integer('energy_level').notNull(),
+    notes: text('notes'),
+    triggers: jsonb('triggers').$type<string[]>().default(sql`'[]'::jsonb`),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('mood_entries_user_id_idx').on(table.userId),
+    index('mood_entries_date_idx').on(table.date),
+    
+    pgPolicy('users_manage_own_mood_entries', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type MoodEntry = InferSelectModel<typeof moodEntries>
+
+// Sleep Entries table
+export const sleepEntries = pgTable(
+  'sleep_entries',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    date: timestamp('date').notNull().defaultNow(),
+    durationHours: doublePrecision('duration_hours').notNull(),
+    qualityRating: integer('quality_rating').notNull(),
+    disturbances: jsonb('disturbances').$type<string[]>().default(sql`'[]'::jsonb`),
+    bedtime: timestamp('bedtime'),
+    wakeTime: timestamp('wake_time'),
+    dreams: text('dreams'),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('sleep_entries_user_id_idx').on(table.userId),
+    index('sleep_entries_date_idx').on(table.date),
+    
+    pgPolicy('users_manage_own_sleep_entries', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type SleepEntry = InferSelectModel<typeof sleepEntries>
+
+// Activity Entries table
+export const activityEntries = pgTable(
+  'activity_entries',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    date: timestamp('date').notNull().defaultNow(),
+    activityType: varchar('activity_type', { length: VARCHAR_LENGTH }).notNull(),
+    durationMinutes: integer('duration_minutes').notNull(),
+    intensityLevel: integer('intensity_level').notNull(),
+    moodBefore: integer('mood_before'),
+    moodAfter: integer('mood_after'),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('activity_entries_user_id_idx').on(table.userId),
+    index('activity_entries_date_idx').on(table.date),
+    
+    pgPolicy('users_manage_own_activity_entries', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type ActivityEntry = InferSelectModel<typeof activityEntries>
+
+// Nutrition Entries table
+export const nutritionEntries = pgTable(
+  'nutrition_entries',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    date: timestamp('date').notNull().defaultNow(),
+    foodName: text('food_name').notNull(),
+    caloriesKcal: doublePrecision('calories_kcal').notNull(),
+    proteinGrams: doublePrecision('protein_grams').default(0),
+    carbsGrams: doublePrecision('carbs_grams').default(0),
+    fatsGrams: doublePrecision('fats_grams').default(0),
+    sugarGrams: doublePrecision('sugar_grams').default(0),
+    sodiumMg: doublePrecision('sodium_mg').default(0),
+    barcode: varchar('barcode', { length: VARCHAR_LENGTH }),
+    fdcId: varchar('fdc_id', { length: VARCHAR_LENGTH }),
+    mealQuality: integer('meal_quality'),
+    hydrationLiters: doublePrecision('hydration_liters').default(0),
+    caffeineIntakeMg: integer('caffeine_intake_mg').default(0),
+    alcoholIntakeUnits: doublePrecision('alcohol_intake_units').default(0),
+    source: varchar('source', { length: VARCHAR_LENGTH }).default('manual'),
+    notes: text('notes'),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('nutrition_entries_user_id_idx').on(table.userId),
+    index('nutrition_entries_date_idx').on(table.date),
+    
+    pgPolicy('users_manage_own_nutrition_entries', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type NutritionEntry = InferSelectModel<typeof nutritionEntries>
+
+// Social Entries table
+export const socialEntries = pgTable(
+  'social_entries',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    date: timestamp('date').notNull().defaultNow(),
+    interactionCount: integer('interaction_count').notNull(),
+    isolationScore: integer('isolation_score').notNull(),
+    relationshipQuality: integer('relationship_quality').notNull(),
+    eventType: varchar('event_type', { length: VARCHAR_LENGTH }),
+    notes: text('notes'),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('social_entries_user_id_idx').on(table.userId),
+    index('social_entries_date_idx').on(table.date),
+    
+    pgPolicy('users_manage_own_social_entries', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type SocialEntry = InferSelectModel<typeof socialEntries>
+
+// Stress Events table
+export const stressEvents = pgTable(
+  'stress_events',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    date: timestamp('date').notNull().defaultNow(),
+    stressorType: varchar('stressor_type', { length: VARCHAR_LENGTH }).notNull(),
+    severity: integer('severity').notNull(),
+    copingResponse: text('coping_response'),
+    outcome: varchar('outcome', { length: VARCHAR_LENGTH }),
+    notes: text('notes'),
+    durationMinutes: integer('duration_minutes'),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('stress_events_user_id_idx').on(table.userId),
+    index('stress_events_date_idx').on(table.date),
+    
+    pgPolicy('users_manage_own_stress_events', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type StressEvent = InferSelectModel<typeof stressEvents>
+
+// Environment Entries table
+export const environmentEntries = pgTable(
+  'environment_entries',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    date: timestamp('date').notNull().defaultNow(),
+    weatherCondition: varchar('weather_condition', { length: VARCHAR_LENGTH }),
+    tempCelsius: doublePrecision('temp_celsius'),
+    humidityPercent: doublePrecision('humidity_percent'),
+    uvIndex: doublePrecision('uv_index'),
+    airQualityPm25: doublePrecision('air_quality_pm25'),
+    noiseLevel: integer('noise_level'),
+    locationCity: varchar('location_city', { length: VARCHAR_LENGTH }),
+    lightExposureHours: doublePrecision('light_exposure_hours'),
+    seasonalNotes: text('seasonal_notes'),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('environment_entries_user_id_idx').on(table.userId),
+    index('environment_entries_date_idx').on(table.date),
+    
+    pgPolicy('users_manage_own_environment_entries', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type EnvironmentEntry = InferSelectModel<typeof environmentEntries>
+
+// Substance Entries table
+export const substanceEntries = pgTable(
+  'substance_entries',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    date: timestamp('date').notNull().defaultNow(),
+    substanceType: varchar('substance_type', { length: VARCHAR_LENGTH }),
+    amount: varchar('amount', { length: VARCHAR_LENGTH }),
+    frequency: varchar('frequency', { length: VARCHAR_LENGTH }),
+    medicationAdherence: boolean('medication_adherence').default(true),
+    withdrawalSymptoms: jsonb('withdrawal_symptoms').$type<string[]>().default(sql`'[]'::jsonb`),
+    notes: text('notes'),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('substance_entries_user_id_idx').on(table.userId),
+    index('substance_entries_date_idx').on(table.date),
+    
+    pgPolicy('users_manage_own_substance_entries', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type SubstanceEntry = InferSelectModel<typeof substanceEntries>
+
+// Thought Records table
+export const thoughtRecords = pgTable(
+  'thought_records',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    date: timestamp('date').notNull().defaultNow(),
+    situation: text('situation').notNull(),
+    automaticThought: text('automatic_thought').notNull(),
+    emotion: text('emotion').notNull(),
+    emotionIntensity: integer('emotion_intensity').notNull(),
+    cognitiveDistortion: varchar('cognitive_distortion', { length: VARCHAR_LENGTH }),
+    rationalResponse: text('rational_response').notNull(),
+    newEmotionIntensity: integer('new_emotion_intensity').notNull(),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('thought_records_user_id_idx').on(table.userId),
+    index('thought_records_date_idx').on(table.date),
+    
+    pgPolicy('users_manage_own_thought_records', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type ThoughtRecord = InferSelectModel<typeof thoughtRecords>
+
+// Therapy Goals table
+export const therapyGoals = pgTable(
+  'therapy_goals',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: varchar('title', { length: VARCHAR_LENGTH }).notNull(),
+    description: text('description'),
+    category: varchar('category', { length: VARCHAR_LENGTH }),
+    targetDate: timestamp('target_date'),
+    status: varchar('status', { length: VARCHAR_LENGTH, enum: ['pending', 'in-progress', 'completed', 'failed'] }).default('pending'),
+    progressPercent: integer('progress_percent').default(0),
+    milestones: jsonb('milestones').$type<{ id: string; text: string; completed: boolean }[]>().default(sql`'[]'::jsonb`),
+    streakDays: integer('streak_days').default(0),
+    createdAt: timestamp('created_at').notNull().defaultNow(),
+    updatedAt: timestamp('updated_at').defaultNow()
+  },
+  table => [
+    index('therapy_goals_user_id_idx').on(table.userId),
+    
+    pgPolicy('users_manage_own_goals', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type TherapyGoal = InferSelectModel<typeof therapyGoals>
+
+// Clinical Assessments table
+export const clinicalAssessments = pgTable(
+  'clinical_assessments',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    assessmentType: varchar('assessment_type', { length: VARCHAR_LENGTH, enum: ['PHQ9', 'GAD7', 'DASS21'] }).notNull(),
+    responses: jsonb('responses').$type<{ questionId: string; score: number }[]>().notNull(),
+    totalScore: integer('total_score').notNull(),
+    severityLevel: varchar('severity_level', { length: VARCHAR_LENGTH }).notNull(),
+    subscaleScores: jsonb('subscale_scores').$type<Record<string, number>>(),
+    administeredAt: timestamp('administered_at').notNull().defaultNow(),
+    expiresAt: timestamp('expires_at'),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('clinical_assessments_user_id_idx').on(table.userId),
+    index('clinical_assessments_type_idx').on(table.assessmentType),
+    
+    pgPolicy('users_manage_own_clinical_assessments', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type ClinicalAssessment = InferSelectModel<typeof clinicalAssessments>
+
+// Personality Assessments table
+export const personalityAssessments = pgTable(
+  'personality_assessments',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    assessmentType: varchar('assessment_type', { length: VARCHAR_LENGTH, enum: ['BIG_FIVE', 'MBTI', 'ATTACHMENT', 'DARK_TRIAD', 'EQ', 'COPING_STYLE', 'PERSONALITY_DISORDER'] }).notNull(),
+    responses: jsonb('responses').$type<Record<string, any>>().notNull(),
+    dimensionScores: jsonb('dimension_scores').$type<Record<string, number>>().notNull(),
+    resultSummary: text('result_summary'),
+    administeredAt: timestamp('administered_at').notNull().defaultNow(),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('personality_assessments_user_id_idx').on(table.userId),
+    index('personality_assessments_type_idx').on(table.assessmentType),
+    
+    pgPolicy('users_manage_own_personality_assessments', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type PersonalityAssessment = InferSelectModel<typeof personalityAssessments>
+
+// Composite Mental Health Scores table
+export const mentalHealthScores = pgTable(
+  'mental_health_scores',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    date: timestamp('date').notNull().defaultNow(),
+    compositeScore: integer('composite_score').notNull(),
+    depressionScore: integer('depression_score'),
+    anxietyScore: integer('anxiety_score'),
+    stressScore: integer('stress_score'),
+    moodTrendScore: integer('mood_trend_score'),
+    sleepScore: integer('sleep_score'),
+    socialScore: integer('social_score'),
+    activityScore: integer('activity_score'),
+    copingScore: integer('coping_score'),
+    riskLevel: varchar('risk_level', { length: VARCHAR_LENGTH, enum: ['low', 'moderate', 'high', 'critical'] }).notNull(),
+    contributingFactors: jsonb('contributing_factors').$type<string[]>().default(sql`'[]'::jsonb`),
+    aiAnalysis: text('ai_analysis'),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('mental_health_scores_user_id_idx').on(table.userId),
+    index('mental_health_scores_date_idx').on(table.date),
+    
+    pgPolicy('users_manage_own_mhs', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type MentalHealthScore = InferSelectModel<typeof mentalHealthScores>
+
+// Drug Interactions table
+export const drugInteractions = pgTable(
+  'drug_interactions',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    drugA: varchar('drug_a', { length: VARCHAR_LENGTH }).notNull(),
+    drugB: varchar('drug_b', { length: VARCHAR_LENGTH }).notNull(),
+    severityLevel: varchar('severity_level', { length: VARCHAR_LENGTH, enum: ['minor', 'moderate', 'major', 'contraindicated'] }).notNull(),
+    mechanism: text('mechanism'),
+    clinicalEffect: text('clinical_effect'),
+    managementAdvice: text('management_advice'),
+    sources: jsonb('sources').$type<{ name: string; url: string }[]>().default(sql`'[]'::jsonb`),
+    lastVerifiedAt: timestamp('last_verified_at').notNull().defaultNow(),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('drug_interactions_pair_idx').on(table.drugA, table.drugB),
+    
+    pgPolicy('anyone_can_read_interactions', {
+      as: 'permissive',
+      for: 'select',
+      to: 'public',
+      using: sql`true`
+    })
+  ]
+).enableRLS()
+
+export type DrugInteraction = InferSelectModel<typeof drugInteractions>
+
+// User Medications table
+export const userMedications = pgTable(
+  'user_medications',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    medicationName: varchar('medication_name', { length: VARCHAR_LENGTH }).notNull(),
+    rxcui: varchar('rxcui', { length: VARCHAR_LENGTH }),
+    fdaNdc: varchar('fda_ndc', { length: VARCHAR_LENGTH }),
+    dosage: varchar('dosage', { length: VARCHAR_LENGTH }),
+    frequency: varchar('frequency', { length: VARCHAR_LENGTH }),
+    prescribedFor: varchar('prescribed_for', { length: VARCHAR_LENGTH }),
+    startDate: timestamp('start_date'),
+    endDate: timestamp('end_date'),
+    isActive: boolean('is_active').notNull().default(true),
+    sideEffects: jsonb('side_effects').$type<string[]>().default(sql`'[]'::jsonb`),
+    notes: text('notes'),
+    createdAt: timestamp('created_at').notNull().defaultNow(),
+    updatedAt: timestamp('updated_at').defaultNow()
+  },
+  table => [
+    index('user_medications_user_id_idx').on(table.userId),
+    
+    pgPolicy('users_manage_own_medications', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type UserMedication = InferSelectModel<typeof userMedications>
+
+// Preventive Recommendations table
+export const preventiveRecommendations = pgTable(
+  'preventive_recommendations',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    age: integer('age').notNull(),
+    sex: varchar('sex', { length: VARCHAR_LENGTH }).notNull(),
+    recommendationId: varchar('recommendation_id', { length: VARCHAR_LENGTH }).notNull(),
+    title: text('title').notNull(),
+    shortDescription: text('short_description'),
+    url: text('url'),
+    category: varchar('category', { length: VARCHAR_LENGTH }),
+    lastUpdated: timestamp('last_updated'),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('preventive_recommendations_user_id_idx').on(table.userId),
+    
+    pgPolicy('users_manage_own_recommendations', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type PreventiveRecommendation = InferSelectModel<typeof preventiveRecommendations>
+
+// Local Facilities table
+export const localFacilities = pgTable(
+  'local_facilities',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    zipCode: varchar('zip_code', { length: 20 }).notNull(),
+    facilityName: varchar('facility_name', { length: VARCHAR_LENGTH }).notNull(),
+    serviceType: varchar('service_type', { length: VARCHAR_LENGTH }),
+    address: text('address'),
+    phone: varchar('phone', { length: 50 }),
+    distanceMiles: doublePrecision('distance_miles'),
+    locationCoordinates: jsonb('location_coordinates').$type<{ lat: number; lng: number }>(),
+    lastCheckedAt: timestamp('last_checked_at').notNull().defaultNow()
+  },
+  table => [
+    index('local_facilities_user_id_idx').on(table.userId),
+    
+    pgPolicy('users_manage_own_facilities', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type LocalFacility = InferSelectModel<typeof localFacilities>
+

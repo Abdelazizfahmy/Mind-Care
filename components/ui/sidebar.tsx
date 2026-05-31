@@ -6,8 +6,8 @@ import { Slot } from '@radix-ui/react-slot'
 import { cva, VariantProps } from 'class-variance-authority'
 import { PanelLeft, PanelRight } from 'lucide-react'
 
-import { cn } from '@/lib/utils/index'
 import { useLanguage } from '@/lib/contexts/language-context'
+import { cn } from '@/lib/utils/index'
 
 import { useIsMobile } from '@/hooks/use-mobile'
 

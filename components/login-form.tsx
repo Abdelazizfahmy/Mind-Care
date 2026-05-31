@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
+import { useLanguage } from '@/lib/contexts/language-context'
 import { createClient } from '@/lib/supabase/client'
 import { cn } from '@/lib/utils/index'
 
@@ -18,7 +19,6 @@ import {
 import { IconFacebook, IconGoogleColored, IconLogo } from '@/components/ui/icons'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { useLanguage } from '@/lib/contexts/language-context'
 
 import { PasswordInput } from './ui/password-input'
 

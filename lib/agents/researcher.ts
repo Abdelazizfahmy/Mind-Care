@@ -10,20 +10,24 @@ import { createQuestionTool } from '../tools/question'
 import { scrapeTool } from '../tools/scrape'
 import { createSearchTool } from '../tools/search'
 import { createTodoTools } from '../tools/todo'
+import { pharmacologyTool } from '../tools/pharmacology'
+import { nutritionSearchTool } from '../tools/nutrition-search'
+import { environmentalSensorTool } from '../tools/environmental-sensor'
+import { mentalHealthAnalyzerTool } from '../tools/mental-health-analyzer'
 import { SearchMode } from '../types/search'
 import { getModel } from '../utils/registry'
 import { isTracingEnabled } from '../utils/telemetry'
 
 import {
+  CASE_INSTRUCTIONS,
+  COACHING_ALGORITHM,
+  CRISIS_DATABASE,
+  CULTURAL_PERSONALIZATION
+} from './prompts/coaching-core'
+import {
   getAdaptiveModePrompt,
   QUICK_MODE_PROMPT
 } from './prompts/search-mode-prompts'
-import {
-  COACHING_ALGORITHM,
-  CRISIS_DATABASE,
-  CASE_INSTRUCTIONS,
-  CULTURAL_PERSONALIZATION
-} from './prompts/coaching-core'
 
 // Enhanced wrapper function with better type safety and streaming support
 function wrapSearchToolForQuickMode<
@@ -116,7 +120,18 @@ export function createResearcher({
       case 'adaptive':
       default:
         systemPrompt = getAdaptiveModePrompt()
-        activeToolsList = ['search', 'fetch', 'scrape', 'crawl', 'map', 'todoWrite']
+        activeToolsList = [
+          'search',
+          'fetch',
+          'scrape',
+          'crawl',
+          'map',
+          'todoWrite',
+          'pharmacologyCheck',
+          'nutritionSearch',
+          'environmentalSensor',
+          'mentalHealthAnalysis'
+        ]
         console.log(
           `[Researcher] Adaptive mode: maxSteps=50, tools=[${activeToolsList.join(', ')}]`
         )
@@ -133,6 +148,10 @@ export function createResearcher({
       crawl: crawlTool,
       map: mapTool,
       askQuestion: askQuestionTool,
+      pharmacologyCheck: pharmacologyTool,
+      nutritionSearch: nutritionSearchTool,
+      environmentalSensor: environmentalSensorTool,
+      mentalHealthAnalysis: mentalHealthAnalyzerTool,
       ...todoTools
     } as ResearcherTools
 

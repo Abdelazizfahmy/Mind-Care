@@ -1,9 +1,11 @@
 'use client'
 
+import Link from 'next/link'
+
 import { useLanguage } from '@/lib/contexts/language-context'
 import { cn } from '@/lib/utils'
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import Link from 'next/link'
 
 interface ErrorPageClientProps {
   errorMessage: string | null

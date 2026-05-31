@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
+import { useLanguage } from '@/lib/contexts/language-context'
 import { createClient } from '@/lib/supabase/client'
 import { cn } from '@/lib/utils/index'
 
@@ -15,7 +16,6 @@ import {
 } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { useLanguage } from '@/lib/contexts/language-context'
 
 export function UpdatePasswordForm({
   className,

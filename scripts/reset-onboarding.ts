@@ -1,6 +1,7 @@
+import { eq } from 'drizzle-orm'
+
 import { db } from '../lib/db'
 import { userProfiles } from '../lib/db/schema'
-import { eq } from 'drizzle-orm'
 
 async function reset() {
   const userId = 'c97d0a33-7c35-4b56-bb2a-b205216c8d06'

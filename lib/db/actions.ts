@@ -270,20 +270,20 @@ export async function deleteMessagesFromIndex(
 }
 
 /**
- * Get all chats for a user
+ * Get all chats for a user (filtering out soft-deleted ones)
  */
 export async function getChats(userId: string): Promise<Chat[]> {
   return withRLS(userId, async tx => {
     return tx
       .select()
       .from(chats)
-      .where(eq(chats.userId, userId))
+      .where(and(eq(chats.userId, userId), eq(chats.isDeleted, false)))
       .orderBy(desc(chats.createdAt))
   })
 }
 
 /**
- * Get chats with pagination
+ * Get chats with pagination (filtering out soft-deleted ones)
  */
 export async function getChatsPage(
   userId: string,
@@ -295,7 +295,7 @@ export async function getChatsPage(
       const results = await tx
         .select()
         .from(chats)
-        .where(eq(chats.userId, userId))
+        .where(and(eq(chats.userId, userId), eq(chats.isDeleted, false)))
         .orderBy(desc(chats.createdAt))
         .limit(limit)
         .offset(offset)
@@ -314,7 +314,7 @@ export async function getChatsPage(
 }
 
 /**
- * Delete a chat
+ * Delete a chat (soft-delete, keeps in database but hides from user)
  */
 export async function deleteChat(
   chatId: string,
@@ -333,8 +333,11 @@ export async function deleteChat(
         return { success: false, error: 'Unauthorized' }
       }
 
-      // Delete the chat (messages and parts will cascade)
-      await tx.delete(chats).where(eq(chats.id, chatId))
+      // Soft delete the chat by updating isDeleted = true
+      await tx
+        .update(chats)
+        .set({ isDeleted: true })
+        .where(eq(chats.id, chatId))
 
       return { success: true }
     })

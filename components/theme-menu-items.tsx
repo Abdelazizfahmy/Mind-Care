@@ -4,8 +4,9 @@ import { useTheme } from 'next-themes'
 
 import { Laptop, Moon, Sun } from 'lucide-react'
 
-import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useLanguage } from '@/lib/contexts/language-context'
+
+import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 
 export function ThemeMenuItems() {
   const { setTheme } = useTheme()

@@ -1,5 +1,6 @@
-import { db } from '../lib/db'
 import { sql } from 'drizzle-orm'
+
+import { db } from '../lib/db'
 
 async function check() {
   console.log('--- MESSAGE PARTS ---')

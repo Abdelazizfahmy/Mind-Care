@@ -9,102 +9,59 @@ export type PromptTemplate = {
 }
 
 export const promptTemplates: PromptTemplate[] = [
-  // Research
   {
-    id: 'summarize-site',
-    label: 'Summarize Website',
-    description: 'Get a comprehensive summary of a health/medical website or study URL',
-    icon: 'Globe',
-    prompt: 'Crawl and summarize the key clinical findings, methodology, cohort size, outcomes, and limitations of this study or website: {url}. Synthesize a structured evidence-based summary.',
-    variables: ['url'],
+    id: 'mental-health-roadmap',
+    label: 'Mental Health Roadmap',
+    description: 'Create a tailored positive psychology roadmap for your needs',
+    icon: 'HeartPulse',
+    prompt: 'Create a detailed positive psychology and mental coaching roadmap for my current profile, focusing on stress relief, personal strengths, and concrete daily practices. Focus area: {focus_area}. Make the response warm, positive, encouraging, and highly actionable in Arab/Egyptian culture.',
+    variables: ['focus_area'],
     category: 'research'
   },
   {
-    id: 'find-news',
-    label: 'Latest News',
-    description: 'Find the most recent news on health, medicine, treatments, or wellness',
-    icon: 'Newspaper',
-    prompt: 'Find and summarize the latest news, medical announcements, or clinical studies regarding: {topic}. Include verified sources, publication dates, and clinical implications.',
-    variables: ['topic'],
+    id: 'drug-safety-effects',
+    label: 'Drug Side-Effects',
+    description: 'Examine drug interactions, safety alerts, and side effects',
+    icon: 'Activity',
+    prompt: 'Please perform an in-depth clinical search and pharmacological analysis on this medication: {medication}. Detail its primary uses, side effects, dangerous drug-drug interactions (e.g. avoiding NSAIDs with SSRIs or lithium), and safety recommendations for patients in Egypt and the Arab world. Provide a standard legal disclaimer that this is educational screening only.',
+    variables: ['medication'],
     category: 'research'
   },
   {
-    id: 'academic-search',
+    id: 'personality-diagnosis-check',
+    label: 'Personality & Diagnosis',
+    description: 'Understand diagnostic profiles, traits, and behavioral markers',
+    icon: 'ClipboardList',
+    prompt: 'Analyze the diagnostic criteria, common presentation, behavioral markers, and self-care strategies for the following psychological or cognitive condition: {condition}. Provide a structured, reassuring, and evidence-based clinical snapshot. Reassure the user, explain that this is for personal awareness, and avoid clinical labeling.',
+    variables: ['condition'],
+    category: 'research'
+  },
+  {
+    id: 'medical-jargon-scans',
+    label: 'Explain Scans & Reports',
+    description: 'Translate medical jargon, lab results, or scans into plain language',
+    icon: 'FileText',
+    prompt: 'Decode and translate into plain patient-friendly language the standard medical abbreviations, laboratory findings, or imaging results regarding: {report_jargon}. Explain what typical ranges mean (e.g. HbA1c, TSH, CBC values) and suggest clarifying questions to ask a doctor.',
+    variables: ['report_jargon'],
+    category: 'research'
+  },
+  {
+    id: 'clinical-consultation-prep',
+    label: 'Consultation Prep',
+    description: 'Prepare clinical symptoms logs and questions for your doctor',
+    icon: 'Sparkles',
+    prompt: 'Help me prepare a comprehensive list of symptoms, timelines, medical history notes, and critical questions to share with my doctor or therapist for my upcoming consultation regarding: {medical_concern}. Structured as a patient diary card.',
+    variables: ['medical_concern'],
+    category: 'research'
+  },
+  {
+    id: 'academic-medical-research',
     label: 'Academic Research',
-    description: 'Search medical databases, clinical trials, and scholarly publications',
+    description: 'Deep-dive peer-reviewed databases and clinical trial consensus',
     icon: 'GraduationCap',
-    prompt: 'Search for peer-reviewed medical publications, clinical trials, or meta-analyses on: {topic}. Synthesize the consensus, major study endpoints, and cite the publications.',
-    variables: ['topic'],
+    prompt: 'Search medical databases (like PubMed, clinical trials, and meta-analyses) to synthesize the current clinical consensus and latest scientific breakthroughs on: {medical_topic}. Include verified clinical endpoints, citations, and inline sources.',
+    variables: ['medical_topic'],
     category: 'research'
-  },
-  {
-    id: 'deep-dive',
-    label: 'Deep Research',
-    description: 'In-depth health/psychological research using multiple clinical sources',
-    icon: 'Search',
-    prompt: 'Conduct a deep scientific review of: {topic}. Search medical databases, clinical guidelines, and research papers. Synthesize a comprehensive, evidence-based report outlining mechanism of action, interventions, and citations.',
-    variables: ['topic'],
-    category: 'research'
-  },
-
-  // Analysis
-  {
-    id: 'compare-topics',
-    label: 'Compare X vs Y',
-    description: 'Compare two health topics, medical treatments, or therapy modalities',
-    icon: 'GitCompareArrows',
-    prompt: 'Compare {topic_a} vs {topic_b}. Research peer-reviewed studies to compare their mechanisms, efficacy rates, side effects/adverse events, contraindications, and clinical recommendations.',
-    variables: ['topic_a', 'topic_b'],
-    category: 'comparison'
-  },
-  {
-    id: 'competitor-analysis',
-    label: 'Competitor Analysis',
-    description: 'Compare different healthcare models, providers, networks, or medical companies',
-    icon: 'Target',
-    prompt: 'Research and compare different healthcare providers, wellness networks, or digital care options for: {company}. Evaluate their services, clinical care models, user feedback, and accessibility.',
-    variables: ['company'],
-    category: 'analysis'
-  },
-  {
-    id: 'market-research',
-    label: 'Market Research',
-    description: 'Research a health market or healthcare industry',
-    icon: 'TrendingUp',
-    prompt: 'Conduct market research on the healthcare sector: {industry}. Find market size, leading healthcare providers, technological trends, regulatory approvals, and growth projections.',
-    variables: ['industry'],
-    category: 'analysis'
-  },
-
-  // Extraction
-  {
-    id: 'extract-data',
-    label: 'Extract Data',
-    description: 'Extract specific health metrics from a URL',
-    icon: 'Database',
-    prompt: 'Scrape this health resource URL: {url} and extract the following data/metrics: {data_type}. Present the extracted medical or health statistics in a structured table.',
-    variables: ['url', 'data_type'],
-    category: 'extraction'
-  },
-  {
-    id: 'map-website',
-    label: 'Map Website',
-    description: 'Discover pages on a health portal or medical site',
-    icon: 'Map',
-    prompt: 'Map the sitemap and structure of the health/medical portal: {url}. Categorize the pages (e.g., patient education, clinical guidelines, doctor directories, research).',
-    variables: ['url'],
-    category: 'extraction'
-  },
-
-  // Monitoring
-  {
-    id: 'tech-stack',
-    label: 'Tech Stack Analysis',
-    description: 'Analyze the technology stack of a website',
-    icon: 'Code',
-    prompt: 'Analyze the technology stack of {url}. Identify frameworks, analytics, and infrastructure used.',
-    variables: ['url'],
-    category: 'analysis'
   }
 ]
 

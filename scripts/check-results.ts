@@ -1,6 +1,7 @@
-import { db } from '../lib/db'
-import { userProfiles, personalityProfiles, doctors } from '../lib/db/schema'
 import { desc } from 'drizzle-orm'
+
+import { db } from '../lib/db'
+import { doctors,personalityProfiles, userProfiles } from '../lib/db/schema'
 
 async function check() {
   console.log('--- USER PROFILES ---')

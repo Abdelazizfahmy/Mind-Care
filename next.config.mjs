@@ -34,7 +34,20 @@ const nextConfig = {
       fullUrl: false
     }
   },
-  reactStrictMode: true
+  reactStrictMode: true,
+  async rewrites() {
+    const supabaseUrl = process.env.SUPABASE_INTERNAL_URL || 'http://supabase-kong:8000'
+    return [
+      {
+        source: '/supabase-api/:path*',
+        destination: `${supabaseUrl}/:path*`
+      },
+      {
+        source: '/auth/v1/:path*',
+        destination: `${supabaseUrl}/auth/v1/:path*`
+      }
+    ]
+  }
 }
 
 export default nextConfig

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
+import { useLanguage } from '@/lib/contexts/language-context'
 import {
   formatShortcutKeys,
   SHORTCUT_EVENTS,
@@ -16,7 +17,6 @@ import {
   DialogHeader,
   DialogTitle
 } from './ui/dialog'
-import { useLanguage } from '@/lib/contexts/language-context'
 
 const shortcutList: ShortcutDefinition[] = Object.values(SHORTCUTS).filter(
   s => s.id !== 'showShortcuts'

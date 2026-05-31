@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 
 import { toast } from 'sonner'
 
-import { Chat as DBChat } from '@/lib/db/schema'
 import { useLanguage } from '@/lib/contexts/language-context'
+import { Chat as DBChat } from '@/lib/db/schema'
 
 import {
   SidebarGroup,

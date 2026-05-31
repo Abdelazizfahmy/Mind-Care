@@ -6,8 +6,8 @@ import { usePathname } from 'next/navigation'
 
 import { User } from '@supabase/supabase-js'
 
-import { cn } from '@/lib/utils'
 import { useLanguage } from '@/lib/contexts/language-context'
+import { cn } from '@/lib/utils'
 
 import { useSidebar } from '@/components/ui/sidebar'
 

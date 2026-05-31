@@ -1,9 +1,11 @@
 'use server'
 
-import { and, eq, sql } from 'drizzle-orm'
+import { and, eq, desc, sql } from 'drizzle-orm'
 
 import {
   doctors,
+  medicalReports,
+  NewMedicalReport,
   NewPersonalityProfile,
   NewUserProfile,
   personalityProfiles,
@@ -50,6 +52,16 @@ export async function upsertUserProfile(profile: NewUserProfile) {
           locationPermission: profile.locationPermission,
           latitude: profile.latitude,
           longitude: profile.longitude,
+          
+          // Detailed Intake & Clinical History Columns
+          hasPreviousDiagnosis: profile.hasPreviousDiagnosis,
+          previousDiagnoses: profile.previousDiagnoses,
+          currentTherapy: profile.currentTherapy,
+          relationshipStatus: profile.relationshipStatus,
+          primaryStressors: profile.primaryStressors,
+          sleepHabits: profile.sleepHabits,
+          dietaryPreferences: profile.dietaryPreferences,
+          
           updatedAt: new Date()
         }
       })
@@ -297,5 +309,65 @@ export async function updateUserAvatar(userId: string, avatarUrl: string) {
       .returning()
 
     return upserted || null
+  })
+}
+
+/**
+ * Retrieve medical reports for a specific user (filtering out soft-deleted ones)
+ */
+export async function getMedicalReports(userId: string) {
+  return withOptionalRLS(userId, async tx => {
+    return tx
+      .select()
+      .from(medicalReports)
+      .where(and(eq(medicalReports.userId, userId), eq(medicalReports.isDeleted, false)))
+      .orderBy(desc(medicalReports.createdAt))
+  })
+}
+
+/**
+ * Save new uploaded medical report or scan metadata
+ */
+export async function saveMedicalReport(userId: string, report: NewMedicalReport) {
+  return withRLS(userId, async tx => {
+    const [saved] = await tx
+      .insert(medicalReports)
+      .values({
+        ...report,
+        userId
+      })
+      .returning()
+    return saved
+  })
+}
+
+/**
+ * Delete specific medical report record under user ownership (soft-delete)
+ */
+export async function deleteMedicalReport(userId: string, reportId: string) {
+  return withRLS(userId, async tx => {
+    const [deleted] = await tx
+      .update(medicalReports)
+      .set({ isDeleted: true, updatedAt: new Date() })
+      .where(and(eq(medicalReports.id, reportId), eq(medicalReports.userId, userId)))
+      .returning()
+    return deleted || null
+  })
+}
+
+/**
+ * Cache AI jargon translation explanation on the report
+ */
+export async function updateMedicalReportAnalysis(userId: string, reportId: string, analysisResult: string) {
+  return withRLS(userId, async tx => {
+    const [updated] = await tx
+      .update(medicalReports)
+      .set({
+        analysisResult,
+        updatedAt: new Date()
+      })
+      .where(and(eq(medicalReports.id, reportId), eq(medicalReports.userId, userId)))
+      .returning()
+    return updated || null
   })
 }

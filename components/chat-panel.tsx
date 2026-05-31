@@ -8,12 +8,12 @@ import { UseChatHelpers } from '@ai-sdk/react'
 import { ArrowUp, ChevronDown, Download, MessageCirclePlus, Square } from 'lucide-react'
 import { toast } from 'sonner'
 
+import { useLanguage } from '@/lib/contexts/language-context'
 import { SHORTCUT_EVENTS } from '@/lib/keyboard-shortcuts'
 import { UploadedFile } from '@/lib/types'
 import type { UIDataTypes, UIMessage, UITools } from '@/lib/types/ai'
 import type { ModelSelectorData } from '@/lib/types/model-selector'
 import { cn } from '@/lib/utils'
-import { useLanguage } from '@/lib/contexts/language-context'
 
 import { useArtifact } from './artifact/artifact-context'
 import { Button } from './ui/button'
@@ -186,7 +186,7 @@ export function ChatPanel({
     <div
       className={cn(
         'w-full bg-background group/form-container shrink-0',
-        messages.length > 0 ? 'sticky bottom-0 px-2 pb-2 md:pb-4' : 'px-6'
+        messages.length > 0 ? 'sticky bottom-0 px-3 pb-3 md:px-4 md:pb-4' : 'px-4 md:px-6'
       )}
     >
       {messages.length === 0 && (
@@ -218,7 +218,7 @@ export function ChatPanel({
         {messages.length > 0 && (
           <div
             className={cn(
-              'transition-opacity duration-100',
+              'transition-opacity duration-200',
               showScrollToBottomButton
                 ? 'opacity-100'
                 : 'pointer-events-none opacity-0'
@@ -229,13 +229,14 @@ export function ChatPanel({
               variant="outline"
               size="icon"
               className={cn(
-                'absolute -top-10 z-20 size-8 rounded-full shadow-md',
-                isRTL ? 'left-0' : 'right-0'
+                'absolute -top-12 md:-top-14 z-20 size-9 md:size-10 rounded-full shadow-lg hover:shadow-xl transition-all',
+                'bg-background/95 backdrop-blur-sm border-2',
+                isRTL ? 'left-1/2 -translate-x-1/2' : 'left-1/2 -translate-x-1/2'
               )}
               onClick={handleScrollToBottom}
-              title="Scroll to bottom"
+              title={t('scrollToBottom') || 'Scroll to bottom'}
             >
-              <ChevronDown size={16} />
+              <ChevronDown className="size-4 md:size-5" />
             </Button>
           </div>
         )}
@@ -243,7 +244,7 @@ export function ChatPanel({
         {sections.length > 0 && (
           <div
             className={cn(
-              'transition-opacity duration-100',
+              'transition-opacity duration-200',
               !showScrollToBottomButton && status === 'ready'
                 ? 'opacity-100'
                 : 'pointer-events-none opacity-0'
@@ -255,9 +256,9 @@ export function ChatPanel({
 
         <div
           className={cn(
-            'relative flex flex-col w-full gap-2 bg-muted rounded-3xl border border-input transition-shadow',
+            'relative flex flex-col w-full bg-muted rounded-3xl border border-input transition-all duration-200',
             isInputFocused &&
-              'ring-1 ring-ring/20 ring-offset-1 ring-offset-background/50'
+              'ring-2 ring-ring/30 ring-offset-2 ring-offset-background border-ring/50'
           )}
         >
           <Textarea
@@ -275,7 +276,7 @@ export function ChatPanel({
             value={input}
             disabled={isLoading || isToolInvocationInProgress()}
             className={cn(
-              "resize-none w-full min-h-12 bg-transparent border-0 p-3 md:p-4 text-sm placeholder:text-muted-foreground focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+              "resize-none w-full min-h-[52px] bg-transparent border-0 px-3 pt-3 pb-2 md:px-4 md:pt-4 md:pb-2 text-sm md:text-base placeholder:text-muted-foreground focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
               isRTL ? "text-right" : "text-left"
             )}
             onChange={handleInputChange}
@@ -286,7 +287,7 @@ export function ChatPanel({
                 !isComposing &&
                 !enterDisabled
               ) {
-                if (input.trim().length === 0) {
+                if (input.trim().length === 0 && uploadedFiles.filter(f => f.status === 'uploaded').length === 0) {
                   e.preventDefault()
                   return
                 }
@@ -301,8 +302,8 @@ export function ChatPanel({
           />
 
           {/* Bottom menu area */}
-          <div className={cn("flex items-center justify-between p-1.5 min-[340px]:p-2 md:p-3 gap-1 min-[340px]:gap-2", isRTL && "flex-row-reverse")}>
-            <div className="flex items-center gap-1 min-[340px]:gap-2">
+          <div className={cn("flex items-center justify-between px-2 py-2 md:px-3 md:py-2.5 gap-2 md:gap-3", isRTL && "flex-row-reverse")}>
+            <div className={cn("flex items-center gap-1.5 md:gap-2", isRTL && "flex-row-reverse")}>
               {!isGuest && (
                 <FileUploadButton
                   onFileSelect={async files => {
@@ -355,7 +356,7 @@ export function ChatPanel({
               )}
               <SearchModeSelector />
             </div>
-            <div className={cn("flex items-center gap-1 min-[340px]:gap-2", isRTL && "flex-row-reverse")}>
+            <div className={cn("flex items-center gap-1.5 md:gap-2", isRTL && "flex-row-reverse")}>
               {!isCloudDeployment && modelSelectorData && (
                 <ModelSelectorClient data={modelSelectorData} />
               )}
@@ -364,22 +365,22 @@ export function ChatPanel({
                   variant="outline"
                   size="icon"
                   onClick={handleNewChat}
-                  className="shrink-0 size-8 md:size-10 rounded-full group"
+                  className="shrink-0 size-9 md:size-10 rounded-full group hover:bg-accent"
                   type="button"
                   disabled={isLoading}
                 >
-                  <MessageCirclePlus className="size-4 group-hover:rotate-12 transition-all" />
+                  <MessageCirclePlus className="size-4 md:size-[18px] group-hover:rotate-12 transition-all" />
                 </Button>
               )}
               <Button
                 type={isLoading ? 'button' : 'submit'}
                 size={'icon'}
                 className={cn(
-                  isLoading && 'animate-pulse',
-                  'size-8 md:size-10 rounded-full shrink-0'
+                  'size-9 md:size-10 rounded-full shrink-0 shadow-sm',
+                  isLoading && 'animate-pulse'
                 )}
                 disabled={
-                  (input.length === 0 && !isLoading) || !hasAvailableModels
+                  (input.length === 0 && uploadedFiles.filter(f => f.status === 'uploaded').length === 0 && !isLoading) || !hasAvailableModels
                 }
                 onClick={isLoading ? stop : undefined}
                 title={
@@ -389,9 +390,9 @@ export function ChatPanel({
                 }
               >
                 {isLoading ? (
-                  <Square className="size-4 md:size-5" />
+                  <Square className="size-4 md:size-[18px]" />
                 ) : (
-                  <ArrowUp className="size-4 md:size-5" />
+                  <ArrowUp className="size-4 md:size-[18px]" />
                 )}
               </Button>
             </div>
@@ -444,10 +445,17 @@ export function ChatPanel({
         )}
         {/* Export button when chat has messages */}
         {messages.length > 0 && status === 'ready' && (
-          <div className="flex justify-center mt-2">
+          <div className="flex justify-center mt-3 md:mt-4">
             <button
               type="button"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground bg-muted/50 border border-border/50 rounded-full hover:bg-accent transition-all"
+              className={cn(
+                "flex items-center gap-2 px-4 py-2 text-xs md:text-sm",
+                "text-muted-foreground hover:text-foreground",
+                "bg-muted/50 hover:bg-accent border border-border/50 hover:border-border",
+                "rounded-full transition-all duration-200",
+                "shadow-sm hover:shadow-md",
+                "active:scale-95"
+              )}
               onClick={async () => {
                 try {
                   const response = await fetch('/api/export', {
@@ -471,8 +479,8 @@ export function ChatPanel({
                 }
               }}
             >
-              <Download className="h-3.5 w-3.5" />
-              {t('exportResearch')}
+              <Download className="h-3.5 w-3.5 md:h-4 md:w-4" />
+              <span className="font-medium">{t('exportResearch')}</span>
             </button>
           </div>
         )}

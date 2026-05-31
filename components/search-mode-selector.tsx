@@ -5,6 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 
 import { SEARCH_MODE_CONFIGS } from '@/lib/config/search-modes'
+import { useLanguage } from '@/lib/contexts/language-context'
 import { SearchMode } from '@/lib/types/search'
 import { cn } from '@/lib/utils'
 import {
@@ -12,7 +13,6 @@ import {
   setCookie,
   subscribeToCookieChange
 } from '@/lib/utils/cookies'
-import { useLanguage } from '@/lib/contexts/language-context'
 
 import { Button } from './ui/button'
 import {

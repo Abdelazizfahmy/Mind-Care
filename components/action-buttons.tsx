@@ -11,9 +11,9 @@ import {
   Search
 } from 'lucide-react'
 
-import { cn } from '@/lib/utils'
 import { useLanguage } from '@/lib/contexts/language-context'
 import type { TranslationKey } from '@/lib/i18n/translations'
+import { cn } from '@/lib/utils'
 
 import { Button } from './ui/button'
 
@@ -205,7 +205,7 @@ export function ActionButtons({
   }, [activeCategory, inputRef])
 
   // Calculate max height needed for samples (4 items * ~40px + padding)
-  const containerHeight = 'h-[180px]'
+  const containerHeight = 'min-h-[180px]'
   const promptSamples = language === 'ar' ? promptSamplesAr : promptSamplesEn
 
   return (
@@ -221,7 +221,7 @@ export function ActionButtons({
             activeCategory ? 'opacity-0 pointer-events-none' : 'opacity-100'
           )}
         >
-          <div className="flex flex-wrap justify-center gap-2 px-2">
+          <div className="flex flex-wrap justify-center gap-2 px-2 max-w-full">
             {actionCategories.map(category => {
               const Icon = category.icon
               const label = getCategoryLabel(category.key)
@@ -232,13 +232,15 @@ export function ActionButtons({
                   variant="outline"
                   size="sm"
                   className={cn(
-                    'flex items-center gap-2 whitespace-nowrap rounded-full',
-                    'text-xs sm:text-sm px-3 sm:px-4'
+                    'flex items-center gap-1.5 md:gap-2 whitespace-nowrap rounded-full',
+                    'text-xs md:text-sm px-3 py-2 md:px-4 md:py-2.5',
+                    'hover:bg-accent hover:text-accent-foreground transition-all',
+                    'shadow-sm hover:shadow-md'
                   )}
                   onClick={() => handleCategoryClick(category)}
                 >
-                  <Icon className="h-3 w-3 sm:h-4 sm:w-4" />
-                  <span>{label}</span>
+                  <Icon className="h-3.5 w-3.5 md:h-4 md:w-4 shrink-0" />
+                  <span className="font-medium">{label}</span>
                 </Button>
               )
             })}
@@ -248,8 +250,9 @@ export function ActionButtons({
         {/* Prompt samples */}
         <div
           className={cn(
-            'absolute inset-0 py-1 space-y-1 overflow-y-auto transition-opacity duration-300',
-            !activeCategory ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            'absolute inset-0 py-1 space-y-1.5 overflow-y-auto transition-opacity duration-300',
+            !activeCategory ? 'opacity-0 pointer-events-none' : 'opacity-100',
+            'scrollbar-thin scrollbar-thumb-muted-foreground/20 scrollbar-track-transparent'
           )}
         >
           {activeCategory &&
@@ -258,14 +261,15 @@ export function ActionButtons({
                 key={index}
                 type="button"
                 className={cn(
-                  'w-full text-left px-3 py-2 rounded-md text-sm',
-                  'hover:bg-muted transition-colors',
-                  'flex items-center gap-2 group'
+                  'w-full px-3 py-2.5 md:py-3 rounded-lg text-sm md:text-base',
+                  'hover:bg-accent/80 active:bg-accent transition-colors',
+                  'flex items-start gap-2.5 md:gap-3 group',
+                  language === 'ar' ? 'text-right' : 'text-left'
                 )}
                 onClick={() => handlePromptClick(prompt)}
               >
-                <Search className="h-3 w-3 text-muted-foreground flex-shrink-0 group-hover:text-foreground" />
-                <span className="line-clamp-1">{prompt}</span>
+                <Search className="h-4 w-4 md:h-[18px] md:w-[18px] text-muted-foreground flex-shrink-0 group-hover:text-foreground transition-colors mt-0.5" />
+                <span className="line-clamp-2 leading-relaxed">{prompt}</span>
               </button>
             ))}
         </div>

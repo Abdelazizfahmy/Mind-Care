@@ -9,11 +9,11 @@ import {
   MODEL_SELECTION_COOKIE,
   serializeModelSelectionCookie
 } from '@/lib/config/model-selection-cookie'
+import { useLanguage } from '@/lib/contexts/language-context'
 import { ModelSelectorData } from '@/lib/types/model-selector'
 import { Model } from '@/lib/types/models'
 import { cn } from '@/lib/utils'
 import { setCookie } from '@/lib/utils/cookies'
-import { useLanguage } from '@/lib/contexts/language-context'
 
 import { Button } from './ui/button'
 import {
@@ -21,9 +21,8 @@ import {
   CommandEmpty,
   CommandGroup,
   CommandInput,
-  CommandList,
-  CommandItem
-} from './ui/command'
+  CommandItem,
+  CommandList} from './ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover'
 
 function modelKey(model: Model): string {

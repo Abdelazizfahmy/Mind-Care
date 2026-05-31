@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter as FontSans } from 'next/font/google'
+import { Inter as FontSans, Cairo as FontArabic } from 'next/font/google'
 
 import { Analytics } from '@vercel/analytics/next'
 import { eq } from 'drizzle-orm'
 
 import { getCurrentUserId } from '@/lib/auth/get-current-user'
+import { LanguageProvider } from '@/lib/contexts/language-context'
 import { UserProvider } from '@/lib/contexts/user-context'
 import { db } from '@/lib/db'
 import { users } from '@/lib/db/schema'
@@ -21,13 +22,18 @@ import Header from '@/components/header'
 import { KeyboardShortcutHandler } from '@/components/keyboard-shortcut-handler'
 import { OnboardingWrapper } from '@/components/onboarding-wrapper'
 import { ThemeProvider } from '@/components/theme-provider'
-import { LanguageProvider } from '@/lib/contexts/language-context'
 
 import './globals.css'
 
 const fontSans = FontSans({
   subsets: ['latin'],
   variable: '--font-sans'
+})
+
+const fontArabic = FontArabic({
+  subsets: ['arabic'],
+  variable: '--font-arabic',
+  weight: ['300', '400', '500', '600', '700', '800']
 })
 
 const title = 'MindCare'
@@ -96,7 +102,8 @@ export default async function RootLayout({
       <body
         className={cn(
           'fixed inset-0 flex flex-col font-sans antialiased overflow-hidden',
-          fontSans.variable
+          fontSans.variable,
+          fontArabic.variable
         )}
         suppressHydrationWarning
       >

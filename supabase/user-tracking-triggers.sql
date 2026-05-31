@@ -15,6 +15,7 @@ BEGIN
   
   -- Create new session
   INSERT INTO user_sessions (
+    id,
     user_id,
     ip_address,
     user_agent,
@@ -22,6 +23,7 @@ BEGIN
     login_at,
     last_activity_at
   ) VALUES (
+    gen_random_uuid()::text,
     NEW.id,
     COALESCE(ip_addr, '0.0.0.0'),
     user_agent_str,
@@ -33,6 +35,7 @@ BEGIN
   
   -- Log the login activity
   INSERT INTO user_activity_logs (
+    id,
     user_id,
     session_id,
     action,
@@ -40,6 +43,7 @@ BEGIN
     user_agent,
     created_at
   ) VALUES (
+    gen_random_uuid()::text,
     NEW.id,
     session_id,
     'login',
@@ -72,12 +76,14 @@ BEGIN
   
   -- Log the activity
   INSERT INTO user_activity_logs (
+    id,
     user_id,
     action,
     resource,
     resource_id,
     created_at
   ) VALUES (
+    gen_random_uuid()::text,
     COALESCE(NEW.user_id, OLD.user_id),
     action_name,
     resource_type,
@@ -100,12 +106,14 @@ BEGIN
   IF ip_addr IS NOT NULL AND ip_addr != '0.0.0.0' THEN
     -- Insert or update IP address log
     INSERT INTO ip_address_logs (
+      id,
       user_id,
       ip_address,
       first_seen_at,
       last_seen_at,
       access_count
     ) VALUES (
+      gen_random_uuid()::text,
       NEW.user_id,
       ip_addr,
       NOW(),
@@ -125,13 +133,20 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;
 -- Function to update session activity
 CREATE OR REPLACE FUNCTION update_session_activity()
 RETURNS TRIGGER AS $$
+DECLARE
+  v_user_id TEXT;
 BEGIN
-  -- Update last activity timestamp for active session
-  UPDATE user_sessions
-  SET last_activity_at = NOW()
-  WHERE user_id = NEW.user_id
-    AND is_active = true
-    AND login_at >= NOW() - INTERVAL '24 hours';
+  -- Get user_id from chats table using chat_id
+  SELECT user_id INTO v_user_id FROM chats WHERE id = NEW.chat_id;
+
+  IF v_user_id IS NOT NULL THEN
+    -- Update last activity timestamp for active session
+    UPDATE user_sessions
+    SET last_activity_at = NOW()
+    WHERE user_id = v_user_id
+      AND is_active = true
+      AND login_at >= NOW() - INTERVAL '24 hours';
+  END IF;
   
   RETURN NEW;
 END;

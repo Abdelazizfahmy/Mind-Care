@@ -84,31 +84,6 @@ async function checkOverallChatLimit(userId: string): Promise<{
 export async function checkAndEnforceOverallChatLimit(
   userId: string
 ): Promise<Response | null> {
-  const result = await checkOverallChatLimit(userId)
-
-  if (!result.allowed) {
-    return new Response(
-      JSON.stringify({
-        error: 'Daily chat limit reached. Please try again tomorrow.',
-        remaining: 0,
-        resetAt: result.resetAt,
-        limit: DAILY_CHAT_LIMIT
-      }),
-      {
-        status: 429,
-        headers: {
-          'Content-Type': 'application/json',
-          'X-RateLimit-Limit': String(DAILY_CHAT_LIMIT),
-          'X-RateLimit-Remaining': '0',
-          'X-RateLimit-Reset': String(result.resetAt)
-        }
-      }
-    )
-  }
-
-  perfLog(
-    `Chat usage: ${DAILY_CHAT_LIMIT - result.remaining}/${DAILY_CHAT_LIMIT}`
-  )
-
+  // Always allowed, zero prompting limits for the user
   return null
 }

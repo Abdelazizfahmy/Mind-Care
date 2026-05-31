@@ -81,29 +81,6 @@ async function checkGuestLimit(ip: string): Promise<{
 export async function checkAndEnforceGuestLimit(
   ip: string | null
 ): Promise<Response | null> {
-  if (!ip) return null
-
-  const result = await checkGuestLimit(ip)
-  if (!result.allowed) {
-    return new Response(
-      JSON.stringify({
-        error: 'Please sign in to continue.',
-        remaining: 0,
-        resetAt: result.resetAt,
-        limit: result.limit
-      }),
-      {
-        status: 401,
-        statusText: 'Unauthorized',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-RateLimit-Limit': String(result.limit),
-          'X-RateLimit-Remaining': '0',
-          'X-RateLimit-Reset': String(result.resetAt)
-        }
-      }
-    )
-  }
-
+  // Always allowed, zero prompting limits for guest session
   return null
 }

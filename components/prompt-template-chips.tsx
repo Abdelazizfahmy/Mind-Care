@@ -3,37 +3,29 @@
 import { useState } from 'react'
 
 import {
-  Code,
-  Database,
-  GitCompareArrows,
-  Globe,
-  GraduationCap,
-  Map,
-  Newspaper,
-  Search,
-  Target,
-  TrendingUp
+  HeartPulse,
+  Activity,
+  ClipboardList,
+  FileText,
+  Sparkles,
+  GraduationCap
 } from 'lucide-react'
 
+import { useLanguage } from '@/lib/contexts/language-context'
+import type { TranslationKey } from '@/lib/i18n/translations'
 import {
   fillTemplate,
   type PromptTemplate,
   promptTemplates
 } from '@/lib/templates/research-prompts'
-import { useLanguage } from '@/lib/contexts/language-context'
-import type { TranslationKey } from '@/lib/i18n/translations'
 
 const iconMap: Record<string, React.ReactNode> = {
-  Globe: <Globe className="h-4 w-4" />,
-  Newspaper: <Newspaper className="h-4 w-4" />,
-  GraduationCap: <GraduationCap className="h-4 w-4" />,
-  Search: <Search className="h-4 w-4" />,
-  GitCompareArrows: <GitCompareArrows className="h-4 w-4" />,
-  Target: <Target className="h-4 w-4" />,
-  TrendingUp: <TrendingUp className="h-4 w-4" />,
-  Database: <Database className="h-4 w-4" />,
-  Map: <Map className="h-4 w-4" />,
-  Code: <Code className="h-4 w-4" />
+  HeartPulse: <HeartPulse className="h-4 w-4" />,
+  Activity: <Activity className="h-4 w-4" />,
+  ClipboardList: <ClipboardList className="h-4 w-4" />,
+  FileText: <FileText className="h-4 w-4" />,
+  Sparkles: <Sparkles className="h-4 w-4" />,
+  GraduationCap: <GraduationCap className="h-4 w-4" />
 }
 
 interface PromptTemplateChipsProps {

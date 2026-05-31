@@ -9,6 +9,8 @@ import {
   Settings2 // Or EllipsisVertical, etc.
 } from 'lucide-react'
 
+import { useLanguage } from '@/lib/contexts/language-context'
+
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -20,7 +22,6 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-import { useLanguage } from '@/lib/contexts/language-context'
 
 import { ThemeMenuItems } from './theme-menu-items'
 
