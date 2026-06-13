@@ -1,0 +1,14 @@
+flowchart LR
+  Input[User Input/Uploads]
+  Routes[Next.js API Routes]
+  Validation[Request Validation]
+  Storage[Supabase Storage]
+  Database[(PostgreSQL)]
+  Providers[AI/Search Providers]
+  Output[UI Response]
+  Input --> Routes --> Validation
+  Validation --> Storage
+  Validation --> Database
+  Validation --> Providers
+  Providers --> Output
+  Database --> Output

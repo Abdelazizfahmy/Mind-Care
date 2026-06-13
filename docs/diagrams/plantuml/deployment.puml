@@ -1,0 +1,27 @@
+@startuml
+title Deployment
+skinparam componentStyle rectangle
+actor User
+component "Mind Care" as App
+component "Next.js API" as API
+database "PostgreSQL" as DB
+cloud "AI/Search Providers" as Providers
+User --> App
+App --> API
+API --> DB
+API --> Providers
+note bottom
+Source summary:
+  HostDeveloper Host
+  ComposeDocker Compose
+  AppMind Care Container  -> 3100
+  KongSupabase Kong  -> 8000
+  StudioSupabase Studio  -> 3000
+  DBPostgreSQL
+  RedisRedis
+  SearXNGSearXNG  -> 8081
+  ExternalExternal Firecrawl/Ollama
+  Host  ->  Compose
+  Compose  ->  App
+end note
+@enduml

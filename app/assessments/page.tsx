@@ -1,26 +1,28 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useEffect,useState } from 'react'
+import Link from 'next/link'
+
 import {
-  Brain,
-  ClipboardList,
-  Sparkles,
-  History,
   AlertTriangle,
-  Heart,
-  ChevronRight,
-  TrendingUp,
   Award,
+  Brain,
   Calendar,
   CheckCircle,
+  ChevronRight,
+  ClipboardList,
+  Heart,
   HelpCircle,
+  History,
   Lock,
-  RefreshCw
-} from 'lucide-react'
-import { useLanguage } from '@/lib/contexts/language-context'
-import { Button } from '@/components/ui/button'
+  RefreshCw,
+  Sparkles,
+  TrendingUp} from 'lucide-react'
 import { toast } from 'sonner'
-import Link from 'next/link'
+
+import { useLanguage } from '@/lib/contexts/language-context'
+
+import { Button } from '@/components/ui/button'
 
 interface AssessmentLog {
   id: string
@@ -84,10 +86,6 @@ export default function AssessmentsPage() {
     { id: 'm4', text: isRTL ? '4. تفضل أن تسير حياتك اليومية بأسلوب:' : '4. You prefer to live your daily life in a:' , options: [{ val: 'A', text: isRTL ? 'منظم ومخطط له مسبقاً (J)' : 'Planned and structured way (J)' }, { val: 'B', text: isRTL ? 'تلقائي ومرن للتغيرات (P)' : 'Spontaneous and adaptable way (P)' }] }
   ]
 
-  useEffect(() => {
-    fetchHistory()
-  }, [])
-
   const fetchHistory = async () => {
     try {
       setLoadingHistory(true)
@@ -110,6 +108,11 @@ export default function AssessmentsPage() {
       setLoadingHistory(false)
     }
   }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchHistory()
+  }, [])
 
   const handleResponseChange = (qId: string, val: number | string) => {
     setResponses(prev => ({
@@ -524,7 +527,19 @@ export default function AssessmentsPage() {
               </div>
             ) : (
               // QUESTIONS LIST FORM
-              <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+              <form
+                onSubmit={handleSubmit}
+                className="flex flex-col gap-6"
+                aria-label={
+                  activeScale === 'PHQ9'
+                    ? (isRTL ? 'استبيان فحص الاكتئاب' : 'Depression Screening Form')
+                    : activeScale === 'GAD7'
+                    ? (isRTL ? 'استبيان فحص القلق' : 'Anxiety Screening Form')
+                    : activeScale === 'BIG5'
+                    ? (isRTL ? 'استبيان تحليل الشخصية الخمسة الكبار' : 'Big Five Personality Profiling Form')
+                    : (isRTL ? 'استبيان مؤشر نمط الشخصية' : 'MBTI Personality Profiling Form')
+                }
+              >
                 
                 {/* 1. Likert scales (PHQ-9 and GAD-7) */}
                 {(activeScale === 'PHQ9' || activeScale === 'GAD7') && (

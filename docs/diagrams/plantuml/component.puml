@@ -1,0 +1,27 @@
+@startuml
+title Component
+skinparam componentStyle rectangle
+actor User
+component "Mind Care" as App
+component "Next.js API" as API
+database "PostgreSQL" as DB
+cloud "AI/Search Providers" as Providers
+User --> App
+App --> API
+API --> DB
+API --> Providers
+note bottom
+Source summary:
+  Appapp/
+  Componentscomponents/
+  Liblib/
+  Drizzledrizzle/
+  Supabasesupabase/
+  Configconfig/public config
+  App  ->  Components
+  App  ->  Lib
+  Lib  ->  Drizzle
+  Lib  ->  Supabase
+  Lib  ->  Config
+end note
+@enduml

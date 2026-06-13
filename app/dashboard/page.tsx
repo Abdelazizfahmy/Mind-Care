@@ -3,26 +3,30 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+
 import {
   Activity,
+  AlertTriangle,
+  BookOpen,
   Brain,
   Calendar,
-  CloudSun,
-  Plus,
-  Pill,
-  BookOpen,
-  Target,
-  ChevronRight,
-  TrendingUp,
-  AlertTriangle,
-  Heart,
-  Droplet,
-  Coffee,
   CheckCircle,
-  HelpCircle
-} from 'lucide-react'
+  ChevronRight,
+  CloudSun,
+  Coffee,
+  Cpu,
+  Droplet,
+  Heart,
+  HelpCircle,
+  History,
+  Pill,
+  Plus,
+  Target,
+  TrendingUp} from 'lucide-react'
 import { toast } from 'sonner'
+
 import { useLanguage } from '@/lib/contexts/language-context'
+
 import { Button } from '@/components/ui/button'
 
 interface DashboardData {
@@ -104,6 +108,11 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true)
   const [showLogModal, setShowLogModal] = useState(false)
 
+  // Memory, Follow-Up, and Ollama Dashboard widgets state
+  const [memories, setMemories] = useState<any[]>([])
+  const [followUps, setFollowUps] = useState<any[]>([])
+  const [ollamaStatus, setOllamaStatus] = useState<any | null>(null)
+
   // Log Form State
   const [moodScore, setMoodScore] = useState(7)
   const [energyLevel, setEnergyLevel] = useState(7)
@@ -114,9 +123,30 @@ export default function DashboardPage() {
   const emotionTagsList = ['calm', 'happy', 'anxious', 'tired', 'hopeful', 'stressed', 'peaceful', 'sad', 'energetic']
   const triggersList = ['work', 'family', 'sleep', 'exercise', 'weather', 'diet', 'socializing']
 
-  useEffect(() => {
-    fetchDashboardData()
-  }, [])
+  const fetchAdditionalWidgets = async () => {
+    try {
+      const [memRes, followRes, ollamaRes] = await Promise.all([
+        fetch('/api/memory?limit=4'),
+        fetch('/api/memory/follow-up?limit=4'),
+        fetch('/api/ollama').catch(() => null)
+      ])
+
+      if (memRes && memRes.ok) {
+        const memData = await memRes.json()
+        setMemories(memData.memories || [])
+      }
+      if (followRes && followRes.ok) {
+        const followData = await followRes.json()
+        setFollowUps(followData.tasks || [])
+      }
+      if (ollamaRes && ollamaRes.ok) {
+        const ollamaData = await ollamaRes.json()
+        setOllamaStatus(ollamaData)
+      }
+    } catch (err) {
+      console.error('Error fetching additional dashboard widgets:', err)
+    }
+  }
 
   const fetchDashboardData = async () => {
     try {
@@ -131,6 +161,7 @@ export default function DashboardPage() {
         const dashboardData = await res.json()
         setData(dashboardData)
       }
+      await fetchAdditionalWidgets()
     } catch (err) {
       console.error('Error fetching dashboard:', err)
       toast.error('Failed to load dashboard data')
@@ -138,6 +169,36 @@ export default function DashboardPage() {
       setLoading(false)
     }
   }
+
+  const handleToggleFollowUp = async (id: string, currentStatus: string) => {
+    try {
+      const newStatus = currentStatus === 'completed' ? 'pending' : 'completed'
+      const res = await fetch('/api/memory/follow-up', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, status: newStatus })
+      })
+      if (res.ok) {
+        toast.success(isRTL ? 'تم تحديث حالة المهمة!' : 'Follow-up task updated!')
+        const followRes = await fetch('/api/memory/follow-up?limit=4')
+        if (followRes.ok) {
+          const followData = await followRes.json()
+          setFollowUps(followData.tasks || [])
+        }
+      } else {
+        toast.error('Failed to update task')
+      }
+    } catch (err) {
+      console.error('Error updating follow-up:', err)
+      toast.error('Failed to update task')
+    }
+  }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchDashboardData()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const handleLogSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -273,7 +334,7 @@ export default function DashboardPage() {
 
               {/* Coaching quote */}
               <div className="text-xs italic text-neutral-300 font-medium bg-emerald-950/20 border-l-4 border-emerald-500/40 p-3 rounded-r-xl">
-                "{isRTL ? (data?.coachingQuote?.ar || 'عقلك محراب للسلام الداخلي. تقبّل كل خطوة في تطورك المشاعري بفضول لطيف ورعاية ذاتية.') : (data?.coachingQuote?.en || 'Your mind is a sanctuary of peace. Embrace each step of your emotional evolution with gentle curiosity.')}"
+                &ldquo;{isRTL ? (data?.coachingQuote?.ar || 'عقلك محراب للسلام الداخلي. تقبّل كل خطوة في تطورك المشاعري بفضول لطيف ورعاية ذاتية.') : (data?.coachingQuote?.en || 'Your mind is a sanctuary of peace. Embrace each step of your emotional evolution with gentle curiosity.')}&rdquo;
               </div>
 
               {/* Active Focus Areas */}
@@ -453,6 +514,45 @@ export default function DashboardPage() {
               </div>
             </div>
 
+            {/* Long-Term Memory timeline widget */}
+            <div className="rounded-3xl border border-border/40 bg-background/60 backdrop-blur-md p-6 shadow-sm flex flex-col gap-4">
+              <h3 className="text-sm font-semibold text-muted-foreground border-b border-border/30 pb-3 flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <History className="size-4 text-primary" />
+                  <span>{isRTL ? 'الذاكرة المعرفية طويلة المدى (آخر الملاحظات)' : 'Long-Term Cognitive Memory'}</span>
+                </span>
+                <Link href="/memory" className="text-xs text-primary font-medium hover:underline flex items-center gap-1">
+                  <span>{isRTL ? 'الذاكرة الكاملة' : 'View Memory Timeline'}</span>
+                  <ChevronRight className="size-3" />
+                </Link>
+              </h3>
+
+              {memories.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
+                  {memories.map((m) => (
+                    <div key={m.id} className="p-3.5 rounded-2xl bg-muted/20 border border-border/20 flex flex-col gap-1.5 hover:bg-muted/30 transition-all duration-200">
+                      <div className="flex justify-between items-center">
+                        <span className="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-md font-bold uppercase tracking-wider">
+                          {m.memoryType}
+                        </span>
+                        <span className="text-[9px] text-muted-foreground">
+                          {new Date(m.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}
+                        </span>
+                      </div>
+                      <p className="text-xs text-foreground/80 font-medium leading-relaxed line-clamp-2">
+                        {m.content}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-xs text-muted-foreground py-6 text-center border border-dashed border-border rounded-2xl flex flex-col items-center gap-2">
+                  <Brain className="size-8 text-muted/40" />
+                  <span>{isRTL ? 'لا يوجد معلومات مسجلة حالياً في الذاكرة طويلة المدى.' : 'No long-term memories registered yet.'}</span>
+                </div>
+              )}
+            </div>
+
           </div>
 
           {/* Sidebar Widgets */}
@@ -518,6 +618,107 @@ export default function DashboardPage() {
                   <Target className="size-8 text-muted/40" />
                   <span>{isRTL ? 'لا يوجد أهداف علاجية نشطة حالياً.' : 'No active therapy goals set.'}</span>
                 </div>
+              )}
+            </div>
+
+            {/* Follow-Up Tasks Widget */}
+            <div className="rounded-3xl border border-border/40 bg-background/60 backdrop-blur-md p-6 shadow-sm flex flex-col gap-4">
+              <h3 className="text-sm font-semibold text-muted-foreground border-b border-border/30 pb-3 flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <CheckCircle className="size-4 text-primary" />
+                  <span>{isRTL ? 'مهام المتابعة الجلسية' : 'Session Follow-Ups'}</span>
+                </span>
+                <Link href="/memory" className="text-xs text-primary font-medium hover:underline flex items-center gap-1">
+                  <span>{isRTL ? 'التفاصيل' : 'Manage'}</span>
+                  <ChevronRight className="size-3" />
+                </Link>
+              </h3>
+
+              {followUps.length > 0 ? (
+                <div className="flex flex-col gap-3">
+                  {followUps.map((task) => (
+                    <div key={task.id} className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-muted/10 transition-colors">
+                      <input
+                        type="checkbox"
+                        checked={task.status === 'completed'}
+                        onChange={() => handleToggleFollowUp(task.id, task.status)}
+                        className="size-4 rounded border-border text-primary focus:ring-primary mt-0.5 cursor-pointer"
+                      />
+                      <div className="flex flex-col gap-0.5 min-w-0">
+                        <span className={`text-xs font-semibold leading-tight text-foreground/95 ${task.status === 'completed' ? 'line-through text-muted-foreground' : ''}`}>
+                          {task.taskText}
+                        </span>
+                        {task.dueDate && (
+                          <span className="text-[9px] text-muted-foreground">
+                            {isRTL ? 'تاريخ الاستحقاق: ' : 'Due: '}
+                            {new Date(task.dueDate).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-xs text-muted-foreground py-4 text-center border border-dashed border-border rounded-2xl flex flex-col items-center gap-2">
+                  <CheckCircle className="size-8 text-muted/30" />
+                  <span>{isRTL ? 'لا يوجد مهام متابعة معلقة.' : 'No pending follow-up tasks.'}</span>
+                </div>
+              )}
+            </div>
+
+            {/* Ollama Instance Status Widget */}
+            <div className="rounded-3xl border border-border/40 bg-background/60 backdrop-blur-md p-6 shadow-sm flex flex-col gap-4">
+              <h3 className="text-sm font-semibold text-muted-foreground border-b border-border/30 pb-3 flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <Cpu className="size-4 text-primary" />
+                  <span>{isRTL ? 'مراقبة الذكاء الاصطناعي المحلي' : 'Local AI Model Node'}</span>
+                </span>
+                <Link href="/ollama" className="text-xs text-primary font-medium hover:underline flex items-center gap-1">
+                  <span>{isRTL ? 'إدارة' : 'Manage Node'}</span>
+                  <ChevronRight className="size-3" />
+                </Link>
+              </h3>
+
+              <div className="flex items-center justify-between p-2.5 rounded-2xl bg-muted/20 border border-border/10">
+                <div className="flex items-center gap-2.5">
+                  <span className={`size-2.5 rounded-full ${ollamaStatus?.health?.status === 'healthy' ? 'bg-emerald-500 animate-ping' : 'bg-red-500'}`} />
+                  <span className="text-xs font-bold text-foreground">
+                    {ollamaStatus?.health?.status === 'healthy' 
+                      ? (isRTL ? 'متصل ومستقر' : 'Online & Active') 
+                      : (isRTL ? 'غير متصل' : 'Offline / Inactive')}
+                  </span>
+                </div>
+                {ollamaStatus?.health?.latencyMs && (
+                  <span className="text-[10px] text-muted-foreground font-semibold">
+                    {ollamaStatus.health.latencyMs}ms latency
+                  </span>
+                )}
+              </div>
+
+              {ollamaStatus?.models && ollamaStatus.models.length > 0 ? (
+                <div className="flex flex-col gap-1.5 pt-1">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                    {isRTL ? 'الموديلات النشطة المحملة:' : 'Loaded Node Models:'}
+                  </span>
+                  <div className="flex flex-wrap gap-1">
+                    {ollamaStatus.models.slice(0, 3).map((m: any) => (
+                      <span key={m.name} className="text-[9px] font-bold bg-primary/10 border border-primary/20 text-primary rounded-md px-2 py-0.5">
+                        {m.name.split(':')[0]}
+                      </span>
+                    ))}
+                    {ollamaStatus.models.length > 3 && (
+                      <span className="text-[9px] font-bold bg-muted text-muted-foreground rounded-md px-2 py-0.5">
+                        +{ollamaStatus.models.length - 3}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <p className="text-[10px] text-muted-foreground leading-normal">
+                  {isRTL 
+                    ? 'لم يتم الكشف عن موديلات محلية نشطة. يرجى تهيئة Ollama في لوحة التحكم.'
+                    : 'No local models detected on the active client. Open the dashboard to pull models.'}
+                </p>
               )}
             </div>
 

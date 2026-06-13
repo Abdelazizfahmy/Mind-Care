@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation Home — Mind Care</title>
+  <meta name="description" content="Mind Care documentation page for Documentation Home.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <a href="index.html" class="top-nav__brand">
+    <span class="top-nav__brand-icon">🧠</span>
+    Mind Care Docs
+  </a>
+  <button class="top-nav__toggle" onclick="document.querySelector('.top-nav__links').classList.toggle('top-nav__links--open')" aria-label="Toggle navigation">☰</button>
+  <ul class="top-nav__links">
+    <li><a href="index.html" class="top-nav__link top-nav__link--active">Home</a></li>
+<li><a href="thesis.html" class="top-nav__link">Thesis</a></li>
+<li><a href="architecture.html" class="top-nav__link">Architecture</a></li>
+<li><a href="api.html" class="top-nav__link">API Reference</a></li>
+<li><a href="database.html" class="top-nav__link">Database Schema</a></li>
+    
+    <li class="top-nav__select-item">
+      <div class="top-nav__select-container">
+        <select class="top-nav__select" onchange="if(this.value) window.location.href=this.value" aria-label="Select documentation section">
+          <option value="" disabled>More Guides...</option>
+          <option value="index.html" selected>Home</option>
+<option value="thesis.html" >Thesis</option>
+<option value="architecture.html" >Architecture</option>
+<option value="api.html" >API Reference</option>
+<option value="database.html" >Database Schema</option>
+<option value="security.html" >Security Policy</option>
+<option value="testing.html" >Testing Guide</option>
+<option value="datasets.html" >Datasets &amp; Data</option>
+<option value="models.html" >AI Models</option>
+<option value="deployment.html" >Deployment Guide</option>
+<option value="user-guide.html" >User Guide</option>
+<option value="developer-guide.html" >Developer Guide</option>
+<option value="contributing.html" >Contributing Guide</option>
+<option value="changelog.html" >Changelog</option>
+<option value="roadmap.html" >Roadmap</option>
+<option value="troubleshooting.html" >Troubleshooting</option>
+<option value="installation.html" >Installation Guide</option>
+        </select>
+      </div>
+    </li>
+  
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <main class="page-content">
+    
+      <section class="hero">
+        <h1>Mind Care Documentation Package</h1>
+        <p>Complete documentation for thesis, handover, and enterprise review. Generated from repository analysis on June 4, 2026.</p>
+      </section>
+      
+      <h2>Documentation Sections</h2>
+      <div class="card-grid">
+        <div class="card" onclick="window.location.href='thesis.html'" role="link" tabindex="0">
+          <div class="card__icon">📄</div>
+          <div class="card__title">Thesis</div>
+          <p class="card__desc">Full academic thesis — introduction, literature review, system design, implementation, testing, and references.</p>
+        </div>
+        <div class="card" onclick="window.location.href='architecture.html'" role="link" tabindex="0">
+          <div class="card__icon">🏗️</div>
+          <div class="card__title">Architecture</div>
+          <p class="card__desc">System layers, component responsibilities, and architecture classification with diagrams.</p>
+        </div>
+        <div class="card" onclick="window.location.href='api.html'" role="link" tabindex="0">
+          <div class="card__icon">⚡</div>
+          <div class="card__title">API Reference</div>
+          <p class="card__desc">36 detected route handlers with HTTP methods, source paths, and endpoint inventory.</p>
+        </div>
+        <div class="card" onclick="window.location.href='database.html'" role="link" tabindex="0">
+          <div class="card__icon">🗄️</div>
+          <div class="card__title">Database</div>
+          <p class="card__desc">PostgreSQL schema via Drizzle ORM — tables, columns, and entity relationships.</p>
+        </div>
+        <div class="card" onclick="window.location.href='security.html'" role="link" tabindex="0">
+          <div class="card__icon">🔒</div>
+          <div class="card__title">Security</div>
+          <p class="card__desc">Security model, production risks, impact analysis, and mitigation strategies.</p>
+        </div>
+        <div class="card" onclick="window.location.href='testing.html'" role="link" tabindex="0">
+          <div class="card__icon">🧪</div>
+          <div class="card__title">Testing</div>
+          <p class="card__desc">Test assets, Vitest &amp; Playwright configurations, and verification commands.</p>
+        </div>
+      </div>
+      <hr class="section-divider">
+      <h1 id="mind-care-documentation-package">Mind Care Documentation Package</h1>
+<p>Generated documentation package for thesis, handover, and enterprise review.</p>
+<h2 id="artifacts">Artifacts</h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thesis Markdown</td>
+<td>docs/md/thesis.md</td>
+</tr>
+<tr>
+<td>Thesis PDF</td>
+<td>docs/pdf/thesis.pdf</td>
+</tr>
+<tr>
+<td>Static website</td>
+<td>docs/html/index.html</td>
+</tr>
+<tr>
+<td>Repository inventory</td>
+<td>docs/repository-inventory.json</td>
+</tr>
+<tr>
+<td>Diagram sources</td>
+<td>docs/diagrams/mermaid and docs/diagrams/plantuml</td>
+</tr>
+<tr>
+<td>Image prompts</td>
+<td>docs/image_prompts</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="diagram-set">Diagram Set</h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Diagram</th>
+<th>Mermaid</th>
+<th>PlantUML</th>
+<th>SVG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>system-architecture</td>
+<td>docs/diagrams/mermaid/system-architecture.mmd</td>
+<td>docs/diagrams/plantuml/system-architecture.puml</td>
+<td>docs/diagrams/svg/system-architecture.svg</td>
+</tr>
+<tr>
+<td>use-case</td>
+<td>docs/diagrams/mermaid/use-case.mmd</td>
+<td>docs/diagrams/plantuml/use-case.puml</td>
+<td>docs/diagrams/svg/use-case.svg</td>
+</tr>
+<tr>
+<td>entity-relationship</td>
+<td>docs/diagrams/mermaid/entity-relationship.mmd</td>
+<td>docs/diagrams/plantuml/entity-relationship.puml</td>
+<td>docs/diagrams/svg/entity-relationship.svg</td>
+</tr>
+<tr>
+<td>ai-pipeline</td>
+<td>docs/diagrams/mermaid/ai-pipeline.mmd</td>
+<td>docs/diagrams/plantuml/ai-pipeline.puml</td>
+<td>docs/diagrams/svg/ai-pipeline.svg</td>
+</tr>
+<tr>
+<td>deployment</td>
+<td>docs/diagrams/mermaid/deployment.mmd</td>
+<td>docs/diagrams/plantuml/deployment.puml</td>
+<td>docs/diagrams/svg/deployment.svg</td>
+</tr>
+<tr>
+<td>ci-cd</td>
+<td>docs/diagrams/mermaid/ci-cd.mmd</td>
+<td>docs/diagrams/plantuml/ci-cd.puml</td>
+<td>docs/diagrams/svg/ci-cd.svg</td>
+</tr>
+<tr>
+<td>component</td>
+<td>docs/diagrams/mermaid/component.mmd</td>
+<td>docs/diagrams/plantuml/component.puml</td>
+<td>docs/diagrams/svg/component.svg</td>
+</tr>
+<tr>
+<td>state</td>
+<td>docs/diagrams/mermaid/state.mmd</td>
+<td>docs/diagrams/plantuml/state.puml</td>
+<td>docs/diagrams/svg/state.svg</td>
+</tr>
+<tr>
+<td>navigation</td>
+<td>docs/diagrams/mermaid/navigation.mmd</td>
+<td>docs/diagrams/plantuml/navigation.puml</td>
+<td>docs/diagrams/svg/navigation.svg</td>
+</tr>
+<tr>
+<td>data-flow</td>
+<td>docs/diagrams/mermaid/data-flow.mmd</td>
+<td>docs/diagrams/plantuml/data-flow.puml</td>
+<td>docs/diagrams/svg/data-flow.svg</td>
+</tr>
+</tbody>
+</table>
+</div>
+  </main>
+  <footer class="page-footer">
+    <p>Mind Care Documentation &middot; Generated June 2026 &middot; <span class="doc-link text-sm" onclick="window.open('https://github.com', '_blank', 'noopener,noreferrer')" role="link" tabindex="0">View Repository</span></p>
+  </footer>
+</div>
+
+<button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<script>
+  window.addEventListener('scroll', () => {
+    document.querySelector('.back-to-top').classList.toggle('back-to-top--visible', window.scrollY > 300);
+  });
+
+  // Handle accessibility for keyboard navigation on custom clickable items
+  document.querySelectorAll('[role="link"][tabindex="0"]').forEach(el => {
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  });
+</script>
+</body>
+</html>

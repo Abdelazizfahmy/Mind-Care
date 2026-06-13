@@ -1,0 +1,26 @@
+@startuml
+title State
+skinparam componentStyle rectangle
+actor User
+component "Mind Care" as App
+component "Next.js API" as API
+database "PostgreSQL" as DB
+cloud "AI/Search Providers" as Providers
+User --> App
+App --> API
+API --> DB
+API --> Providers
+note bottom
+Source summary:
+  *  ->  Guest
+  Guest  ->  AnonymousChat ->  ENABLE_AUTH=false
+  Guest  ->  Login ->  ENABLE_AUTH=true
+  Login  ->  Authenticated
+  Authenticated  ->  Chatting
+  Chatting  ->  Streaming
+  Streaming  ->  Persisting
+  Persisting  ->  Chatting
+  Authenticated  ->  LoggedOut
+  LoggedOut  ->  *
+end note
+@enduml

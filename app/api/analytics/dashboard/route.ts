@@ -1,18 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server'
+
+import { and, desc, eq, gte } from 'drizzle-orm'
+
+import { getCurrentUserId } from '@/lib/auth/get-current-user'
 import { db } from '@/lib/db'
 import {
+  activityEntries,
+  clinicalAssessments,
+  environmentEntries,
+  mentalHealthScores,
   moodEntries,
   sleepEntries,
-  activityEntries,
   therapyGoals,
-  clinicalAssessments,
-  mentalHealthScores,
   userMedications,
-  environmentEntries,
   userProfiles
 } from '@/lib/db/schema'
-import { getCurrentUserId } from '@/lib/auth/get-current-user'
-import { eq, desc, and, gte } from 'drizzle-orm'
 
 export async function GET(request: NextRequest) {
   try {

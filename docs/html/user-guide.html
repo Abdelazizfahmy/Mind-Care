@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Guide — Mind Care</title>
+  <meta name="description" content="Mind Care documentation page for User Guide.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <a href="index.html" class="top-nav__brand">
+    <span class="top-nav__brand-icon">🧠</span>
+    Mind Care Docs
+  </a>
+  <button class="top-nav__toggle" onclick="document.querySelector('.top-nav__links').classList.toggle('top-nav__links--open')" aria-label="Toggle navigation">☰</button>
+  <ul class="top-nav__links">
+    <li><a href="index.html" class="top-nav__link">Home</a></li>
+<li><a href="thesis.html" class="top-nav__link">Thesis</a></li>
+<li><a href="architecture.html" class="top-nav__link">Architecture</a></li>
+<li><a href="api.html" class="top-nav__link">API Reference</a></li>
+<li><a href="database.html" class="top-nav__link">Database Schema</a></li>
+    
+    <li class="top-nav__select-item">
+      <div class="top-nav__select-container">
+        <select class="top-nav__select" onchange="if(this.value) window.location.href=this.value" aria-label="Select documentation section">
+          <option value="" disabled>More Guides...</option>
+          <option value="index.html" >Home</option>
+<option value="thesis.html" >Thesis</option>
+<option value="architecture.html" >Architecture</option>
+<option value="api.html" >API Reference</option>
+<option value="database.html" >Database Schema</option>
+<option value="security.html" >Security Policy</option>
+<option value="testing.html" >Testing Guide</option>
+<option value="datasets.html" >Datasets &amp; Data</option>
+<option value="models.html" >AI Models</option>
+<option value="deployment.html" >Deployment Guide</option>
+<option value="user-guide.html" selected>User Guide</option>
+<option value="developer-guide.html" >Developer Guide</option>
+<option value="contributing.html" >Contributing Guide</option>
+<option value="changelog.html" >Changelog</option>
+<option value="roadmap.html" >Roadmap</option>
+<option value="troubleshooting.html" >Troubleshooting</option>
+<option value="installation.html" >Installation Guide</option>
+        </select>
+      </div>
+    </li>
+  
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <main class="page-content">
+    <h1 id="mind-care-user-guide">Mind Care User Guide</h1>
+<h2 id="main-workflows">Main Workflows</h2>
+<p>1. Open the application.</p>
+<p>2. Start a chat or search session.</p>
+<p>3. Upload supported files when report analysis is needed.</p>
+<p>4. Use wellness pages for mood, sleep, stress, goals, and journal workflows.</p>
+<p>5. Review generated answers and sources critically.</p>
+<h2 id="user-interface-overview">User Interface Overview</h2>
+<h3 id="1-authenticated-home-chat">1. Authenticated Home / Chat</h3>
+<p>Start a secure conversation with the AI care engine. Review search results and links to clinical materials directly in the chat panel.</p>
+<p><img src="../images/mindcare_homepage_auth.png" alt="Chat Interface" class="doc-img"></p>
+<h3 id="2-mental-health-dashboard">2. Mental Health Dashboard</h3>
+<p>Monitor your daily wellness metrics, view confidence indicators, read automated insights, and log new events.</p>
+<p><img src="../images/mindcare_dashboard.png" alt="Mental Health Dashboard" class="doc-img"></p>
+<h3 id="3-clinical-assessments">3. Clinical Assessments</h3>
+<p>Complete standard clinical screening scales like the PHQ-9 (depression) and GAD-7 (anxiety).</p>
+<p><img src="../images/mindcare_assessments.png" alt="Clinical Assessments Center" class="doc-img"></p>
+<h3 id="4-cbt-journaling">4. CBT Journaling</h3>
+<p>Log therapeutic thoughts, identify emotional triggers, and document cognitive behavioral exercises.</p>
+<p><img src="../images/mindcare_journal.png" alt="CBT Journaling System" class="doc-img"></p>
+<h3 id="5-therapy-goals">5. Therapy Goals</h3>
+<p>Set and follow up on therapeutic goals, tracking progress percentages toward target outcomes.</p>
+<p><img src="../images/mindcare_goals.png" alt="Therapy Goals" class="doc-img"></p>
+<h3 id="6-wellness-tracking">6. Wellness Tracking</h3>
+<p>Chart daily fluctuations in mood, sleep, stress levels, and check details over a rolling 30-day window.</p>
+<p><img src="../images/mindcare_tracking.png" alt="Mood &amp; Lifestyle Tracking Hub" class="doc-img"></p>
+<h3 id="7-medication-pharmacology">7. Medication &amp; Pharmacology</h3>
+<p>Securely input and manage your prescriptions, backed by AES-256-GCM encryption.</p>
+<p><img src="../images/mindcare_pharmacology.png" alt="Pharmacology and Medication Safety" class="doc-img"></p>
+<h3 id="8-user-profile-preferences">8. User Profile &amp; Preferences</h3>
+<p>Customize targets, preference layouts, coping mechanisms, and account configurations.</p>
+<p><img src="../images/mindcare_profile.png" alt="User Profile &amp; Preferences" class="doc-img"></p>
+<h3 id="9-admin-dashboard">9. Admin Dashboard</h3>
+<p>Administrative interface showing container health status, service connections, and diagnostics logging feeds.</p>
+<p><img src="../images/mindcare_admin.png" alt="Admin Panel" class="doc-img"></p>
+<h2 id="safety-notice">Safety Notice</h2>
+<p>Mind Care is a graduation-project prototype and support tool. It does not replace professional medical care or emergency services.</p>
+  </main>
+  <footer class="page-footer">
+    <p>Mind Care Documentation &middot; Generated June 2026 &middot; <span class="doc-link text-sm" onclick="window.open('https://github.com', '_blank', 'noopener,noreferrer')" role="link" tabindex="0">View Repository</span></p>
+  </footer>
+</div>
+
+<button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<script>
+  window.addEventListener('scroll', () => {
+    document.querySelector('.back-to-top').classList.toggle('back-to-top--visible', window.scrollY > 300);
+  });
+
+  // Handle accessibility for keyboard navigation on custom clickable items
+  document.querySelectorAll('[role="link"][tabindex="0"]').forEach(el => {
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  });
+</script>
+</body>
+</html>

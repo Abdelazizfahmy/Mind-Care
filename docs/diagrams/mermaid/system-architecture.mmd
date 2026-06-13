@@ -1,0 +1,18 @@
+flowchart LR
+  User[User Browser]
+  Next[Next.js App Router]
+  API[API Route Handlers]
+  AI[Vercel AI SDK]
+  DB[(PostgreSQL + Drizzle)]
+  Auth[Supabase Auth/Storage]
+  Redis[(Redis Cache)]
+  Search[SearXNG]
+  Firecrawl[Firecrawl]
+  Models[OpenAI/Gemini/Anthropic/Ollama]
+  User --> Next --> API
+  API --> AI --> Models
+  API --> DB
+  API --> Auth
+  API --> Redis
+  API --> Search
+  API --> Firecrawl

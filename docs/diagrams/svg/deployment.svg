@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-bi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e40af" />
+    </marker>
+  </defs>
+  
+  <!-- Canvas background -->
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  
+  <!-- Outer card container -->
+  <rect x="30" y="30" width="1140" height="700" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  
+  <!-- Header section -->
+  <text x="60" y="80" font-size="26" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#0f172a">Deployment Architecture</text>
+  <text x="60" y="105" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="500" fill="#64748b">Mind Care Container Services Stack — Multi-container docker orchestration</text>
+  <line x1="60" y1="125" x2="1140" y2="125" stroke="#f1f5f9" stroke-width="2"/>
+  
+  <!-- Diagram Content -->
+  
+  <!-- Developer Host Boundary -->
+  <rect x="60" y="160" width="1080" height="520" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="80" y="190" font-size="15" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#475569">LOCAL DEVELOPER HOST (DOCKER RUNTIME)</text>
+
+  <!-- Compose Boundary -->
+  <rect x="90" y="210" width="1020" height="440" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+  <text x="110" y="235" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="700" fill="#475569">Docker Compose Orchestration</text>
+
+  <!-- Containers -->
+  
+  <!-- Mind Care WebApp -->
+  <g transform="translate(130, 270)">
+    <rect x="0" y="0" width="260" height="110" rx="8" fill="#dbeafe" stroke="#1e40af" stroke-width="2" filter="url(#shadow)"/>
+    <text x="130" y="45" font-size="16" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#1e3a8a" text-anchor="middle">mindcare-webapp</text>
+    <text x="130" y="70" font-size="12" font-family="system-ui, -apple-system, sans-serif" fill="#1d4ed8" text-anchor="middle">Next.js Server Node Container</text>
+    <text x="130" y="90" font-size="11" font-family="system-ui, -apple-system, sans-serif" fill="#475569" text-anchor="middle">Exposed Port: 3000 -> 3000</text>
+  </g>
+
+  <!-- Redis Cache -->
+  <g transform="translate(450, 270)">
+    <rect x="0" y="0" width="240" height="110" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="120" y="45" font-size="16" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#991b1b" text-anchor="middle">mindcare-redis</text>
+    <text x="120" y="70" font-size="12" font-family="system-ui, -apple-system, sans-serif" fill="#b91c1c" text-anchor="middle">Redis Cache Node</text>
+    <text x="120" y="90" font-size="11" font-family="system-ui, -apple-system, sans-serif" fill="#475569" text-anchor="middle">Port: 6379 (Internal)</text>
+  </g>
+
+  <!-- SearXNG -->
+  <g transform="translate(750, 270)">
+    <rect x="0" y="0" width="240" height="110" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="120" y="45" font-size="16" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#075985" text-anchor="middle">searxng</text>
+    <text x="120" y="70" font-size="12" font-family="system-ui, -apple-system, sans-serif" fill="#0369a1" text-anchor="middle">Privacy Metasearch Engine</text>
+    <text x="120" y="90" font-size="11" font-family="system-ui, -apple-system, sans-serif" fill="#475569" text-anchor="middle">Port: 8080 (Internal)</text>
+  </g>
+
+  <!-- Ollama -->
+  <g transform="translate(130, 470)">
+    <rect x="0" y="0" width="260" height="110" rx="8" fill="#faf5ff" stroke="#5b21b6" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="130" y="45" font-size="16" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#4c1d95" text-anchor="middle">ollama-inference</text>
+    <text x="130" y="70" font-size="12" font-family="system-ui, -apple-system, sans-serif" fill="#5b21b6" text-anchor="middle">Ollama LLM Engine (GPU reserved)</text>
+    <text x="130" y="90" font-size="11" font-family="system-ui, -apple-system, sans-serif" fill="#475569" text-anchor="middle">Port: 11434 -> 11434</text>
+  </g>
+
+  <!-- Supabase DB -->
+  <g transform="translate(450, 470)">
+    <rect x="0" y="0" width="240" height="110" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="120" y="45" font-size="16" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#166534" text-anchor="middle">supabase-db</text>
+    <text x="120" y="70" font-size="12" font-family="system-ui, -apple-system, sans-serif" fill="#15803d" text-anchor="middle">PostgreSQL Database</text>
+    <text x="120" y="90" font-size="11" font-family="system-ui, -apple-system, sans-serif" fill="#475569" text-anchor="middle">Port: 5432 -> 5432</text>
+  </g>
+
+  <!-- Supabase Studio -->
+  <g transform="translate(750, 470)">
+    <rect x="0" y="0" width="240" height="110" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="120" y="45" font-size="16" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#92400e" text-anchor="middle">supabase-studio</text>
+    <text x="120" y="70" font-size="12" font-family="system-ui, -apple-system, sans-serif" fill="#b45309" text-anchor="middle">Local Supabase Dashboard</text>
+    <text x="120" y="90" font-size="11" font-family="system-ui, -apple-system, sans-serif" fill="#475569" text-anchor="middle">Port: 54323 -> 54323</text>
+  </g>
+
+  <!-- Connections -->
+  <path d="M 260 380 L 260 470" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 390 325 L 450 325" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 390 350 L 570 470" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 390 300 L 750 300" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-bi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e40af" />
+    </marker>
+  </defs>
+  
+  <!-- Canvas background -->
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  
+  <!-- Outer card container -->
+  <rect x="30" y="30" width="1140" height="700" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  
+  <!-- Header section -->
+  <text x="60" y="80" font-size="26" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#0f172a">Navigation Map</text>
+  <text x="60" y="105" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="500" fill="#64748b">Mind Care Site Route Index — Navigation flows and structural tree mappings</text>
+  <line x1="60" y1="125" x2="1140" y2="125" stroke="#f1f5f9" stroke-width="2"/>
+  
+  <!-- Diagram Content -->
+  
+  <!-- Root Node -->
+  <g transform="translate(60, 350)">
+    <rect x="0" y="0" width="160" height="60" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="80" y="35" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#0f172a" text-anchor="middle">Homepage /</text>
+  </g>
+
+  <!-- Level 1 Connections -->
+  <path d="M 220 380 L 320 180" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 220 380 L 320 380" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 220 380 L 320 580" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Level 1 Nodes -->
+  
+  <!-- Chat Mode /search -->
+  <g transform="translate(320, 150)">
+    <rect x="0" y="0" width="180" height="60" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="90" y="35" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="700" fill="#1e3a8a" text-anchor="middle">Chat Hub /search</text>
+  </g>
+
+  <!-- Dashboard /dashboard -->
+  <g transform="translate(320, 350)">
+    <rect x="0" y="0" width="180" height="60" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="90" y="35" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="700" fill="#1e3a8a" text-anchor="middle">Dashboard /dashboard</text>
+  </g>
+
+  <!-- Admin Panel /admin -->
+  <g transform="translate(320, 550)">
+    <rect x="0" y="0" width="180" height="60" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="90" y="35" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="700" fill="#991b1b" text-anchor="middle">Admin Panel /admin</text>
+  </g>
+
+  <!-- Level 2 (Sub-Dashboard pages) -->
+  <path d="M 500 380 L 600 240" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 500 380 L 600 310" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 500 380 L 600 380" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 500 380 L 600 450" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 500 380 L 600 520" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Level 2 Nodes -->
+  
+  <!-- Journal /journal -->
+  <g transform="translate(600, 210)">
+    <rect x="0" y="0" width="220" height="50" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="110" y="30" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="600" fill="#334155" text-anchor="middle">CBT Journal /journal</text>
+  </g>
+
+  <!-- Goals /goals -->
+  <g transform="translate(600, 280)">
+    <rect x="0" y="0" width="220" height="50" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="110" y="30" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="600" fill="#334155" text-anchor="middle">Therapy Goals /goals</text>
+  </g>
+
+  <!-- Assessments /assessments -->
+  <g transform="translate(600, 350)">
+    <rect x="0" y="0" width="220" height="50" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="110" y="30" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="600" fill="#334155" text-anchor="middle">Assessments /assessments</text>
+  </g>
+
+  <!-- Pharmacology /pharmacology -->
+  <g transform="translate(600, 420)">
+    <rect x="0" y="0" width="220" height="50" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="110" y="30" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="600" fill="#334155" text-anchor="middle">Medication /pharmacology</text>
+  </g>
+
+  <!-- Profile /profile -->
+  <g transform="translate(600, 490)">
+    <rect x="0" y="0" width="220" height="50" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="110" y="30" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="600" fill="#334155" text-anchor="middle">Preferences /profile</text>
+  </g>
+
+</svg>

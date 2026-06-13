@@ -1,0 +1,27 @@
+erDiagram
+  chats ||--o{ messages : contains
+  messages ||--o{ parts : contains
+  feedback }o--|| chats : contextual
+  chats { varchar id PK
+    timestamp created_at
+    text title
+    varchar user_id
+    varchar visibility
+  }
+  messages { varchar id PK
+    varchar chat_id FK
+    varchar role
+    timestamp created_at
+    jsonb metadata
+  }
+  parts { varchar id PK
+    varchar message_id FK
+    integer order
+    varchar type
+    json tool_outputs
+  }
+  feedback { varchar id PK
+    varchar user_id
+    varchar sentiment
+    text message
+  }

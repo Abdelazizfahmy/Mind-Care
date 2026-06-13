@@ -1,19 +1,20 @@
 import { tool } from 'ai'
+import { and, desc,eq, gte } from 'drizzle-orm'
 import { z } from 'zod'
+
 import { db } from '@/lib/db'
-import { eq, and, gte, desc } from 'drizzle-orm'
 import {
-  moodEntries,
-  sleepEntries,
   activityEntries,
+  clinicalAssessments,
+  environmentEntries,
+  moodEntries,
   nutritionEntries,
+  sleepEntries,
   socialEntries,
   stressEvents,
-  environmentEntries,
   substanceEntries,
-  therapyGoals,
-  clinicalAssessments
-} from '@/lib/db/schema'
+  therapyGoals} from '@/lib/db/schema'
+
 import { calculateCompositeScore, MHSInput } from '../mental-health/composite-score'
 
 export const mentalHealthAnalyzerInputSchema = z.object({

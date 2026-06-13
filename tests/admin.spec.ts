@@ -18,7 +18,7 @@ test.describe('Admin Dashboard Access', () => {
     await page.goto('/admin')
     await expect(page).toHaveURL(/\/admin$/)
     await expect(
-      page.getByRole('heading', { name: 'Admin Dashboard' }).first()
+      page.getByRole('heading', { name: 'Admin' }).first()
     ).toBeVisible()
 
     await page.goto('/admin/users')

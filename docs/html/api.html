@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Reference — Mind Care</title>
+  <meta name="description" content="Mind Care documentation page for API Reference.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <a href="index.html" class="top-nav__brand">
+    <span class="top-nav__brand-icon">🧠</span>
+    Mind Care Docs
+  </a>
+  <button class="top-nav__toggle" onclick="document.querySelector('.top-nav__links').classList.toggle('top-nav__links--open')" aria-label="Toggle navigation">☰</button>
+  <ul class="top-nav__links">
+    <li><a href="index.html" class="top-nav__link">Home</a></li>
+<li><a href="thesis.html" class="top-nav__link">Thesis</a></li>
+<li><a href="architecture.html" class="top-nav__link">Architecture</a></li>
+<li><a href="api.html" class="top-nav__link top-nav__link--active">API Reference</a></li>
+<li><a href="database.html" class="top-nav__link">Database Schema</a></li>
+    
+    <li class="top-nav__select-item">
+      <div class="top-nav__select-container">
+        <select class="top-nav__select" onchange="if(this.value) window.location.href=this.value" aria-label="Select documentation section">
+          <option value="" disabled>More Guides...</option>
+          <option value="index.html" >Home</option>
+<option value="thesis.html" >Thesis</option>
+<option value="architecture.html" >Architecture</option>
+<option value="api.html" selected>API Reference</option>
+<option value="database.html" >Database Schema</option>
+<option value="security.html" >Security Policy</option>
+<option value="testing.html" >Testing Guide</option>
+<option value="datasets.html" >Datasets &amp; Data</option>
+<option value="models.html" >AI Models</option>
+<option value="deployment.html" >Deployment Guide</option>
+<option value="user-guide.html" >User Guide</option>
+<option value="developer-guide.html" >Developer Guide</option>
+<option value="contributing.html" >Contributing Guide</option>
+<option value="changelog.html" >Changelog</option>
+<option value="roadmap.html" >Roadmap</option>
+<option value="troubleshooting.html" >Troubleshooting</option>
+<option value="installation.html" >Installation Guide</option>
+        </select>
+      </div>
+    </li>
+  
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <main class="page-content">
+    <h1 id="mind-care-api-reference">Mind Care API Reference</h1>
+<p>Detected Next.js route handlers:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Methods</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/api/activity</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/activity/route.ts</td>
+</tr>
+<tr>
+<td>/api/advanced-search</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/advanced-search/route.ts</td>
+</tr>
+<tr>
+<td>/api/analytics/dashboard</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/analytics/dashboard/route.ts</td>
+</tr>
+<tr>
+<td>/api/assessments/clinical</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/assessments/clinical/route.ts</td>
+</tr>
+<tr>
+<td>/api/assessments/personality</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/assessments/personality/route.ts</td>
+</tr>
+<tr>
+<td>/api/bookmarks</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span> <span class="badge badge--delete">DELETE</span></td>
+<td>app/api/bookmarks/route.ts</td>
+</tr>
+<tr>
+<td>/api/chat</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/chat/route.ts</td>
+</tr>
+<tr>
+<td>/api/chats</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/chats/route.ts</td>
+</tr>
+<tr>
+<td>/api/drugs/interaction</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/drugs/interaction/route.ts</td>
+</tr>
+<tr>
+<td>/api/drugs/search</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/drugs/search/route.ts</td>
+</tr>
+<tr>
+<td>/api/environment</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/environment/route.ts</td>
+</tr>
+<tr>
+<td>/api/environment/weather</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/environment/weather/route.ts</td>
+</tr>
+<tr>
+<td>/api/export</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/export/route.ts</td>
+</tr>
+<tr>
+<td>/api/feedback</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/feedback/route.ts</td>
+</tr>
+<tr>
+<td>/api/goals</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span> <span class="badge badge--patch">PATCH</span></td>
+<td>app/api/goals/route.ts</td>
+</tr>
+<tr>
+<td>/api/health/recommendations</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/health/recommendations/route.ts</td>
+</tr>
+<tr>
+<td>/api/knowledge</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span> <span class="badge badge--delete">DELETE</span></td>
+<td>app/api/knowledge/route.ts</td>
+</tr>
+<tr>
+<td>/api/medical-reports</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span> <span class="badge badge--delete">DELETE</span></td>
+<td>app/api/medical-reports/route.ts</td>
+</tr>
+<tr>
+<td>/api/medical-reports/analyze</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/medical-reports/analyze/route.ts</td>
+</tr>
+<tr>
+<td>/api/medications</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span> <span class="badge badge--delete">DELETE</span></td>
+<td>app/api/medications/route.ts</td>
+</tr>
+<tr>
+<td>/api/mental-health/score</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/mental-health/score/route.ts</td>
+</tr>
+<tr>
+<td>/api/mood</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/mood/route.ts</td>
+</tr>
+<tr>
+<td>/api/nutrition</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/nutrition/route.ts</td>
+</tr>
+<tr>
+<td>/api/nutrition/search</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/nutrition/search/route.ts</td>
+</tr>
+<tr>
+<td>/api/profile/delete</td>
+<td><span class="badge badge--delete">DELETE</span></td>
+<td>app/api/profile/delete/route.ts</td>
+</tr>
+<tr>
+<td>/api/profile/export</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/profile/export/route.ts</td>
+</tr>
+<tr>
+<td>/api/searxng/engines</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/searxng/engines/route.ts</td>
+</tr>
+<tr>
+<td>/api/services/locator</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/services/locator/route.ts</td>
+</tr>
+<tr>
+<td>/api/sleep</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/sleep/route.ts</td>
+</tr>
+<tr>
+<td>/api/social</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/social/route.ts</td>
+</tr>
+<tr>
+<td>/api/stress</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/stress/route.ts</td>
+</tr>
+<tr>
+<td>/api/substance</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/substance/route.ts</td>
+</tr>
+<tr>
+<td>/api/thought-records</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/thought-records/route.ts</td>
+</tr>
+<tr>
+<td>/api/upload</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/upload/route.ts</td>
+</tr>
+<tr>
+<td>/auth/confirm</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/auth/confirm/route.ts</td>
+</tr>
+<tr>
+<td>/auth/oauth</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/auth/oauth/route.ts</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="notes">Notes</h2>
+<p>Request and response schemas are inferred from route source files. Routes that depend on authentication should be reviewed against current Supabase session behavior before production deployment.</p>
+  </main>
+  <footer class="page-footer">
+    <p>Mind Care Documentation &middot; Generated June 2026 &middot; <span class="doc-link text-sm" onclick="window.open('https://github.com', '_blank', 'noopener,noreferrer')" role="link" tabindex="0">View Repository</span></p>
+  </footer>
+</div>
+
+<button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<script>
+  window.addEventListener('scroll', () => {
+    document.querySelector('.back-to-top').classList.toggle('back-to-top--visible', window.scrollY > 300);
+  });
+
+  // Handle accessibility for keyboard navigation on custom clickable items
+  document.querySelectorAll('[role="link"][tabindex="0"]').forEach(el => {
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  });
+</script>
+</body>
+</html>

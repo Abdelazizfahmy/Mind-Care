@@ -1,0 +1,27 @@
+@startuml
+title Entity Relationship
+skinparam componentStyle rectangle
+actor User
+component "Mind Care" as App
+component "Next.js API" as API
+database "PostgreSQL" as DB
+cloud "AI/Search Providers" as Providers
+User --> App
+App --> API
+API --> DB
+API --> Providers
+note bottom
+Source summary:
+  chats ||--o messages  ->  contains
+  messages ||--o parts  ->  contains
+  feedback o--|| chats  ->  contextual
+  chats  varchar id PK
+    timestamp created_at
+    text title
+    varchar user_id
+    varchar visibility
+  
+  messages  varchar id PK
+    varchar chat_id FK
+end note
+@enduml

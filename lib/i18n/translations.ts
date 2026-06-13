@@ -25,6 +25,8 @@ export const translations = {
     pharmacology: "Pharmacology & Safety",
     journal: "CBT Journal",
     goals: "Therapy Goals",
+    longTermMemory: "Long-Term Memory",
+    ollamaDashboard: "Ollama Dashboard",
     themeLight: "Light",
     themeDark: "Dark",
     themeSystem: "System",
@@ -111,6 +113,7 @@ export const translations = {
     scrollToBottom: "Scroll to bottom",
     quickSearchMode: "Quick Mode",
     adaptiveSearchMode: "Adaptive Mode",
+    chatMode: "Chat Mode",
     attachingFiles: "Attachment added",
     uploadBtn: "Upload File",
     dropFilesHere: "Drop files here",
@@ -131,6 +134,7 @@ export const translations = {
     noModelFound: "No model found.",
     quickSearchDesc: "Streamlined search for fast, concise responses",
     adaptiveSearchDesc: "Adaptive agentic search with intelligent query understanding",
+    chatModeDesc: "Empathetic conversation using long-term personal memory and continuity",
 
     // Action buttons & Prompt Templates
     actionResearch: "Research",
@@ -246,6 +250,8 @@ export const translations = {
     pharmacology: "الأدوية والسلامة",
     journal: "المذكرات السلوكية",
     goals: "الأهداف العلاجية",
+    longTermMemory: "الذاكرة طويلة المدى",
+    ollamaDashboard: "لوحة تحكم Ollama",
     themeLight: "فاتح",
     themeDark: "داكن",
     themeSystem: "النظام",
@@ -332,6 +338,7 @@ export const translations = {
     scrollToBottom: "الانتقال إلى الأسفل",
     quickSearchMode: "الوضع السريع",
     adaptiveSearchMode: "الوضع التكيفي",
+    chatMode: "وضع المحادثة المستمرة",
     attachingFiles: "تمت إضافة المرفق",
     uploadBtn: "تحميل ملف",
     dropFilesHere: "أسقط الملفات هنا",
@@ -352,6 +359,7 @@ export const translations = {
     noModelFound: "لم يتم العثور على موديل.",
     quickSearchDesc: "بحث مبسط للحصول على إجابات سريعة وموجزة",
     adaptiveSearchDesc: "بحث وكيلي تكيفي مع فهم ذكي للاستعلام",
+    chatModeDesc: "محادثات رعاية سلوكية تفاعلية باستخدام الذاكرة الشخصية طويلة المدى والمتابعة الجلسية",
 
     // Action buttons & Prompt Templates
     actionResearch: "البحث العلمي",

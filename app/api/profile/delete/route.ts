@@ -5,7 +5,7 @@ import { eq } from 'drizzle-orm'
 
 import { getCurrentUserId } from '@/lib/auth/get-current-user'
 import { db } from '@/lib/db'
-import { chats, feedback, users, userProfiles, medicalReports } from '@/lib/db/schema'
+import { chats, feedback, medicalReports,userProfiles, users } from '@/lib/db/schema'
 import {
   getRequiredSupabaseServiceRoleConfig,
   hasSupabaseServiceRoleConfig

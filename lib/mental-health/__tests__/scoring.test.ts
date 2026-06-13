@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { scorePHQ9, scoreGAD7, scoreDASS21, scoreBigFive, scoreMBTI } from '../scoring-engine'
+
 import { calculateCompositeScore } from '../composite-score'
+import { scoreBigFive, scoreDASS21, scoreGAD7, scoreMBTI,scorePHQ9 } from '../scoring-engine'
 
 describe('Scoring Engine Algorithms', () => {
   it('should score PHQ-9 correctly', () => {

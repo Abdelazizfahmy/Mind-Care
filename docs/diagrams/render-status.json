@@ -1,0 +1,7 @@
+{
+  "generatedAt": "2026-06-08T00:02:57.025Z",
+  "svg": "replaced with custom beautiful SVG templates",
+  "png": "rendered from high-fidelity SVGs with Playwright Chromium",
+  "pdf": "rendered from high-fidelity SVGs with Playwright Chromium",
+  "plantuml": "source generated; Docker-backed PlantUML source files available"
+}

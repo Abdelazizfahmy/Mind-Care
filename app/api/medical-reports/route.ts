@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
+
 import { getCurrentUserId } from '@/lib/auth/get-current-user'
 import {
+  deleteMedicalReport,
   getMedicalReports,
-  saveMedicalReport,
-  deleteMedicalReport
-} from '@/lib/db/profile-actions'
+  saveMedicalReport} from '@/lib/db/profile-actions'
 
 export async function GET(request: NextRequest) {
   try {

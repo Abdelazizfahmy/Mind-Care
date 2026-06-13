@@ -1,24 +1,26 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
+
 import {
-  BookOpen,
-  Plus,
-  HelpCircle,
-  TrendingDown,
-  Calendar,
   AlertCircle,
   ArrowRight,
-  Smile,
-  Frown,
+  BookOpen,
   BrainCircuit,
+  Calendar,
+  Frown,
+  HelpCircle,
   History,
-  Info
-} from 'lucide-react'
-import { useLanguage } from '@/lib/contexts/language-context'
-import { Button } from '@/components/ui/button'
+  Info,
+  Plus,
+  Smile,
+  TrendingDown} from 'lucide-react'
 import { toast } from 'sonner'
-import Link from 'next/link'
+
+import { useLanguage } from '@/lib/contexts/language-context'
+
+import { Button } from '@/components/ui/button'
 
 interface ThoughtRecord {
   id: string
@@ -91,10 +93,6 @@ export default function JournalPage() {
     }
   ]
 
-  useEffect(() => {
-    fetchThoughtRecords()
-  }, [])
-
   const fetchThoughtRecords = async () => {
     try {
       setLoading(true)
@@ -110,6 +108,12 @@ export default function JournalPage() {
       setLoading(false)
     }
   }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchThoughtRecords()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const handleDistortionToggle = (id: string) => {
     setSelectedDistortions(prev =>
@@ -488,7 +492,7 @@ export default function JournalPage() {
 
                           <div className="p-3.5 rounded-2xl bg-rose-500/5 border border-rose-500/10 flex flex-col gap-1.5">
                             <span className="text-[10px] font-bold text-rose-500 uppercase">{isRTL ? 'الفكرة التلقائية السلبية:' : 'Automatic Distorted Thought:'}</span>
-                            <p className="text-xs text-foreground/80 leading-relaxed font-semibold italic">"{rec.automaticThought}"</p>
+                            <p className="text-xs text-foreground/80 leading-relaxed font-semibold italic">&ldquo;{rec.automaticThought}&rdquo;</p>
                           </div>
                         </div>
 

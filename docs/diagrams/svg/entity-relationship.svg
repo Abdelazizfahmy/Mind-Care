@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-bi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e40af" />
+    </marker>
+  </defs>
+  
+  <!-- Canvas background -->
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  
+  <!-- Outer card container -->
+  <rect x="30" y="30" width="1140" height="700" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  
+  <!-- Header section -->
+  <text x="60" y="80" font-size="26" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#0f172a">Entity Relationship Diagram</text>
+  <text x="60" y="105" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="500" fill="#64748b">Mind Care Database — Primary schemas, relationships, and key layouts in Drizzle ORM</text>
+  <line x1="60" y1="125" x2="1140" y2="125" stroke="#f1f5f9" stroke-width="2"/>
+  
+  <!-- Diagram Content -->
+  
+  <!-- Tables (Structured like Class Rectangles) -->
+  
+  <!-- Table: users -->
+  <g transform="translate(60, 160)">
+    <rect x="0" y="0" width="180" height="140" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="180" height="30" rx="6" fill="#e2e8f0" stroke="none"/>
+    <line x1="0" y1="30" x2="180" y2="30" stroke="#475569" stroke-width="1.5"/>
+    <text x="90" y="20" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#0f172a" text-anchor="middle">users</text>
+    
+    <text x="10" y="55" font-size="11" font-family="Consolas, monospace" fill="#0f172a">🔑 id : uuid [PK]</text>
+    <text x="10" y="75" font-size="11" font-family="Consolas, monospace" fill="#475569">✉️ email : varchar</text>
+    <text x="10" y="95" font-size="11" font-family="Consolas, monospace" fill="#475569">📅 createdAt : timestamp</text>
+    <text x="10" y="115" font-size="11" font-family="Consolas, monospace" fill="#475569">👤 role : varchar</text>
+  </g>
+
+  <!-- Table: chats -->
+  <g transform="translate(320, 160)">
+    <rect x="0" y="0" width="220" height="160" rx="6" fill="#f8fafc" stroke="#1e40af" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="220" height="30" rx="6" fill="#dbeafe" stroke="none"/>
+    <line x1="0" y1="30" x2="220" y2="30" stroke="#1e40af" stroke-width="1.5"/>
+    <text x="110" y="20" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#1e3a8a" text-anchor="middle">chats</text>
+    
+    <text x="10" y="55" font-size="11" font-family="Consolas, monospace" fill="#0f172a">🔑 id : varchar [PK]</text>
+    <text x="10" y="75" font-size="11" font-family="Consolas, monospace" fill="#0f172a">🔗 userId : varchar [FK]</text>
+    <text x="10" y="95" font-size="11" font-family="Consolas, monospace" fill="#475569">📝 title : text</text>
+    <text x="10" y="115" font-size="11" font-family="Consolas, monospace" fill="#475569">👁️ visibility : varchar</text>
+    <text x="10" y="135" font-size="11" font-family="Consolas, monospace" fill="#475569">📅 createdAt : timestamp</text>
+  </g>
+
+  <!-- Table: messages -->
+  <g transform="translate(630, 160)">
+    <rect x="0" y="0" width="220" height="160" rx="6" fill="#f8fafc" stroke="#1e40af" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="220" height="30" rx="6" fill="#dbeafe" stroke="none"/>
+    <line x1="0" y1="30" x2="220" y2="30" stroke="#1e40af" stroke-width="1.5"/>
+    <text x="110" y="20" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#1e3a8a" text-anchor="middle">messages</text>
+    
+    <text x="10" y="55" font-size="11" font-family="Consolas, monospace" fill="#0f172a">🔑 id : varchar [PK]</text>
+    <text x="10" y="75" font-size="11" font-family="Consolas, monospace" fill="#0f172a">🔗 chatId : varchar [FK]</text>
+    <text x="10" y="95" font-size="11" font-family="Consolas, monospace" fill="#475569">🤖 role : varchar</text>
+    <text x="10" y="115" font-size="11" font-family="Consolas, monospace" fill="#475569">📅 createdAt : timestamp</text>
+    <text x="10" y="135" font-size="11" font-family="Consolas, monospace" fill="#475569">🛠️ metadata : jsonb</text>
+  </g>
+
+  <!-- Table: parts -->
+  <g transform="translate(930, 160)">
+    <rect x="0" y="0" width="210" height="180" rx="6" fill="#f8fafc" stroke="#1e40af" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="210" height="30" rx="6" fill="#dbeafe" stroke="none"/>
+    <line x1="0" y1="30" x2="210" y2="30" stroke="#1e40af" stroke-width="1.5"/>
+    <text x="105" y="20" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#1e3a8a" text-anchor="middle">parts</text>
+    
+    <text x="10" y="55" font-size="11" font-family="Consolas, monospace" fill="#0f172a">🔑 id : varchar [PK]</text>
+    <text x="10" y="75" font-size="11" font-family="0f172a">🔗 messageId : varchar [FK]</text>
+    <text x="10" y="95" font-size="11" font-family="Consolas, monospace" fill="#475569">🔢 order : integer</text>
+    <text x="10" y="115" font-size="11" font-family="Consolas, monospace" fill="#475569">🏷️ type : varchar</text>
+    <text x="10" y="135" font-size="11" font-family="Consolas, monospace" fill="#475569">💬 textText : text</text>
+    <text x="10" y="155" font-size="11" font-family="Consolas, monospace" fill="#475569">⚙️ reasoningText : text</text>
+  </g>
+
+  <!-- Table: user_memories -->
+  <g transform="translate(320, 440)">
+    <rect x="0" y="0" width="220" height="180" rx="6" fill="#f8fafc" stroke="#1e40af" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="220" height="30" rx="6" fill="#dbeafe" stroke="none"/>
+    <line x1="0" y1="30" x2="220" y2="30" stroke="#1e40af" stroke-width="1.5"/>
+    <text x="110" y="20" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#1e3a8a" text-anchor="middle">user_memories</text>
+    
+    <text x="10" y="55" font-size="11" font-family="Consolas, monospace" fill="#0f172a">🔑 id : varchar [PK]</text>
+    <text x="10" y="75" font-size="11" font-family="Consolas, monospace" fill="#0f172a">🔗 userId : varchar [FK]</text>
+    <text x="10" y="95" font-size="11" font-family="Consolas, monospace" fill="#475569">🏷️ memoryType : enum</text>
+    <text x="10" y="115" font-size="11" font-family="Consolas, monospace" fill="#475569">💬 content : text</text>
+    <text x="10" y="135" font-size="11" font-family="Consolas, monospace" fill="#475569">🌟 importance : integer</text>
+    <text x="10" y="155" font-size="11" font-family="Consolas, monospace" fill="#475569">📅 createdAt : timestamp</text>
+  </g>
+
+  <!-- Table: feedback -->
+  <g transform="translate(60, 440)">
+    <rect x="0" y="0" width="180" height="140" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="180" height="30" rx="6" fill="#e2e8f0" stroke="none"/>
+    <line x1="0" y1="30" x2="180" y2="30" stroke="#475569" stroke-width="1.5"/>
+    <text x="90" y="20" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#0f172a" text-anchor="middle">feedback</text>
+    
+    <text x="10" y="55" font-size="11" font-family="Consolas, monospace" fill="#0f172a">🔑 id : varchar [PK]</text>
+    <text x="10" y="75" font-size="11" font-family="Consolas, monospace" fill="#475569">👤 userId : varchar</text>
+    <text x="10" y="95" font-size="11" font-family="Consolas, monospace" fill="#475569">🎭 sentiment : varchar</text>
+    <text x="10" y="115" font-size="11" font-family="Consolas, monospace" fill="#475569">💬 message : text</text>
+  </g>
+
+  <!-- Relationship Lines -->
+  <!-- users -> chats (1 to many) -->
+  <path d="M 240 230 H 320" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-bi)"/>
+  <text x="280" y="220" font-size="11" font-family="sans-serif" fill="#1e40af" text-anchor="middle">1..*</text>
+
+  <!-- chats -> messages (1 to many) -->
+  <path d="M 540 240 H 630" stroke="#1e40af" stroke-width="1.5" marker-end="url(#arrow-bi)"/>
+  <text x="585" y="230" font-size="11" font-family="sans-serif" fill="#1e40af" text-anchor="middle">1..*</text>
+
+  <!-- messages -> parts (1 to many) -->
+  <path d="M 850 240 H 930" stroke="#1e40af" stroke-width="1.5" marker-end="url(#arrow-bi)"/>
+  <text x="890" y="230" font-size="11" font-family="sans-serif" fill="#1e40af" text-anchor="middle">1..*</text>
+
+  <!-- users -> memories (1 to many) -->
+  <path d="M 150 300 V 510 H 320" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-bi)"/>
+  <text x="200" y="500" font-size="11" font-family="sans-serif" fill="#1e40af" text-anchor="middle">1..*</text>
+
+</svg>

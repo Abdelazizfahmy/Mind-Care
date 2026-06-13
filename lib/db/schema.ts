@@ -452,6 +452,7 @@ export const userProfiles = pgTable(
     sleepHabits: varchar('sleep_habits', { length: VARCHAR_LENGTH }),
     dietaryPreferences: varchar('dietary_preferences', { length: VARCHAR_LENGTH }),
     isDeleted: boolean('is_deleted').notNull().default(false),
+    language: varchar('language', { length: 10 }).notNull().default('en'),
 
     createdAt: timestamp('created_at').notNull().defaultNow(),
     updatedAt: timestamp('updated_at').defaultNow()
@@ -1329,3 +1330,237 @@ export const localFacilities = pgTable(
 
 export type LocalFacility = InferSelectModel<typeof localFacilities>
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Long-Term Memory System (Chat Mode — Phase 3 & 4)
+// ─────────────────────────────────────────────────────────────────────────────
+
+// User Memories table — persistent facts the AI recalls across sessions
+export const userMemories = pgTable(
+  'user_memories',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    // Memory type for categorization and retrieval
+    memoryType: varchar('memory_type', {
+      length: VARCHAR_LENGTH,
+      enum: ['fact', 'goal', 'preference', 'interest', 'event', 'recommendation', 'communication_style', 'progress']
+    })
+      .notNull()
+      .default('fact'),
+    // The actual memory content
+    content: text('content').notNull(),
+    // Optional structured data for complex memories
+    metadata: jsonb('metadata').$type<Record<string, any>>(),
+    // Importance score for retrieval ranking (0-10)
+    importanceScore: integer('importance_score').notNull().default(5),
+    // Source of this memory
+    sourceType: varchar('source_type', {
+      length: VARCHAR_LENGTH,
+      enum: ['chat', 'profile', 'assessment', 'manual', 'ai_extracted']
+    })
+      .notNull()
+      .default('chat'),
+    // Which chat created this memory
+    sourceChatId: varchar('source_chat_id', { length: ID_LENGTH }).references(
+      () => chats.id,
+      { onDelete: 'set null' }
+    ),
+    // Last time this memory was used/retrieved
+    lastAccessedAt: timestamp('last_accessed_at').defaultNow(),
+    // Whether this memory is still valid/active
+    isActive: boolean('is_active').notNull().default(true),
+    createdAt: timestamp('created_at').notNull().defaultNow(),
+    updatedAt: timestamp('updated_at').defaultNow()
+  },
+  table => [
+    index('user_memories_user_id_idx').on(table.userId),
+    index('user_memories_type_idx').on(table.memoryType),
+    index('user_memories_importance_idx').on(table.importanceScore),
+    index('user_memories_active_idx').on(table.isActive),
+    index('user_memories_created_at_idx').on(table.createdAt.desc()),
+
+    pgPolicy('users_manage_own_memories', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type UserMemory = InferSelectModel<typeof userMemories>
+export type NewUserMemory = typeof userMemories.$inferInsert
+
+// Session Summaries table — AI-generated summaries of completed chat sessions
+export const sessionSummaries = pgTable(
+  'session_summaries',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    chatId: varchar('chat_id', { length: ID_LENGTH })
+      .notNull()
+      .references(() => chats.id, { onDelete: 'cascade' }),
+    // AI-generated concise summary of the session
+    summary: text('summary').notNull(),
+    // Key topics discussed
+    topics: jsonb('topics').$type<string[]>().default(sql`'[]'::jsonb`),
+    // Emotional tone of the session
+    emotionalTone: varchar('emotional_tone', {
+      length: VARCHAR_LENGTH,
+      enum: ['positive', 'neutral', 'negative', 'mixed', 'crisis']
+    }),
+    // Action items or recommendations from this session
+    actionItems: jsonb('action_items').$type<{ text: string; completed: boolean }[]>().default(sql`'[]'::jsonb`),
+    // Goals mentioned or updated
+    goalsReferenced: jsonb('goals_referenced').$type<string[]>().default(sql`'[]'::jsonb`),
+    // Memories extracted from this session
+    memoriesExtracted: integer('memories_extracted').default(0),
+    // Chat mode used
+    chatMode: varchar('chat_mode', {
+      length: VARCHAR_LENGTH,
+      enum: ['quick', 'adaptive', 'chat']
+    }).default('chat'),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('session_summaries_user_id_idx').on(table.userId),
+    index('session_summaries_chat_id_idx').on(table.chatId),
+    index('session_summaries_created_at_idx').on(table.createdAt.desc()),
+
+    pgPolicy('users_manage_own_summaries', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type SessionSummary = InferSelectModel<typeof sessionSummaries>
+export type NewSessionSummary = typeof sessionSummaries.$inferInsert
+
+// Follow-Up Tasks table — action items tracked across sessions
+export const followUpTasks = pgTable(
+  'follow_up_tasks',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    // Which session created this task
+    sourceSummaryId: varchar('source_summary_id', { length: ID_LENGTH }).references(
+      () => sessionSummaries.id,
+      { onDelete: 'set null' }
+    ),
+    // Which goal this task is linked to (optional)
+    goalId: varchar('goal_id', { length: ID_LENGTH }).references(
+      () => therapyGoals.id,
+      { onDelete: 'set null' }
+    ),
+    // Task description
+    taskText: text('task_text').notNull(),
+    // AI follow-up prompt to ask the user in future sessions
+    followUpPrompt: text('follow_up_prompt'),
+    // Task category
+    category: varchar('category', {
+      length: VARCHAR_LENGTH,
+      enum: ['action', 'reflection', 'habit', 'check_in', 'goal_progress']
+    }).default('action'),
+    // Current status
+    status: varchar('status', {
+      length: VARCHAR_LENGTH,
+      enum: ['pending', 'in_progress', 'completed', 'skipped', 'overdue']
+    })
+      .notNull()
+      .default('pending'),
+    // When to follow up
+    dueDate: timestamp('due_date'),
+    // When user completed it
+    completedAt: timestamp('completed_at'),
+    // User's response/notes when they checked in
+    completionNotes: text('completion_notes'),
+    // Priority level
+    priority: integer('priority').notNull().default(5),
+    // Was the AI already asked about this in a follow-up session?
+    followedUpAt: timestamp('followed_up_at'),
+    createdAt: timestamp('created_at').notNull().defaultNow(),
+    updatedAt: timestamp('updated_at').defaultNow()
+  },
+  table => [
+    index('follow_up_tasks_user_id_idx').on(table.userId),
+    index('follow_up_tasks_status_idx').on(table.status),
+    index('follow_up_tasks_due_date_idx').on(table.dueDate),
+    index('follow_up_tasks_priority_idx').on(table.priority),
+
+    pgPolicy('users_manage_own_follow_up_tasks', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type FollowUpTask = InferSelectModel<typeof followUpTasks>
+export type NewFollowUpTask = typeof followUpTasks.$inferInsert
+
+// Chat Mode Sessions table — Chat Mode specific session configuration
+export const chatModeSessions = pgTable(
+  'chat_mode_sessions',
+  {
+    id: varchar('id', { length: ID_LENGTH })
+      .primaryKey()
+      .$defaultFn(() => generateId()),
+    userId: varchar('user_id', { length: USER_ID_LENGTH })
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    chatId: varchar('chat_id', { length: ID_LENGTH })
+      .notNull()
+      .references(() => chats.id, { onDelete: 'cascade' }),
+    // Which Ollama model was used for this session
+    modelUsed: varchar('model_used', { length: VARCHAR_LENGTH }),
+    // Memories that were injected into the system prompt for this session
+    injectedMemoryIds: jsonb('injected_memory_ids').$type<string[]>().default(sql`'[]'::jsonb`),
+    // Number of memories injected
+    memoriesInjectedCount: integer('memories_injected_count').default(0),
+    // Pending follow-up tasks that were surfaced to AI
+    pendingFollowUpsCount: integer('pending_follow_ups_count').default(0),
+    // Session metadata
+    sessionStartedAt: timestamp('session_started_at').notNull().defaultNow(),
+    sessionEndedAt: timestamp('session_ended_at'),
+    // Total messages in session
+    messageCount: integer('message_count').default(0),
+    // Was a summary generated?
+    summaryGenerated: boolean('summary_generated').notNull().default(false),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  table => [
+    index('chat_mode_sessions_user_id_idx').on(table.userId),
+    index('chat_mode_sessions_chat_id_idx').on(table.chatId),
+    index('chat_mode_sessions_started_at_idx').on(table.sessionStartedAt.desc()),
+
+    pgPolicy('users_manage_own_chat_mode_sessions', {
+      as: 'permissive',
+      for: 'all',
+      to: 'public',
+      using: sql`user_id = current_setting('app.current_user_id', true)`,
+      withCheck: sql`user_id = current_setting('app.current_user_id', true)`
+    })
+  ]
+).enableRLS()
+
+export type ChatModeSession = InferSelectModel<typeof chatModeSessions>
+export type NewChatModeSession = typeof chatModeSessions.$inferInsert

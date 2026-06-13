@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react'
+import { MessageCircleHeart, Search } from 'lucide-react'
 
 import { SearchMode } from '@/lib/types/search'
 
@@ -27,6 +27,13 @@ export const SEARCH_MODE_CONFIGS: SearchModeConfig[] = [
     description: 'Adaptive agentic search with intelligent query understanding',
     icon: IconLogoOutline,
     color: 'text-emerald-500'
+  },
+  {
+    value: 'chat',
+    label: 'Chat',
+    description: 'Persistent coaching conversations with long-term memory',
+    icon: MessageCircleHeart,
+    color: 'text-sky-500'
   }
 ]
 

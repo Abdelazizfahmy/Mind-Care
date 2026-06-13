@@ -1,0 +1,18 @@
+flowchart TB
+  Host[Developer Host]
+  Compose[Docker Compose]
+  App[Mind Care Container :3100]
+  Kong[Supabase Kong :8000]
+  Studio[Supabase Studio :3000]
+  DB[(PostgreSQL)]
+  Redis[(Redis)]
+  SearXNG[SearXNG :8081]
+  External[External Firecrawl/Ollama]
+  Host --> Compose
+  Compose --> App
+  Compose --> Kong
+  Compose --> Studio
+  Compose --> DB
+  Compose --> Redis
+  Compose --> SearXNG
+  App --> External

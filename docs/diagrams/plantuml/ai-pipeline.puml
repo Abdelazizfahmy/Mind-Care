@@ -1,0 +1,27 @@
+@startuml
+title Ai Pipeline
+skinparam componentStyle rectangle
+actor User
+component "Mind Care" as App
+component "Next.js API" as API
+database "PostgreSQL" as DB
+cloud "AI/Search Providers" as Providers
+User --> App
+App --> API
+API --> DB
+API --> Providers
+note bottom
+Source summary:
+  participant U as User
+  participant UI as React Chat UI
+  participant API as /api/chat
+  participant SDK as AI SDK
+  participant Tools as Search/Fetch/Scrape Tools
+  participant Model as AI Provider
+  U -> >UI ->  Submit prompt
+  UI -> >API ->  POST messages and options
+  API -> >SDK ->  Create streamed response
+  SDK -> >Tools ->  Optional tool calls
+  Tools -> >SDK ->  Sources and structured data
+end note
+@enduml

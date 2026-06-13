@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> Guest
+  Guest --> AnonymousChat: ENABLE_AUTH=false
+  Guest --> Login: ENABLE_AUTH=true
+  Login --> Authenticated
+  Authenticated --> Chatting
+  Chatting --> Streaming
+  Streaming --> Persisting
+  Persisting --> Chatting
+  Authenticated --> LoggedOut
+  LoggedOut --> [*]

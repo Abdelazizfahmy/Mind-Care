@@ -1,10 +1,13 @@
 'use client'
 
 import { useRef } from 'react'
-import { ArrowUp, ArrowDown } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+
+import { ArrowDown,ArrowUp } from 'lucide-react'
+
 import { useLanguage } from '@/lib/contexts/language-context'
 import { cn } from '@/lib/utils'
+
+import { Button } from '@/components/ui/button'
 
 export function AdminScrollWrapper({ children }: { children: React.ReactNode }) {
   const { isRTL, language } = useLanguage()

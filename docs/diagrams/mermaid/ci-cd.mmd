@@ -1,0 +1,13 @@
+flowchart LR
+  Push[Git Push/PR]
+  Lint[ESLint]
+  Typecheck[TypeScript]
+  Format[Prettier Check]
+  Test[Vitest]
+  Build[Next Build]
+  Docker[Docker Build/Release]
+  Push --> Lint --> Build
+  Push --> Typecheck --> Build
+  Push --> Format --> Build
+  Push --> Test --> Build
+  Build --> Docker

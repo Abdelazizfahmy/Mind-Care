@@ -3,13 +3,12 @@
 import { useState } from 'react'
 
 import {
-  HeartPulse,
   Activity,
   ClipboardList,
   FileText,
-  Sparkles,
-  GraduationCap
-} from 'lucide-react'
+  GraduationCap,
+  HeartPulse,
+  Sparkles} from 'lucide-react'
 
 import { useLanguage } from '@/lib/contexts/language-context'
 import type { TranslationKey } from '@/lib/i18n/translations'

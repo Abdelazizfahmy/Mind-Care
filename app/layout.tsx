@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter as FontSans, Cairo as FontArabic } from 'next/font/google'
+import { Cairo as FontArabic,Inter as FontSans } from 'next/font/google'
 
 import { Analytics } from '@vercel/analytics/next'
 import { eq } from 'drizzle-orm'

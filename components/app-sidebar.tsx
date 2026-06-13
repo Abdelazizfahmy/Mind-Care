@@ -2,15 +2,18 @@
 
 import { Suspense } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 
 import { User } from '@supabase/supabase-js'
 import {
   Activity,
+  BookOpen,
   Brain,
+  Cpu,
+  History,
   LayoutDashboard,
   Pill,
   Plus,
-  BookOpen,
   Target
 } from 'lucide-react'
 
@@ -41,14 +44,27 @@ interface AppSidebarProps {
 
 export default function AppSidebar({ user, dbRole = 'user' }: AppSidebarProps) {
   const { t, isRTL } = useLanguage()
+  const router = useRouter()
 
   return (
     <Sidebar side={isRTL ? 'right' : 'left'} variant="sidebar" collapsible="offcanvas">
       <SidebarHeader className="flex flex-row justify-between items-center">
-        <Link href="/" className="flex items-center gap-2 px-2 py-3">
+        <div
+          onClick={() => router.push('/')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              router.push('/')
+            }
+          }}
+          role="link"
+          tabIndex={0}
+          className="flex items-center gap-2 px-2 py-3 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring rounded-md"
+          aria-label={t('appName')}
+        >
           <IconLogo className={cn('size-5')} />
           <span className="font-semibold text-sm">{t('appName')}</span>
-        </Link>
+        </div>
         <SidebarTrigger />
       </SidebarHeader>
       <SidebarContent className="flex flex-col px-2 py-4 h-full gap-4">
@@ -113,6 +129,24 @@ export default function AppSidebar({ user, dbRole = 'user' }: AppSidebarProps) {
               <Link href="/goals" className="flex items-center gap-2">
                 <Target className="size-4" />
                 <span>{t('goals')}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <Link href="/memory" className="flex items-center gap-2">
+                <History className="size-4" />
+                <span>{t('longTermMemory')}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <Link href="/ollama" className="flex items-center gap-2">
+                <Cpu className="size-4" />
+                <span>{t('ollamaDashboard')}</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

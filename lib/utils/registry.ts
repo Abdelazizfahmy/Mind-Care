@@ -230,7 +230,14 @@ export function getModel(model: string): LanguageModel {
   // that ai-sdk-ollama requires (think, supportedUrls override).
   if (model.startsWith('ollama:') && ollamaProvider) {
     const modelId = model.slice('ollama:'.length)
-    const lm = ollamaProvider(modelId, { think: true })
+    
+    // Enable reasoning/thinking extraction only for models that natively support it (e.g. DeepSeek R1)
+    const isThinkingModel =
+      modelId.toLowerCase().includes('r1') ||
+      modelId.toLowerCase().includes('think') ||
+      modelId.toLowerCase().includes('reasoning')
+
+    const lm = ollamaProvider(modelId, isThinkingModel ? { think: true } : {})
 
     // Ollama's Chat API only accepts base64 in the images field, not URLs.
     // Override supportedUrls to force AI SDK to download images and convert

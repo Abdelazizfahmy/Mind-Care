@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
+
+import { desc,eq } from 'drizzle-orm'
+
+import { getCurrentUserId } from '@/lib/auth/get-current-user'
 import { db } from '@/lib/db'
 import { clinicalAssessments } from '@/lib/db/schema'
-import { getCurrentUserId } from '@/lib/auth/get-current-user'
-import { eq, desc } from 'drizzle-orm'
-import { scorePHQ9, scoreGAD7, scoreDASS21 } from '@/lib/mental-health/scoring-engine'
+import { scoreDASS21,scoreGAD7, scorePHQ9 } from '@/lib/mental-health/scoring-engine'
 
 export async function GET(request: NextRequest) {
   try {

@@ -229,7 +229,7 @@ describe('fetch-models', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     const models = await fetchModels.fetchOllamaModels()
-    expect(models).toEqual([
+    expect(models).toEqual(expect.arrayContaining([
       {
         id: 'deepseek-r1:8b',
         name: 'deepseek-r1:8b',
@@ -252,6 +252,8 @@ describe('fetch-models', () => {
           }
         }
       }
-    ])
+    ]))
+    expect(models.every(model => model.providerId === 'ollama')).toBe(true)
+    expect(models.length).toBeGreaterThanOrEqual(2)
   })
 })

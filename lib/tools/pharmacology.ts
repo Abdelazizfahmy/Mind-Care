@@ -1,8 +1,9 @@
 import { tool } from 'ai'
+import { and, eq, or } from 'drizzle-orm'
 import { z } from 'zod'
+
 import { db } from '@/lib/db'
 import { drugInteractions } from '@/lib/db/schema'
-import { and, eq, or } from 'drizzle-orm'
 
 // Pre-seeded high-fidelity interactions for common psychiatric/OTC drugs
 const PRE_SEEDED_INTERACTIONS: Record<string, { severityLevel: 'minor' | 'moderate' | 'major' | 'contraindicated'; mechanism: string; clinicalEffect: string; managementAdvice: string }> = {

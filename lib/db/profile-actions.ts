@@ -1,6 +1,6 @@
 'use server'
 
-import { and, eq, desc, sql } from 'drizzle-orm'
+import { and, desc, eq, sql } from 'drizzle-orm'
 
 import {
   doctors,
@@ -61,6 +61,7 @@ export async function upsertUserProfile(profile: NewUserProfile) {
           primaryStressors: profile.primaryStressors,
           sleepHabits: profile.sleepHabits,
           dietaryPreferences: profile.dietaryPreferences,
+          language: profile.language,
           
           updatedAt: new Date()
         }
@@ -367,6 +368,23 @@ export async function updateMedicalReportAnalysis(userId: string, reportId: stri
         updatedAt: new Date()
       })
       .where(and(eq(medicalReports.id, reportId), eq(medicalReports.userId, userId)))
+      .returning()
+    return updated || null
+  })
+}
+
+/**
+ * Update user language preference in their profile
+ */
+export async function updateUserLanguage(userId: string, language: string) {
+  return withRLS(userId, async tx => {
+    const [updated] = await tx
+      .update(userProfiles)
+      .set({
+        language,
+        updatedAt: new Date()
+      })
+      .where(eq(userProfiles.userId, userId))
       .returning()
     return updated || null
   })

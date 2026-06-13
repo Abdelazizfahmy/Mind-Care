@@ -120,6 +120,20 @@
       "when": 1780191360250,
       "tag": "0016_cloudy_odin",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1780245704540,
+      "tag": "0017_left_big_bertha",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1780859566721,
+      "tag": "0018_grey_albert_cleary",
+      "breakpoints": true
     }
   ]
 }

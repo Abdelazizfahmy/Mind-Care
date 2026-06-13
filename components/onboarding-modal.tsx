@@ -1,9 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { Check, ChevronLeft, ChevronRight, Globe, Heart, Loader2, ShieldCheck, Smile, User, HeartPulse, Activity, Zap, AlertTriangle } from 'lucide-react'
+
+import { Activity, AlertTriangle,Check, ChevronLeft, ChevronRight, Globe, Heart, HeartPulse, Loader2, ShieldCheck, Smile, User, Zap } from 'lucide-react'
+
 import { useLanguage } from '@/lib/contexts/language-context'
 import { upsertPersonalityProfile, upsertUserProfile } from '@/lib/db/profile-actions'
+
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -168,7 +171,7 @@ export function OnboardingModal({
   onOpenChange,
   onComplete
 }: OnboardingModalProps) {
-  const { t, language } = useLanguage()
+  const { t, language, setLanguage } = useLanguage()
   const isAr = language === 'ar'
   const [step, setStep] = useState(1)
   
@@ -250,7 +253,8 @@ export function OnboardingModal({
         relationshipStatus: relationshipStatus || 'Single',
         primaryStressors: selectedStressors,
         sleepHabits: sleepHabits || 'Sleep well / Rested',
-        dietaryPreferences: dietaryPreferences || 'Omnivore'
+        dietaryPreferences: dietaryPreferences || 'Omnivore',
+        language: language
       })
 
       // Determine secret power based on first selected focus area
@@ -288,7 +292,7 @@ export function OnboardingModal({
   }
 
   const handleNext = () => {
-    if (step < 7) {
+    if (step < 8) {
       setStep(prev => prev + 1)
     } else {
       handleSaveProfile()
@@ -310,12 +314,55 @@ export function OnboardingModal({
             {t('onboardingTitle')}
           </DialogTitle>
           <DialogDescription className="text-neutral-400 text-xs">
-            {isAr ? `الخطوة ${step} من 7 — تهيئة ملفك التوجيهي المخصص` : `Step ${step} of 7 — Calibrating your mental mind vault`}
+            {isAr ? `الخطوة ${step} من 8 — تهيئة ملفك التوجيهي المخصص` : `Step ${step} of 8 — Calibrating your mental mind vault`}
           </DialogDescription>
         </DialogHeader>
 
-        {/* Step 1: Basic Demographics */}
+        {/* Step 1: Preferred Language Selection */}
         {step === 1 && (
+          <div className="mt-4 space-y-5 py-2">
+            <Label className="text-sm font-semibold text-neutral-300 flex items-center gap-2">
+              <Globe className="size-4 text-emerald-500" />
+              {language === 'ar' ? 'اختر لغة استخدام التطبيق المفضل لديك:' : 'Choose your preferred app language:'}
+            </Label>
+            <div className="grid grid-cols-2 gap-4 pt-2">
+              <Button
+                variant="outline"
+                type="button"
+                className={`flex flex-col items-center justify-center gap-2 h-24 border transition-all duration-300 rounded-xl ${
+                  language === 'ar'
+                    ? 'bg-emerald-950/30 text-emerald-400 border-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.15)] scale-[1.02]'
+                    : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-neutral-200'
+                }`}
+                onClick={() => setLanguage('ar')}
+              >
+                <span className="text-2xl">🇸🇦</span>
+                <span className="text-xs font-bold">العربية (Arabic)</span>
+              </Button>
+              <Button
+                variant="outline"
+                type="button"
+                className={`flex flex-col items-center justify-center gap-2 h-24 border transition-all duration-300 rounded-xl ${
+                  language === 'en'
+                    ? 'bg-emerald-950/30 text-emerald-400 border-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.15)] scale-[1.02]'
+                    : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-neutral-200'
+                }`}
+                onClick={() => setLanguage('en')}
+              >
+                <span className="text-2xl">🇺🇸</span>
+                <span className="text-xs font-bold">English</span>
+              </Button>
+            </div>
+            <p className="text-[10px] text-neutral-500 text-center leading-relaxed mt-2">
+              {language === 'ar'
+                ? 'يمكنك تغيير هذا الاختيار لاحقاً في أي وقت من الإعدادات الشخصية.'
+                : 'You can change this preference later at any time from your settings.'}
+            </p>
+          </div>
+        )}
+
+        {/* Step 2: Basic Demographics */}
+        {step === 2 && (
           <div className="mt-4 space-y-6">
             <div className="space-y-3">
               <Label className="text-sm font-semibold text-neutral-300 flex items-center gap-2">
@@ -373,8 +420,8 @@ export function OnboardingModal({
           </div>
         )}
 
-        {/* Step 2: Clinical & Psychological Background (NEW) */}
-        {step === 2 && (
+        {/* Step 3: Clinical & Psychological Background */}
+        {step === 3 && (
           <div className="mt-4 space-y-5">
             <div className="space-y-3">
               <Label className="text-sm font-semibold text-neutral-300 flex items-center gap-2">
@@ -466,8 +513,8 @@ export function OnboardingModal({
           </div>
         )}
 
-        {/* Step 3: Lifestyle & Profile (NEW) */}
-        {step === 3 && (
+        {/* Step 4: Lifestyle & Profile */}
+        {step === 4 && (
           <div className="mt-4 space-y-5">
             {/* Relationship Status */}
             <div className="space-y-2">
@@ -555,8 +602,8 @@ export function OnboardingModal({
           </div>
         )}
 
-        {/* Step 4: Focus Areas */}
-        {step === 4 && (
+        {/* Step 5: Focus Areas */}
+        {step === 5 && (
           <div className="mt-4 space-y-4">
             <Label className="text-sm font-semibold text-neutral-300">
               {t('onboardingFocusQuestion')}
@@ -589,8 +636,8 @@ export function OnboardingModal({
           </div>
         )}
 
-        {/* Step 5: Hobbies & Main Stressors (NEW) */}
-        {step === 5 && (
+        {/* Step 6: Hobbies & Main Stressors */}
+        {step === 6 && (
           <div className="mt-4 space-y-5">
             {/* Stressors */}
             <div className="space-y-3">
@@ -659,8 +706,8 @@ export function OnboardingModal({
           </div>
         )}
 
-        {/* Step 6: Region */}
-        {step === 6 && (
+        {/* Step 7: Region */}
+        {step === 7 && (
           <div className="mt-4 space-y-5">
             <div className="space-y-2">
               <Label htmlFor="country-select" className="text-sm font-semibold text-neutral-300 flex items-center gap-2">
@@ -696,8 +743,8 @@ export function OnboardingModal({
           </div>
         )}
 
-        {/* Step 7: Summary */}
-        {step === 7 && (
+        {/* Step 8: Summary */}
+        {step === 8 && (
           <div className="mt-4 text-center space-y-5 py-4">
             <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-emerald-950/40 border border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.1)]">
               <Smile className="size-11 text-emerald-400" />
@@ -733,22 +780,22 @@ export function OnboardingModal({
             onClick={handleNext}
             disabled={
               isSaving ||
-              (step === 1 && (!ageGroup || !gender)) ||
-              (step === 2 && !hasPreviousDiagnosis) ||
-              (step === 3 && (!relationshipStatus || !sleepHabits || !dietaryPreferences)) ||
-              (step === 4 && selectedFocus.length === 0) ||
-              (step === 5 && (selectedHobbies.length === 0 || selectedStressors.length === 0)) ||
-              (step === 6 && (!country || !city))
+              (step === 2 && (!ageGroup || !gender)) ||
+              (step === 3 && !hasPreviousDiagnosis) ||
+              (step === 4 && (!relationshipStatus || !sleepHabits || !dietaryPreferences)) ||
+              (step === 5 && selectedFocus.length === 0) ||
+              (step === 6 && (selectedHobbies.length === 0 || selectedStressors.length === 0)) ||
+              (step === 7 && (!country || !city))
             }
           >
             {isSaving ? (
               <Loader2 className="size-3.5 animate-spin" />
-            ) : step === 7 ? (
+            ) : step === 8 ? (
               t('onboardingSaveBtn')
             ) : (
               t('next')
             )}
-            {step < 7 && <ChevronRight className="size-4" />}
+            {step < 8 && <ChevronRight className="size-4" />}
           </Button>
         </div>
       </DialogContent>

@@ -2,49 +2,51 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
+
 import {
+  Activity,
+  AlertTriangle,
+  ArrowDown,
+  ArrowUp,
   Bell,
+  Brain,
   Camera,
+  Check,
+  ClipboardList,
   Download,
+  Eye,
+  FileText,
   Globe,
+  Heart,
+  HeartPulse,
+  Loader2,
   LogOut,
   Mail,
   Moon,
   Palette,
   Shield,
-  Sun,
-  Trash2,
-  User,
-  Heart,
-  FileText,
-  UploadCloud,
-  Loader2,
-  Activity,
-  Zap,
-  Check,
-  Eye,
-  Trash,
-  Brain,
-  AlertTriangle,
-  HeartPulse,
   Sparkles,
-  ClipboardList,
-  ArrowUp,
-  ArrowDown
-} from 'lucide-react'
+  Sun,
+  Trash,
+  Trash2,
+  UploadCloud,
+  User,
+  Zap} from 'lucide-react'
 import { toast } from 'sonner'
+
 import { useLanguage } from '@/lib/contexts/language-context'
+import {
+  getMedicalReports,
+  getPersonalityProfile,
+  getUserProfile,
+  updateUserLanguage,
+  upsertUserProfile} from '@/lib/db/profile-actions'
 import { createClient } from '@/lib/supabase/client'
 import { cn } from '@/lib/utils'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Separator } from '@/components/ui/separator'
-import { Switch } from '@/components/ui/switch'
-import { Textarea } from '@/components/ui/textarea'
 import {
   Dialog,
   DialogContent,
@@ -53,13 +55,11 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog'
-
-import {
-  getUserProfile,
-  getPersonalityProfile,
-  getMedicalReports,
-  upsertUserProfile
-} from '@/lib/db/profile-actions'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Separator } from '@/components/ui/separator'
+import { Switch } from '@/components/ui/switch'
+import { Textarea } from '@/components/ui/textarea'
 
 interface ProfileClientProps {
   userId: string | null
@@ -207,7 +207,9 @@ export function ProfileClient({ userId }: ProfileClientProps) {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme') || 'system'
-    setTheme(savedTheme)
+    setTimeout(() => {
+      setTheme(savedTheme)
+    }, 0)
     
     const fetchUserAndProfile = async () => {
       const supabase = createClient()
@@ -216,13 +218,21 @@ export function ProfileClient({ userId }: ProfileClientProps) {
         setUser(currentUser)
         setEmail(currentUser.email || '')
         setName(currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || currentUser.email?.split('@')[0] || '')
-        setAvatarUrl(currentUser.user_metadata?.avatar_url || currentUser.user_metadata?.picture)
+        const rawAvatar = currentUser.user_metadata?.avatar_url || currentUser.user_metadata?.picture
+        let cleanAvatar = rawAvatar
+        if (cleanAvatar && cleanAvatar.startsWith('http://supabase-kong:8000')) {
+          cleanAvatar = cleanAvatar.replace('http://supabase-kong:8000', 'http://localhost:8000')
+        }
+        setAvatarUrl(cleanAvatar)
 
         if (userId) {
           try {
             const profile = await getUserProfile(userId)
             if (profile) {
               setUserProfile(profile)
+              if (profile.language && profile.language !== language) {
+                setLanguage(profile.language as any)
+              }
               setHasPreviousDiagnosis(profile.hasPreviousDiagnosis || 'No')
               setSelectedDiagnoses(profile.previousDiagnoses || [])
               setCurrentTherapy(profile.currentTherapy || false)
@@ -249,7 +259,7 @@ export function ProfileClient({ userId }: ProfileClientProps) {
       setIsLoading(false)
     }
     fetchUserAndProfile()
-  }, [userId])
+  }, [userId, language, setLanguage])
 
   const handleAvatarClick = () => {
     fileInputRef.current?.click()
@@ -289,7 +299,12 @@ export function ProfileClient({ userId }: ProfileClientProps) {
 
       if (authError) throw authError
 
-      setAvatarUrl(publicUrl)
+      let resolvedUrl = publicUrl
+      if (resolvedUrl && resolvedUrl.startsWith('http://supabase-kong:8000')) {
+        resolvedUrl = resolvedUrl.replace('http://supabase-kong:8000', 'http://localhost:8000')
+      }
+
+      setAvatarUrl(resolvedUrl)
       toast.success(isAr ? 'تم تحديث الصورة!' : 'Avatar updated!', { id: toastId })
       router.refresh()
     } catch (err) {
@@ -762,7 +777,16 @@ export function ProfileClient({ userId }: ProfileClientProps) {
                     <Button
                       variant={language === 'en' ? 'default' : 'outline'}
                       size="sm"
-                      onClick={() => setLanguage('en')}
+                      onClick={async () => {
+                        setLanguage('en')
+                        if (userId) {
+                          try {
+                            await updateUserLanguage(userId, 'en')
+                          } catch (err) {
+                            console.error('Failed to save language choice:', err)
+                          }
+                        }
+                      }}
                       className={cn("text-xs font-semibold px-3 h-8", language === 'en' ? 'bg-emerald-500 text-neutral-950 hover:bg-emerald-600' : 'border-neutral-800 text-neutral-400 hover:text-neutral-200')}
                     >
                       English
@@ -770,7 +794,16 @@ export function ProfileClient({ userId }: ProfileClientProps) {
                     <Button
                       variant={language === 'ar' ? 'default' : 'outline'}
                       size="sm"
-                      onClick={() => setLanguage('ar')}
+                      onClick={async () => {
+                        setLanguage('ar')
+                        if (userId) {
+                          try {
+                            await updateUserLanguage(userId, 'ar')
+                          } catch (err) {
+                            console.error('Failed to save language choice:', err)
+                          }
+                        }
+                      }}
                       className={cn("text-xs font-semibold px-3 h-8", language === 'ar' ? 'bg-emerald-500 text-neutral-950 hover:bg-emerald-600' : 'border-neutral-800 text-neutral-400 hover:text-neutral-200')}
                     >
                       العربية
@@ -1303,7 +1336,7 @@ export function ProfileClient({ userId }: ProfileClientProps) {
 
                             {report.notes && (
                               <p className="text-[10px] text-neutral-400 leading-normal border-t border-neutral-900/60 pt-1.5 italic">
-                                "{report.notes}"
+                                &ldquo;{report.notes}&rdquo;
                               </p>
                             )}
                           </div>

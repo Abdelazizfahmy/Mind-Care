@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant U as User
+  participant UI as React Chat UI
+  participant API as /api/chat
+  participant SDK as AI SDK
+  participant Tools as Search/Fetch/Scrape Tools
+  participant Model as AI Provider
+  U->>UI: Submit prompt
+  UI->>API: POST messages and options
+  API->>SDK: Create streamed response
+  SDK->>Tools: Optional tool calls
+  Tools-->>SDK: Sources and structured data
+  SDK->>Model: Prompt and context
+  Model-->>SDK: Streamed tokens
+  SDK-->>UI: Streaming response

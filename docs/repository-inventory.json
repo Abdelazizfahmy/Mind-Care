@@ -1,0 +1,1176 @@
+{
+  "generatedAt": "2026-06-04T19:37:49.138Z",
+  "appName": "Mind Care",
+  "root": "E:\\Obsidian\\FACEBOOK\\mind_care\\morphic",
+  "package": {
+    "name": "mindcare",
+    "version": "1.3.0",
+    "license": "Apache-2.0",
+    "scripts": {
+      "dev": "next dev",
+      "build": "next build",
+      "start": "next start",
+      "lint": "eslint .",
+      "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
+      "format": "prettier --write .",
+      "format:check": "prettier --check .",
+      "migrate": "bun run lib/db/migrate.ts",
+      "bootstrap-local-auth": "bun run scripts/bootstrap-local-auth.ts",
+      "seed-admin": "bun run scripts/seed-admin.ts",
+      "test": "NODE_ENV=test vitest run",
+      "test:watch": "vitest --watch",
+      "chat": "bun run scripts/chat-cli.ts",
+      "docs:inventory": "node scripts/generate-docs.mjs inventory",
+      "docs:generate": "node scripts/generate-docs.mjs generate",
+      "docs:render": "node scripts/generate-docs.mjs render",
+      "docs:validate": "node scripts/generate-docs.mjs validate",
+      "docs:all": "node scripts/generate-docs.mjs all"
+    },
+    "dependencies": [
+      "@ai-sdk/anthropic",
+      "@ai-sdk/gateway",
+      "@ai-sdk/google",
+      "@ai-sdk/openai",
+      "@ai-sdk/react",
+      "@aws-sdk/client-s3",
+      "@json-render/core",
+      "@json-render/react",
+      "@opentelemetry/api-logs",
+      "@opentelemetry/instrumentation",
+      "@opentelemetry/sdk-logs",
+      "@paralleldrive/cuid2",
+      "@radix-ui/react-alert-dialog",
+      "@radix-ui/react-avatar",
+      "@radix-ui/react-checkbox",
+      "@radix-ui/react-collapsible",
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-dropdown-menu",
+      "@radix-ui/react-hover-card",
+      "@radix-ui/react-label",
+      "@radix-ui/react-popover",
+      "@radix-ui/react-select",
+      "@radix-ui/react-separator",
+      "@radix-ui/react-slider",
+      "@radix-ui/react-slot",
+      "@radix-ui/react-switch",
+      "@radix-ui/react-toggle",
+      "@radix-ui/react-tooltip",
+      "@streamdown/math",
+      "@supabase/auth-helpers-nextjs",
+      "@supabase/auth-ui-react",
+      "@supabase/auth-ui-shared",
+      "@supabase/ssr",
+      "@supabase/supabase-js",
+      "@tailwindcss/typography",
+      "@upstash/redis",
+      "@vercel/analytics",
+      "@vercel/otel",
+      "ai",
+      "ai-sdk-ollama",
+      "class-variance-authority",
+      "clsx",
+      "cmdk",
+      "dotenv",
+      "drizzle-kit",
+      "drizzle-orm",
+      "embla-carousel-react",
+      "exa-js",
+      "js-tiktoken",
+      "jsdom",
+      "katex",
+      "langfuse-vercel",
+      "lucide-react",
+      "next",
+      "next-themes",
+      "node-html-parser",
+      "postgres",
+      "react",
+      "react-dom",
+      "react-icons",
+      "react-textarea-autosize",
+      "redis",
+      "sonner",
+      "streamdown",
+      "tailwind-merge",
+      "tailwindcss-animate",
+      "vaul",
+      "zod"
+    ],
+    "devDependencies": [
+      "@playwright/test",
+      "@tailwindcss/postcss",
+      "@testing-library/dom",
+      "@testing-library/jest-dom",
+      "@testing-library/react",
+      "@types/jsdom",
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "eslint",
+      "eslint-config-next",
+      "eslint-plugin-simple-import-sort",
+      "postcss",
+      "prettier",
+      "tailwindcss",
+      "typescript",
+      "vitest"
+    ],
+    "engines": {
+      "bun": "1.2.12"
+    }
+  },
+  "fileCounts": [
+    {
+      "extension": ".ts",
+      "count": 193
+    },
+    {
+      "extension": ".tsx",
+      "count": 164
+    },
+    {
+      "extension": ".md",
+      "count": 37
+    },
+    {
+      "extension": ".json",
+      "count": 32
+    },
+    {
+      "extension": ".sql",
+      "count": 30
+    },
+    {
+      "extension": ".png",
+      "count": 28
+    },
+    {
+      "extension": ".html",
+      "count": 17
+    },
+    {
+      "extension": ".svg",
+      "count": 16
+    },
+    {
+      "extension": "[no extension]",
+      "count": 12
+    },
+    {
+      "extension": ".pdf",
+      "count": 11
+    },
+    {
+      "extension": ".mmd",
+      "count": 10
+    },
+    {
+      "extension": ".puml",
+      "count": 10
+    },
+    {
+      "extension": ".yml",
+      "count": 9
+    },
+    {
+      "extension": ".js",
+      "count": 5
+    },
+    {
+      "extension": ".mjs",
+      "count": 5
+    },
+    {
+      "extension": ".css",
+      "count": 2
+    },
+    {
+      "extension": ".toml",
+      "count": 2
+    },
+    {
+      "extension": ".tsbuildinfo",
+      "count": 2
+    },
+    {
+      "extension": ".docker",
+      "count": 1
+    },
+    {
+      "extension": ".example",
+      "count": 1
+    },
+    {
+      "extension": ".ico",
+      "count": 1
+    },
+    {
+      "extension": ".local",
+      "count": 1
+    },
+    {
+      "extension": ".lock",
+      "count": 1
+    },
+    {
+      "extension": ".log",
+      "count": 1
+    },
+    {
+      "extension": ".mts",
+      "count": 1
+    },
+    {
+      "extension": ".yaml",
+      "count": 1
+    }
+  ],
+  "totals": {
+    "files": 593,
+    "routes": 36,
+    "pages": 19,
+    "tests": 27,
+    "screenshots": 28
+  },
+  "routes": [
+    {
+      "route": "/api/activity",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "app/api/activity/route.ts"
+    },
+    {
+      "route": "/api/advanced-search",
+      "methods": [
+        "POST"
+      ],
+      "file": "app/api/advanced-search/route.ts"
+    },
+    {
+      "route": "/api/analytics/dashboard",
+      "methods": [
+        "GET"
+      ],
+      "file": "app/api/analytics/dashboard/route.ts"
+    },
+    {
+      "route": "/api/assessments/clinical",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "app/api/assessments/clinical/route.ts"
+    },
+    {
+      "route": "/api/assessments/personality",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "app/api/assessments/personality/route.ts"
+    },
+    {
+      "route": "/api/bookmarks",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "file": "app/api/bookmarks/route.ts"
+    },
+    {
+      "route": "/api/chat",
+      "methods": [
+        "POST"
+      ],
+      "file": "app/api/chat/route.ts"
+    },
+    {
+      "route": "/api/chats",
+      "methods": [
+        "GET"
+      ],
+      "file": "app/api/chats/route.ts"
+    },
+    {
+      "route": "/api/drugs/interaction",
+      "methods": [
+        "POST"
+      ],
+      "file": "app/api/drugs/interaction/route.ts"
+    },
+    {
+      "route": "/api/drugs/search",
+      "methods": [
+        "GET"
+      ],
+      "file": "app/api/drugs/search/route.ts"
+    },
+    {
+      "route": "/api/environment",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "app/api/environment/route.ts"
+    },
+    {
+      "route": "/api/environment/weather",
+      "methods": [
+        "GET"
+      ],
+      "file": "app/api/environment/weather/route.ts"
+    },
+    {
+      "route": "/api/export",
+      "methods": [
+        "POST"
+      ],
+      "file": "app/api/export/route.ts"
+    },
+    {
+      "route": "/api/feedback",
+      "methods": [
+        "POST"
+      ],
+      "file": "app/api/feedback/route.ts"
+    },
+    {
+      "route": "/api/goals",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "file": "app/api/goals/route.ts"
+    },
+    {
+      "route": "/api/health/recommendations",
+      "methods": [
+        "GET"
+      ],
+      "file": "app/api/health/recommendations/route.ts"
+    },
+    {
+      "route": "/api/knowledge",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "file": "app/api/knowledge/route.ts"
+    },
+    {
+      "route": "/api/medical-reports",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "file": "app/api/medical-reports/route.ts"
+    },
+    {
+      "route": "/api/medical-reports/analyze",
+      "methods": [
+        "POST"
+      ],
+      "file": "app/api/medical-reports/analyze/route.ts"
+    },
+    {
+      "route": "/api/medications",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "file": "app/api/medications/route.ts"
+    },
+    {
+      "route": "/api/mental-health/score",
+      "methods": [
+        "GET"
+      ],
+      "file": "app/api/mental-health/score/route.ts"
+    },
+    {
+      "route": "/api/mood",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "app/api/mood/route.ts"
+    },
+    {
+      "route": "/api/nutrition",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "app/api/nutrition/route.ts"
+    },
+    {
+      "route": "/api/nutrition/search",
+      "methods": [
+        "GET"
+      ],
+      "file": "app/api/nutrition/search/route.ts"
+    },
+    {
+      "route": "/api/profile/delete",
+      "methods": [
+        "DELETE"
+      ],
+      "file": "app/api/profile/delete/route.ts"
+    },
+    {
+      "route": "/api/profile/export",
+      "methods": [
+        "POST"
+      ],
+      "file": "app/api/profile/export/route.ts"
+    },
+    {
+      "route": "/api/searxng/engines",
+      "methods": [
+        "GET"
+      ],
+      "file": "app/api/searxng/engines/route.ts"
+    },
+    {
+      "route": "/api/services/locator",
+      "methods": [
+        "GET"
+      ],
+      "file": "app/api/services/locator/route.ts"
+    },
+    {
+      "route": "/api/sleep",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "app/api/sleep/route.ts"
+    },
+    {
+      "route": "/api/social",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "app/api/social/route.ts"
+    },
+    {
+      "route": "/api/stress",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "app/api/stress/route.ts"
+    },
+    {
+      "route": "/api/substance",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "app/api/substance/route.ts"
+    },
+    {
+      "route": "/api/thought-records",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "app/api/thought-records/route.ts"
+    },
+    {
+      "route": "/api/upload",
+      "methods": [
+        "POST"
+      ],
+      "file": "app/api/upload/route.ts"
+    },
+    {
+      "route": "/auth/confirm",
+      "methods": [
+        "GET"
+      ],
+      "file": "app/auth/confirm/route.ts"
+    },
+    {
+      "route": "/auth/oauth",
+      "methods": [
+        "GET"
+      ],
+      "file": "app/auth/oauth/route.ts"
+    }
+  ],
+  "pages": [
+    {
+      "route": "/admin",
+      "file": "app/admin/page.tsx"
+    },
+    {
+      "route": "/admin/monitoring",
+      "file": "app/admin/monitoring/page.tsx"
+    },
+    {
+      "route": "/admin/users",
+      "file": "app/admin/users/page.tsx"
+    },
+    {
+      "route": "/assessments",
+      "file": "app/assessments/page.tsx"
+    },
+    {
+      "route": "/auth/error",
+      "file": "app/auth/error/page.tsx"
+    },
+    {
+      "route": "/auth/forgot-password",
+      "file": "app/auth/forgot-password/page.tsx"
+    },
+    {
+      "route": "/auth/login",
+      "file": "app/auth/login/page.tsx"
+    },
+    {
+      "route": "/auth/sign-up",
+      "file": "app/auth/sign-up/page.tsx"
+    },
+    {
+      "route": "/auth/sign-up-success",
+      "file": "app/auth/sign-up-success/page.tsx"
+    },
+    {
+      "route": "/auth/update-password",
+      "file": "app/auth/update-password/page.tsx"
+    },
+    {
+      "route": "/dashboard",
+      "file": "app/dashboard/page.tsx"
+    },
+    {
+      "route": "/goals",
+      "file": "app/goals/page.tsx"
+    },
+    {
+      "route": "/journal",
+      "file": "app/journal/page.tsx"
+    },
+    {
+      "route": "/page.tsx",
+      "file": "app/page.tsx"
+    },
+    {
+      "route": "/pharmacology",
+      "file": "app/pharmacology/page.tsx"
+    },
+    {
+      "route": "/profile",
+      "file": "app/profile/page.tsx"
+    },
+    {
+      "route": "/search",
+      "file": "app/search/page.tsx"
+    },
+    {
+      "route": "/search/:id",
+      "file": "app/search/[id]/page.tsx"
+    },
+    {
+      "route": "/tracking",
+      "file": "app/tracking/page.tsx"
+    }
+  ],
+  "tables": [
+    {
+      "symbol": "users",
+      "table": "users",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "chats",
+      "table": "chats",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "messages",
+      "table": "messages",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "parts",
+      "table": "parts",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "feedback",
+      "table": "feedback",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "knowledgeItems",
+      "table": "knowledge_items",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "bookmarks",
+      "table": "bookmarks",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "userProfiles",
+      "table": "user_profiles",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "medicalReports",
+      "table": "medical_reports",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "personalityProfiles",
+      "table": "personality_profiles",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "doctors",
+      "table": "doctors",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "userSessions",
+      "table": "user_sessions",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "userDevices",
+      "table": "user_devices",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "ipAddressLogs",
+      "table": "ip_address_logs",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "userActivityLogs",
+      "table": "user_activity_logs",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "moodEntries",
+      "table": "mood_entries",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "sleepEntries",
+      "table": "sleep_entries",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "activityEntries",
+      "table": "activity_entries",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "nutritionEntries",
+      "table": "nutrition_entries",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "socialEntries",
+      "table": "social_entries",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "stressEvents",
+      "table": "stress_events",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "environmentEntries",
+      "table": "environment_entries",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "substanceEntries",
+      "table": "substance_entries",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "thoughtRecords",
+      "table": "thought_records",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "therapyGoals",
+      "table": "therapy_goals",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "clinicalAssessments",
+      "table": "clinical_assessments",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "personalityAssessments",
+      "table": "personality_assessments",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "mentalHealthScores",
+      "table": "mental_health_scores",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "drugInteractions",
+      "table": "drug_interactions",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "userMedications",
+      "table": "user_medications",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "preventiveRecommendations",
+      "table": "preventive_recommendations",
+      "file": "lib/db/schema.ts"
+    },
+    {
+      "symbol": "localFacilities",
+      "table": "local_facilities",
+      "file": "lib/db/schema.ts"
+    }
+  ],
+  "dockerServices": [
+    "mindcare",
+    "mindcare-redis",
+    "mailpit",
+    "supabase-db",
+    "supabase-analytics",
+    "supabase-kong",
+    "supabase-auth",
+    "supabase-rest",
+    "supabase-imgproxy",
+    "supabase-storage",
+    "supabase-meta",
+    "supabase-edge-functions",
+    "supabase-studio",
+    "searxng"
+  ],
+  "workflows": [
+    {
+      "name": "CI",
+      "file": ".github/workflows/ci.yml"
+    },
+    {
+      "name": "Docker Build and Push",
+      "file": ".github/workflows/docker-build.yml"
+    },
+    {
+      "name": "Release",
+      "file": ".github/workflows/release.yml"
+    }
+  ],
+  "envKeys": {
+    ".env.local": [
+      "ANONYMOUS_USER_ID",
+      "DATABASE_RESTRICTED_URL",
+      "DATABASE_SSL_DISABLED",
+      "DATABASE_URL",
+      "ENABLE_AUTH",
+      "FIRECRAWL_API_KEY",
+      "GOOGLE_GENERATIVE_AI_API_KEY",
+      "GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID",
+      "GOTRUE_EXTERNAL_GOOGLE_ENABLED",
+      "GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI",
+      "GOTRUE_EXTERNAL_GOOGLE_SECRET",
+      "LOCAL_REDIS_URL",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "NEXT_PUBLIC_SUPABASE_URL",
+      "OLLAMA_BASE_URL",
+      "OPENAI_COMPATIBLE_API_BASE_URL",
+      "OPENAI_COMPATIBLE_API_KEY",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_PORT",
+      "POSTGRES_USER",
+      "SEARCH_API",
+      "SEARXNG_API_URL",
+      "SEARXNG_DEFAULT_DEPTH",
+      "SEARXNG_ENGINES",
+      "SEARXNG_IMAGE_PROXY",
+      "SEARXNG_LIMITER",
+      "SEARXNG_MAX_RESULTS",
+      "SUPABASE_SERVICE_ROLE_KEY"
+    ],
+    ".env.docker": [
+      "ANONYMOUS_USER_ID",
+      "ANON_KEY",
+      "API_EXTERNAL_URL",
+      "AUTH_JWT_SECRET",
+      "CRYPTO_KEY",
+      "DASHBOARD_PASSWORD",
+      "DASHBOARD_USERNAME",
+      "DATABASE_RESTRICTED_URL",
+      "DATABASE_SSL_DISABLED",
+      "DATABASE_URL",
+      "DB_DATABASE",
+      "DB_HOSTNAME",
+      "DB_PASSWORD",
+      "DB_PORT",
+      "DB_SCHEMA",
+      "DB_USERNAME",
+      "DEFAULT_ORGANIZATION_NAME",
+      "DEFAULT_PROJECT_NAME",
+      "ENABLE_AUTH",
+      "ENABLE_IMAGE_TRANSFORMATION",
+      "FILE_SIZE_LIMIT",
+      "FILE_STORAGE_BACKEND_PATH",
+      "FIRECRAWL_API_KEY",
+      "GLOBAL_S3_BUCKET",
+      "GOOGLE_GENERATIVE_AI_API_KEY",
+      "GOTRUE_API_HOST",
+      "GOTRUE_API_PORT",
+      "GOTRUE_DB_DATABASE_URL",
+      "GOTRUE_DB_DRIVER",
+      "GOTRUE_DISABLE_SIGNUP",
+      "GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED",
+      "GOTRUE_EXTERNAL_EMAIL_ENABLED",
+      "GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID",
+      "GOTRUE_EXTERNAL_GOOGLE_ENABLED",
+      "GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI",
+      "GOTRUE_EXTERNAL_GOOGLE_SECRET",
+      "GOTRUE_EXTERNAL_PHONE_ENABLED",
+      "GOTRUE_JWT_ADMIN_ROLES",
+      "GOTRUE_JWT_AUD",
+      "GOTRUE_JWT_DEFAULT_GROUP_NAME",
+      "GOTRUE_JWT_EXP",
+      "GOTRUE_JWT_SECRET",
+      "GOTRUE_MAILER_AUTOCONFIRM",
+      "GOTRUE_MAILER_EXTERNAL_HOSTS",
+      "GOTRUE_MAILER_URLPATHS_CONFIRMATION",
+      "GOTRUE_MAILER_URLPATHS_EMAIL_CHANGE",
+      "GOTRUE_MAILER_URLPATHS_INVITE",
+      "GOTRUE_MAILER_URLPATHS_RECOVERY",
+      "GOTRUE_SITE_URL",
+      "GOTRUE_SMS_AUTOCONFIRM",
+      "GOTRUE_SMTP_ADMIN_EMAIL",
+      "GOTRUE_SMTP_HOST",
+      "GOTRUE_SMTP_PASS",
+      "GOTRUE_SMTP_PORT",
+      "GOTRUE_SMTP_SENDER_NAME",
+      "GOTRUE_SMTP_USER",
+      "GOTRUE_URI_ALLOW_LIST",
+      "HOSTNAME",
+      "IMGPROXY_BIND",
+      "IMGPROXY_ENABLE_WEBP_DETECTION",
+      "IMGPROXY_LOCAL_FILESYSTEM_ROOT",
+      "IMGPROXY_URL",
+      "IMGPROXY_USE_ETAG",
+      "JWT_EXP",
+      "JWT_SECRET",
+      "KONG_DATABASE",
+      "KONG_DECLARATIVE_CONFIG",
+      "KONG_DNS_ORDER",
+      "KONG_NGINX_PROXY_PROXY_BUFFERS",
+      "KONG_NGINX_PROXY_PROXY_BUFFER_SIZE",
+      "KONG_PLUGINS",
+      "LOCAL_ADMIN_EMAIL",
+      "LOCAL_ADMIN_PASSWORD",
+      "LOCAL_REDIS_URL",
+      "LOGFLARE_API_KEY",
+      "LOGFLARE_FEATURE_FLAG_OVERRIDE",
+      "LOGFLARE_NODE_HOST",
+      "LOGFLARE_PRIVATE_ACCESS_TOKEN",
+      "LOGFLARE_PUBLIC_ACCESS_TOKEN",
+      "LOGFLARE_SINGLE_TENANT",
+      "LOGFLARE_SUPABASE_MODE",
+      "LOGFLARE_URL",
+      "MINDCARE_CLOUD_DEPLOYMENT",
+      "NEXT_ANALYTICS_BACKEND_PROVIDER",
+      "NEXT_PUBLIC_ENABLE_LOGS",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET",
+      "NEXT_PUBLIC_SUPABASE_URL",
+      "OLLAMA_BASE_URL",
+      "OPENAI_API_KEY",
+      "OPENAI_COMPATIBLE_API_BASE_URL",
+      "OPENAI_COMPATIBLE_API_KEY",
+      "PGDATABASE",
+      "PGPASSWORD",
+      "PGPORT",
+      "PGRST_APP_SETTINGS_JWT_EXP",
+      "PGRST_APP_SETTINGS_JWT_SECRET",
+      "PGRST_DB_ANON_ROLE",
+      "PGRST_DB_SCHEMAS",
+      "PGRST_DB_URI",
+      "PGRST_DB_USE_LEGACY_GUCS",
+      "PGRST_JWT_SECRET",
+      "PG_META_CRYPTO_KEY",
+      "PG_META_DB_HOST",
+      "PG_META_DB_NAME",
+      "PG_META_DB_PASSWORD",
+      "PG_META_DB_PORT",
+      "PG_META_DB_USER",
+      "PG_META_PORT",
+      "POSTGREST_URL",
+      "POSTGRES_BACKEND_SCHEMA",
+      "POSTGRES_BACKEND_URL",
+      "POSTGRES_DB",
+      "POSTGRES_HOST",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_PORT",
+      "REGION",
+      "REQUEST_ALLOW_X_FORWARDED_PATH",
+      "SEARCH_API",
+      "SEARXNG_API_URL",
+      "SEARXNG_DEFAULT_DEPTH",
+      "SEARXNG_ENGINES",
+      "SEARXNG_IMAGE_PROXY",
+      "SEARXNG_LIMITER",
+      "SEARXNG_MAX_RESULTS",
+      "SERVICE_KEY",
+      "STORAGE_BACKEND",
+      "STUDIO_PG_META_URL",
+      "SUPABASE_ADDITIONAL_REDIRECT_URLS",
+      "SUPABASE_ANON_KEY",
+      "SUPABASE_API_EXTERNAL_URL",
+      "SUPABASE_DASHBOARD_PASSWORD",
+      "SUPABASE_DASHBOARD_USERNAME",
+      "SUPABASE_DB_URL",
+      "SUPABASE_INTERNAL_URL",
+      "SUPABASE_JWT_EXPIRY",
+      "SUPABASE_JWT_SECRET",
+      "SUPABASE_POSTGRES_DB",
+      "SUPABASE_POSTGRES_PASSWORD",
+      "SUPABASE_POSTGRES_PORT",
+      "SUPABASE_PUBLIC_URL",
+      "SUPABASE_SECRET_KEY_BASE",
+      "SUPABASE_SERVICE_KEY",
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "SUPABASE_SITE_URL",
+      "SUPABASE_URL",
+      "TENANT_ID",
+      "VERIFY_JWT"
+    ],
+    ".env.local.example": [
+      "ANONYMOUS_USER_ID",
+      "DATABASE_RESTRICTED_URL",
+      "DATABASE_SSL_DISABLED",
+      "DATABASE_URL",
+      "ENABLE_AUTH",
+      "FIRECRAWL_API_KEY",
+      "FIRECRAWL_BASE_URL",
+      "GOOGLE_GENERATIVE_AI_API_KEY",
+      "LOCAL_ADMIN_EMAIL",
+      "LOCAL_ADMIN_PASSWORD",
+      "LOCAL_REDIS_URL",
+      "MINDCARE_CLOUD_DEPLOYMENT",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET",
+      "NEXT_PUBLIC_SUPABASE_URL",
+      "OLLAMA_BASE_URL",
+      "SEARCH_API",
+      "SEARXNG_API_URL",
+      "SEARXNG_DEFAULT_DEPTH",
+      "SEARXNG_ENGINES",
+      "SEARXNG_IMAGE_PROXY",
+      "SEARXNG_LIMITER",
+      "SEARXNG_MAX_RESULTS",
+      "SUPABASE_SERVICE_ROLE_KEY"
+    ]
+  },
+  "docs": [
+    "AGENTS.md",
+    "API.md",
+    "ARCHITECTURE.md",
+    "CHANGELOG.md",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "DATABASE.md",
+    "DATASETS.md",
+    "DEPLOYMENT.md",
+    "DESIGN.md",
+    "DEVELOPER_GUIDE.md",
+    "INSTALLATION.md",
+    "MODELS.md",
+    "README.md",
+    "ROADMAP.md",
+    "SECURITY.md",
+    "TESTING.md",
+    "TROUBLESHOOTING.md",
+    "USER_GUIDE.md",
+    "docs/GENERATION_REPORT.md",
+    "docs/MISSING_INFO.md",
+    "docs/README.md",
+    "docs/diagrams/mermaid/ai-pipeline.mmd",
+    "docs/diagrams/mermaid/ci-cd.mmd",
+    "docs/diagrams/mermaid/component.mmd",
+    "docs/diagrams/mermaid/data-flow.mmd",
+    "docs/diagrams/mermaid/deployment.mmd",
+    "docs/diagrams/mermaid/entity-relationship.mmd",
+    "docs/diagrams/mermaid/navigation.mmd",
+    "docs/diagrams/mermaid/state.mmd",
+    "docs/diagrams/mermaid/system-architecture.mmd",
+    "docs/diagrams/mermaid/use-case.mmd",
+    "docs/diagrams/pdf/README.md",
+    "docs/diagrams/pdf/ai-pipeline.pdf",
+    "docs/diagrams/pdf/ci-cd.pdf",
+    "docs/diagrams/pdf/component.pdf",
+    "docs/diagrams/pdf/data-flow.pdf",
+    "docs/diagrams/pdf/deployment.pdf",
+    "docs/diagrams/pdf/entity-relationship.pdf",
+    "docs/diagrams/pdf/navigation.pdf",
+    "docs/diagrams/pdf/state.pdf",
+    "docs/diagrams/pdf/system-architecture.pdf",
+    "docs/diagrams/pdf/use-case.pdf",
+    "docs/diagrams/plantuml/ai-pipeline.puml",
+    "docs/diagrams/plantuml/ci-cd.puml",
+    "docs/diagrams/plantuml/component.puml",
+    "docs/diagrams/plantuml/data-flow.puml",
+    "docs/diagrams/plantuml/deployment.puml",
+    "docs/diagrams/plantuml/entity-relationship.puml",
+    "docs/diagrams/plantuml/navigation.puml",
+    "docs/diagrams/plantuml/state.puml",
+    "docs/diagrams/plantuml/system-architecture.puml",
+    "docs/diagrams/plantuml/use-case.puml",
+    "docs/diagrams/png/README.md",
+    "docs/diagrams/png/ai-pipeline.png",
+    "docs/diagrams/png/ci-cd.png",
+    "docs/diagrams/png/component.png",
+    "docs/diagrams/png/data-flow.png",
+    "docs/diagrams/png/deployment.png",
+    "docs/diagrams/png/entity-relationship.png",
+    "docs/diagrams/png/navigation.png",
+    "docs/diagrams/png/state.png",
+    "docs/diagrams/png/system-architecture.png",
+    "docs/diagrams/png/use-case.png",
+    "docs/diagrams/render-status.json",
+    "docs/diagrams/svg/ai-pipeline.svg",
+    "docs/diagrams/svg/ci-cd.svg",
+    "docs/diagrams/svg/component.svg",
+    "docs/diagrams/svg/data-flow.svg",
+    "docs/diagrams/svg/deployment.svg",
+    "docs/diagrams/svg/entity-relationship.svg",
+    "docs/diagrams/svg/navigation.svg",
+    "docs/diagrams/svg/state.svg",
+    "docs/diagrams/svg/system-architecture.svg",
+    "docs/diagrams/svg/use-case.svg",
+    "docs/html/api.html",
+    "docs/html/architecture.html",
+    "docs/html/changelog.html",
+    "docs/html/contributing.html",
+    "docs/html/database.html",
+    "docs/html/datasets.html",
+    "docs/html/deployment.html",
+    "docs/html/developer-guide.html",
+    "docs/html/index.html",
+    "docs/html/installation.html",
+    "docs/html/models.html",
+    "docs/html/roadmap.html",
+    "docs/html/search-index.json",
+    "docs/html/security.html",
+    "docs/html/styles.css",
+    "docs/html/testing.html",
+    "docs/html/thesis.html",
+    "docs/html/troubleshooting.html",
+    "docs/html/user-guide.html",
+    "docs/image_prompts/image_001.md",
+    "docs/image_prompts/image_002.md",
+    "docs/image_prompts/image_003.md",
+    "docs/image_prompts/image_004.md",
+    "docs/image_prompts/image_005.md",
+    "docs/image_prompts/image_006.md",
+    "docs/image_prompts/image_007.md",
+    "docs/image_prompts/image_008.md",
+    "docs/images/mindcare_admin.png",
+    "docs/images/mindcare_assessments.png",
+    "docs/images/mindcare_dashboard.png",
+    "docs/images/mindcare_goals.png",
+    "docs/images/mindcare_homepage.png",
+    "docs/images/mindcare_homepage_auth.png",
+    "docs/images/mindcare_homepage_full.png",
+    "docs/images/mindcare_journal.png",
+    "docs/images/mindcare_login.png",
+    "docs/images/mindcare_pharmacology.png",
+    "docs/images/mindcare_post_login.png",
+    "docs/images/mindcare_profile.png",
+    "docs/images/mindcare_sidebar.png",
+    "docs/images/mindcare_tracking.png",
+    "docs/images/screenshot-2026-02-07.png",
+    "docs/md/repository-inventory.md",
+    "docs/md/thesis.md",
+    "docs/pdf/thesis.pdf",
+    "docs/references/references.md",
+    "docs/repository-inventory.json",
+    "docs/validation-report.json",
+    "local-docker-gemini-ollama-setup.md",
+    "scripts/README.md"
+  ],
+  "tests": [
+    "app/admin/__tests__/layout.test.tsx",
+    "app/api/feedback/__tests__/route.test.ts",
+    "components/__tests__/render-message.test.tsx",
+    "components/__tests__/research-process-section.test.tsx",
+    "lib/actions/__tests__/chat.test.ts",
+    "lib/actions/__tests__/feedback.test.ts",
+    "lib/db/__tests__/rls-policies.integration.test.ts",
+    "lib/db/__tests__/schema-verification.test.ts",
+    "lib/db/__tests__/with-rls.test.ts",
+    "lib/mental-health/__tests__/scoring.test.ts",
+    "lib/models/__tests__/fetch-models.test.ts",
+    "lib/rate-limit/__tests__/guest-limit.test.ts",
+    "lib/render/__tests__/llm-image-output.e2e.test.ts",
+    "lib/render/__tests__/migrations.test.ts",
+    "lib/render/__tests__/parse-spec-block.test.ts",
+    "lib/render/__tests__/spec-fence.test.ts",
+    "lib/render/__tests__/strip-spec-blocks.test.ts",
+    "lib/streaming/__tests__/create-ephemeral-chat-stream-response.test.ts",
+    "lib/streaming/__tests__/prune-messages-integration.test.ts",
+    "lib/streaming/helpers/__tests__/prepare-messages.test.ts",
+    "lib/utils/__tests__/citation.test.ts",
+    "lib/utils/__tests__/context-window.test.ts",
+    "lib/utils/__tests__/domain.test.ts",
+    "lib/utils/__tests__/model-selection.test.ts",
+    "tests/admin.spec.ts",
+    "tests/auth.spec.ts",
+    "tests/helpers/auth.ts"
+  ],
+  "screenshots": [
+    "app/opengraph-image.png",
+    "docs/diagrams/png/ai-pipeline.png",
+    "docs/diagrams/png/ci-cd.png",
+    "docs/diagrams/png/component.png",
+    "docs/diagrams/png/data-flow.png",
+    "docs/diagrams/png/deployment.png",
+    "docs/diagrams/png/entity-relationship.png",
+    "docs/diagrams/png/navigation.png",
+    "docs/diagrams/png/state.png",
+    "docs/diagrams/png/system-architecture.png",
+    "docs/diagrams/png/use-case.png",
+    "docs/images/mindcare_admin.png",
+    "docs/images/mindcare_assessments.png",
+    "docs/images/mindcare_dashboard.png",
+    "docs/images/mindcare_goals.png",
+    "docs/images/mindcare_homepage.png",
+    "docs/images/mindcare_homepage_auth.png",
+    "docs/images/mindcare_homepage_full.png",
+    "docs/images/mindcare_journal.png",
+    "docs/images/mindcare_login.png",
+    "docs/images/mindcare_pharmacology.png",
+    "docs/images/mindcare_post_login.png",
+    "docs/images/mindcare_profile.png",
+    "docs/images/mindcare_sidebar.png",
+    "docs/images/mindcare_tracking.png",
+    "docs/images/screenshot-2026-02-07.png",
+    "public/images/placeholder-image.png",
+    "public/screenshot-2026-02-07.png"
+  ]
+}

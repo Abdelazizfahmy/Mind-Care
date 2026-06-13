@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-bi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e40af" />
+    </marker>
+  </defs>
+  
+  <!-- Canvas background -->
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  
+  <!-- Outer card container -->
+  <rect x="30" y="30" width="1140" height="700" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  
+  <!-- Header section -->
+  <text x="60" y="80" font-size="26" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#0f172a">Application State Diagram</text>
+  <text x="60" y="105" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="500" fill="#64748b">Mind Care Lifecycles — Transitions from guest mode, authentication, and chat inference</text>
+  <line x1="60" y1="125" x2="1140" y2="125" stroke="#f1f5f9" stroke-width="2"/>
+  
+  <!-- Diagram Content -->
+  
+  <!-- Initial State -->
+  <circle cx="80" cy="380" r="14" fill="#0f172a" stroke="none"/>
+  <path d="M 94 380 L 150 380" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- State: Guest (Anonymous) -->
+  <g transform="translate(150, 340)">
+    <rect x="0" y="0" width="160" height="80" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2" filter="url(#shadow)"/>
+    <text x="80" y="45" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#0f172a" text-anchor="middle">Guest State</text>
+    <text x="80" y="65" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Local session storage</text>
+  </g>
+  <path d="M 310 380 L 390 380" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- State: Authenticating -->
+  <g transform="translate(390, 340)">
+    <rect x="0" y="0" width="180" height="80" rx="10" fill="#dbeafe" stroke="#1e40af" stroke-width="2" filter="url(#shadow)"/>
+    <text x="90" y="45" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#1e3a8a" text-anchor="middle">Authenticating</text>
+    <text x="90" y="65" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Supabase Auth check</text>
+  </g>
+  <path d="M 570 380 L 650 380" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- State: Authenticated -->
+  <g transform="translate(650, 340)">
+    <rect x="0" y="0" width="180" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2" filter="url(#shadow)"/>
+    <text x="90" y="45" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#166534" text-anchor="middle">Authenticated</text>
+    <text x="90" y="65" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Wellness Dashboard active</text>
+  </g>
+  
+  <path d="M 740 340 V 260 H 910" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 740 420 V 500 H 910" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- State: Chat Mode Active -->
+  <g transform="translate(910, 220)">
+    <rect x="0" y="0" width="200" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2" filter="url(#shadow)"/>
+    <text x="100" y="45" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#166534" text-anchor="middle">Chat Mode Active</text>
+    <text x="100" y="65" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Local inference engine bound</text>
+  </g>
+
+  <!-- State: Wellness Logging -->
+  <g transform="translate(910, 460)">
+    <rect x="0" y="0" width="200" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2" filter="url(#shadow)"/>
+    <text x="100" y="45" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#166534" text-anchor="middle">Wellness Logging</text>
+    <text x="100" y="65" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Mood/Sleep/Med records</text>
+  </g>
+
+</svg>

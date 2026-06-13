@@ -1,47 +1,41 @@
 # Contributing to Mind Care
 
-Thank you for your interest in contributing to Mind Care! This document provides guidelines and instructions for contributing.
+Thank you for contributing to Mind Care. Keep changes focused, documented, and verified.
 
 ## Code of Conduct
 
-By participating in this project, you are expected to uphold our [Code of Conduct](CODE_OF_CONDUCT.md).
+By participating in this project, you are expected to uphold [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-## How to Contribute
+## Development Setup
 
-### Reporting Issues
+```bash
+npm install
+npm run dev
+```
 
-- Check if the issue already exists in our [GitHub Issues](https://github.com/miurla/mindcare/issues)
-- Use the issue templates when creating a new issue
-- Provide as much context as possible
+## Required Checks
 
-### Pull Requests
+Run these before submitting changes:
 
-1. Fork the repository
-2. Create a new branch from `main`:
-   ```bash
-   git checkout -b feat/your-feature-name
-   ```
-3. Make your changes
-4. Commit your changes using conventional commits:
-   ```bash
-   git commit -m "feat: add new feature"
-   ```
-5. Push to your fork
-6. Open a Pull Request
+```bash
+npm run lint
+npm run typecheck
+npx vitest run
+npm run build
+npm run docs:validate
+```
 
-### Commit Convention
+## Documentation
 
-We use conventional commits. Examples:
+When changing routes, schema, Docker services, or user-facing workflows, regenerate docs with:
 
-- `feat: add new feature`
-- `fix: resolve issue with X`
-- `docs: update README`
-- `chore: update dependencies`
-- `refactor: improve code structure`
+```bash
+npm run docs:all
+```
 
-### Development Setup
+## Commit Convention
 
-Follow the [Quickstart](README.md#-quickstart) guide in the README to set up your development environment.
+Use conventional commits such as `feat:`, `fix:`, `docs:`, `chore:`, and `refactor:`.
 
 ## License
 

@@ -1,0 +1,27 @@
+@startuml
+title Navigation
+skinparam componentStyle rectangle
+actor User
+component "Mind Care" as App
+component "Next.js API" as API
+database "PostgreSQL" as DB
+cloud "AI/Search Providers" as Providers
+User --> App
+App --> API
+API --> DB
+API --> Providers
+note bottom
+Source summary:
+  Home/
+  Search/search
+  Dashboard/dashboard
+  Journal/journal
+  Goals/goals
+  Assessments/assessments
+  Pharmacology/pharmacology
+  Profile/profile
+  Admin/admin
+  Home  ->  Search
+  Home  ->  Dashboard
+end note
+@enduml

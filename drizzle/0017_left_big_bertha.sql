@@ -1,0 +1,1 @@
+ALTER TABLE "user_profiles" ADD COLUMN IF NOT EXISTS "language" varchar(10) DEFAULT 'en' NOT NULL;

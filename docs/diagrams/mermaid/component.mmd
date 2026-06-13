@@ -1,0 +1,12 @@
+flowchart TB
+  App[app/]
+  Components[components/]
+  Lib[lib/]
+  Drizzle[drizzle/]
+  Supabase[supabase/]
+  Config[config/public config]
+  App --> Components
+  App --> Lib
+  Lib --> Drizzle
+  Lib --> Supabase
+  Lib --> Config

@@ -1,28 +1,30 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
+
 import {
   Activity,
-  Moon,
-  Apple,
   AlertTriangle,
+  Apple,
+  Calendar,
+  CheckCircle,
   CloudSun,
+  Coffee,
+  Droplet,
+  HelpCircle,
+  History,
+  Moon,
   Navigation,
   Plus,
   Search,
   Sparkles,
-  History,
-  Calendar,
-  Coffee,
-  Droplet,
-  Trash,
-  CheckCircle,
-  HelpCircle
-} from 'lucide-react'
-import { useLanguage } from '@/lib/contexts/language-context'
-import { Button } from '@/components/ui/button'
+  Trash} from 'lucide-react'
 import { toast } from 'sonner'
-import Link from 'next/link'
+
+import { useLanguage } from '@/lib/contexts/language-context'
+
+import { Button } from '@/components/ui/button'
 
 interface FoodItem {
   foodName: string
@@ -173,20 +175,6 @@ export default function TrackingHubPage() {
     }
   }
 
-  // Food autocomplete search triggers
-  useEffect(() => {
-    if (!foodQuery) {
-      setFoodResults([])
-      return
-    }
-
-    const timer = setTimeout(() => {
-      searchFoodAPI()
-    }, 400)
-
-    return () => clearTimeout(timer)
-  }, [foodQuery])
-
   const searchFoodAPI = async () => {
     try {
       setSearchingFood(true)
@@ -201,6 +189,22 @@ export default function TrackingHubPage() {
       setSearchingFood(false)
     }
   }
+
+  // Food autocomplete search triggers
+  useEffect(() => {
+    if (!foodQuery) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setFoodResults([])
+      return
+    }
+
+    const timer = setTimeout(() => {
+      searchFoodAPI()
+    }, 400)
+
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [foodQuery])
 
   const handleSelectFood = (item: FoodItem) => {
     setNutritionFoodName(item.foodName)

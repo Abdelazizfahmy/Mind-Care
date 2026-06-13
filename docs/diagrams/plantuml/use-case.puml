@@ -1,0 +1,27 @@
+@startuml
+title Use Case
+skinparam componentStyle rectangle
+actor User
+component "Mind Care" as App
+component "Next.js API" as API
+database "PostgreSQL" as DB
+cloud "AI/Search Providers" as Providers
+User --> App
+App --> API
+API --> DB
+API --> Providers
+note bottom
+Source summary:
+  UserUser
+  AdminAdmin
+  ChatChat with AI
+  TrackTrack Mood/Sleep/Stress
+  UploadUpload Medical Report
+  SearchResearch Web/Knowledge
+  ManageReview Admin/Analytics
+  User  ->  Chat
+  User  ->  Track
+  User  ->  Upload
+  User  ->  Search
+end note
+@enduml

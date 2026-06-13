@@ -24,12 +24,17 @@ import {
 import { HoverCard, HoverCardContent, HoverCardTrigger } from './ui/hover-card'
 
 export function SearchModeSelector() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const isAr = language === 'ar'
   const value = useSyncExternalStore(
     subscribeToCookieChange,
     () => {
       const savedMode = getCookie('searchMode')
-      return savedMode === 'adaptive' ? 'adaptive' : 'quick'
+      return savedMode === 'adaptive'
+        ? 'adaptive'
+        : savedMode === 'chat'
+          ? 'chat'
+          : 'quick'
     },
     () => 'quick'
   )
@@ -39,7 +44,7 @@ export function SearchModeSelector() {
 
   useEffect(() => {
     const savedMode = getCookie('searchMode')
-    if (savedMode && !['quick', 'adaptive'].includes(savedMode)) {
+    if (savedMode && !['quick', 'adaptive', 'chat'].includes(savedMode)) {
       // Clean up invalid cookie value (e.g., old 'planning' mode)
       setCookie('searchMode', 'quick')
     }
@@ -69,11 +74,17 @@ export function SearchModeSelector() {
 
   const getModeLabel = (mode?: SearchMode) => {
     if (mode === 'adaptive') return t('adaptiveSearchMode')
+    if (mode === 'chat') return t('chatMode') || 'Chat'
     return t('quickSearchMode')
   }
 
   const getModeDesc = (mode?: SearchMode) => {
     if (mode === 'adaptive') return t('adaptiveSearchDesc')
+    if (mode === 'chat')
+      return (
+        t('chatModeDesc') ||
+        'Persistent coaching conversations with long-term memory'
+      )
     return t('quickSearchDesc')
   }
 
@@ -144,7 +155,7 @@ export function SearchModeSelector() {
             className="absolute inset-1 rounded-full bg-muted transition-all duration-200 ease-out"
             style={{
               width: `calc(${100 / modeCount}% - 4px)`,
-              transform: `translateX(${selectedIndex * 100}%)`
+              transform: `translateX(${isAr ? '-' : ''}${selectedIndex * 100}%)`
             }}
           />
 

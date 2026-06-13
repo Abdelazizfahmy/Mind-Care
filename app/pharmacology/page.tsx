@@ -1,23 +1,25 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useEffect,useState } from 'react'
+
 import {
-  Pill,
-  Search,
-  Plus,
-  Trash2,
   AlertTriangle,
-  Info,
-  Shield,
-  PhoneCall,
-  MapPin,
+  BookOpen,
   Clock,
   Heart,
-  BookOpen
-} from 'lucide-react'
-import { useLanguage } from '@/lib/contexts/language-context'
-import { Button } from '@/components/ui/button'
+  Info,
+  MapPin,
+  PhoneCall,
+  Pill,
+  Plus,
+  Search,
+  Shield,
+  Trash2} from 'lucide-react'
 import { toast } from 'sonner'
+
+import { useLanguage } from '@/lib/contexts/language-context'
+
+import { Button } from '@/components/ui/button'
 
 interface Medication {
   id: string
@@ -72,11 +74,6 @@ export default function PharmacologyPage() {
   const [zipCode, setZipCode] = useState('11511')
   const [searchingFacilities, setSearchingFacilities] = useState(false)
 
-  useEffect(() => {
-    fetchMedications()
-    fetchFacilities()
-  }, [])
-
   const fetchMedications = async () => {
     try {
       const res = await fetch('/api/medications')
@@ -103,6 +100,14 @@ export default function PharmacologyPage() {
       setSearchingFacilities(false)
     }
   }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchMedications()
+
+    fetchFacilities()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const handleSearchChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value

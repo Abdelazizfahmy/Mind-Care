@@ -33,6 +33,14 @@ import {
 import { Button } from './ui/button'
 import { ThemeMenuItems } from './theme-menu-items'
 
+const resolveAvatarUrl = (url: string | null | undefined) => {
+  if (!url) return undefined
+  if (url.startsWith('http://supabase-kong:8000')) {
+    return url.replace('http://supabase-kong:8000', 'http://localhost:8000')
+  }
+  return url
+}
+
 interface UserMenuProps {
   user: User
   dbRole?: string
@@ -46,12 +54,12 @@ export default function UserMenu({ user, dbRole = 'user', type = 'header' }: Use
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [isUploading, setIsUploading] = useState(false)
   const [currentAvatarUrl, setCurrentAvatarUrl] = useState(
-    user.user_metadata?.avatar_url || user.user_metadata?.picture
+    resolveAvatarUrl(user.user_metadata?.avatar_url || user.user_metadata?.picture)
   )
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setCurrentAvatarUrl(user.user_metadata?.avatar_url || user.user_metadata?.picture)
+    setCurrentAvatarUrl(resolveAvatarUrl(user.user_metadata?.avatar_url || user.user_metadata?.picture))
   }, [user.user_metadata?.avatar_url, user.user_metadata?.picture])
 
   const userName =

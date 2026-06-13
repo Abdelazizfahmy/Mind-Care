@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
+
+import { desc,eq } from 'drizzle-orm'
+
+import { getCurrentUserId } from '@/lib/auth/get-current-user'
 import { db } from '@/lib/db'
 import { environmentEntries } from '@/lib/db/schema'
-import { getCurrentUserId } from '@/lib/auth/get-current-user'
-import { eq, desc } from 'drizzle-orm'
 
 export async function GET(request: NextRequest) {
   try {

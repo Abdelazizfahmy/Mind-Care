@@ -81,6 +81,22 @@ async function checkGuestLimit(ip: string): Promise<{
 export async function checkAndEnforceGuestLimit(
   ip: string | null
 ): Promise<Response | null> {
-  // Always allowed, zero prompting limits for guest session
-  return null
+  if (!ip) {
+    return null
+  }
+
+  const result = await checkGuestLimit(ip)
+  if (result.allowed) {
+    return null
+  }
+
+  return Response.json(
+    {
+      error: 'Please sign in to continue.',
+      limit: result.limit,
+      remaining: result.remaining,
+      resetAt: result.resetAt
+    },
+    { status: 401 }
+  )
 }

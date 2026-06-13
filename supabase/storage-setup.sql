@@ -54,22 +54,24 @@ USING (bucket_id = 'avatars');
 -- Function to automatically delete old avatar when new one is uploaded
 CREATE OR REPLACE FUNCTION delete_old_avatar()
 RETURNS TRIGGER AS $$
+DECLARE
+  old_avatar TEXT;
+  new_avatar TEXT;
+  old_path TEXT;
 BEGIN
+  old_avatar := OLD.raw_user_meta_data->>'avatar_url';
+  new_avatar := NEW.raw_user_meta_data->>'avatar_url';
+
   -- Delete old avatar files when user updates their avatar_url
-  IF OLD.avatar_url IS NOT NULL AND NEW.avatar_url IS DISTINCT FROM OLD.avatar_url THEN
+  IF old_avatar IS NOT NULL AND new_avatar IS DISTINCT FROM old_avatar THEN
     -- Extract the file path from the old URL
-    DECLARE
-      old_path TEXT;
-    BEGIN
-      -- Extract path from URL (assumes format: .../storage/v1/object/public/avatars/...)
-      old_path := substring(OLD.avatar_url from 'avatars/(.*)');
-      
-      IF old_path IS NOT NULL THEN
-        DELETE FROM storage.objects 
-        WHERE bucket_id = 'avatars' 
-        AND name = old_path;
-      END IF;
-    END;
+    old_path := substring(old_avatar from 'avatars/(.*)');
+    
+    IF old_path IS NOT NULL THEN
+      DELETE FROM storage.objects 
+      WHERE bucket_id = 'avatars' 
+      AND name = old_path;
+    END IF;
   END IF;
   
   RETURN NEW;

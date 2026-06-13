@@ -1,0 +1,27 @@
+@startuml
+title Ci Cd
+skinparam componentStyle rectangle
+actor User
+component "Mind Care" as App
+component "Next.js API" as API
+database "PostgreSQL" as DB
+cloud "AI/Search Providers" as Providers
+User --> App
+App --> API
+API --> DB
+API --> Providers
+note bottom
+Source summary:
+  PushGit Push/PR
+  LintESLint
+  TypecheckTypeScript
+  FormatPrettier Check
+  TestVitest
+  BuildNext Build
+  DockerDocker Build/Release
+  Push  ->  Lint  ->  Build
+  Push  ->  Typecheck  ->  Build
+  Push  ->  Format  ->  Build
+  Push  ->  Test  ->  Build
+end note
+@enduml

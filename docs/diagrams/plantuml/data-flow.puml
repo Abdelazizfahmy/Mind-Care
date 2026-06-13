@@ -1,0 +1,27 @@
+@startuml
+title Data Flow
+skinparam componentStyle rectangle
+actor User
+component "Mind Care" as App
+component "Next.js API" as API
+database "PostgreSQL" as DB
+cloud "AI/Search Providers" as Providers
+User --> App
+App --> API
+API --> DB
+API --> Providers
+note bottom
+Source summary:
+  InputUser Input/Uploads
+  RoutesNext.js API Routes
+  ValidationRequest Validation
+  StorageSupabase Storage
+  DatabasePostgreSQL
+  ProvidersAI/Search Providers
+  OutputUI Response
+  Input  ->  Routes  ->  Validation
+  Validation  ->  Storage
+  Validation  ->  Database
+  Validation  ->  Providers
+end note
+@enduml

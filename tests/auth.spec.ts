@@ -47,12 +47,23 @@ test.describe('Auth flows', () => {
     await page.click('button[type="submit"]')
 
     await expect(page).toHaveURL('http://localhost:3100/')
+
+    // Close onboarding modal if visible
+    const onboardingClose = page.getByRole('button', { name: 'Close' })
+    try {
+      await expect(onboardingClose).toBeVisible({ timeout: 5000 })
+      await onboardingClose.click()
+    } catch {}
+
     await expect(
       page.getByRole('heading', { name: /What would you like to/ }).first()
     ).toBeVisible()
 
-    await page.locator('[data-sidebar="footer"] [data-sidebar="menu-button"]').click()
-    await page.getByText('Logout').click()
+    // Open user menu dropdown in footer
+    const menuButton = page.locator('[data-sidebar="footer"] button[aria-haspopup="menu"]')
+    await menuButton.scrollIntoViewIfNeeded()
+    await menuButton.click()
+    await page.getByRole('menuitem', { name: 'Logout' }).click()
 
     await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible()
   })
@@ -113,8 +124,11 @@ test.describe('Auth flows', () => {
 
     await expect(page).toHaveURL('http://localhost:3100/')
 
-    await page.locator('[data-sidebar="footer"] [data-sidebar="menu-button"]').click()
-    await page.getByText('Logout').click()
+    // Open user menu dropdown in footer
+    const menuButton2 = page.locator('[data-sidebar="footer"] button[aria-haspopup="menu"]')
+    await menuButton2.scrollIntoViewIfNeeded()
+    await menuButton2.click()
+    await page.getByRole('menuitem', { name: 'Logout' }).click()
 
     await page.goto('/auth/login')
     await page.fill('#email', email)
@@ -122,6 +136,14 @@ test.describe('Auth flows', () => {
     await page.click('button[type="submit"]')
 
     await expect(page).toHaveURL('http://localhost:3100/')
+
+    // Close onboarding modal if visible
+    const onboardingClose = page.getByRole('button', { name: 'Close' })
+    try {
+      await expect(onboardingClose).toBeVisible({ timeout: 5000 })
+      await onboardingClose.click()
+    } catch {}
+
     await expect(
       page.getByRole('heading', { name: /What would you like to/ }).first()
     ).toBeVisible()

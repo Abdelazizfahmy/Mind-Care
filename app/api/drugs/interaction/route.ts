@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+
 import { executePharmacologyCheck } from '@/lib/tools/pharmacology'
 
 export async function POST(request: NextRequest) {

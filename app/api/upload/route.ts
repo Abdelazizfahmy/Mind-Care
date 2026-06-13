@@ -113,9 +113,16 @@ async function uploadFileToSupabase(
       .from(STORAGE_BUCKET)
       .getPublicUrl(filePath)
 
+    let publicUrl = publicUrlData.publicUrl
+    const internalUrl = process.env.SUPABASE_INTERNAL_URL
+    const clientUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    if (internalUrl && clientUrl && publicUrl.startsWith(internalUrl)) {
+      publicUrl = publicUrl.replace(internalUrl, clientUrl)
+    }
+
     return {
       filename: file.name,
-      url: publicUrlData.publicUrl,
+      url: publicUrl,
       mediaType: file.type,
       type: 'file'
     }

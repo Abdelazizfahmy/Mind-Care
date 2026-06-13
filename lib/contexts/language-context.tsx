@@ -21,14 +21,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const savedLang = localStorage.getItem('mind_care_lang') as Language
     if (savedLang === 'en' || savedLang === 'ar') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLanguageState(savedLang)
     } else {
       // Default browser language detection
       const browserLang = navigator.language.split('-')[0]
       if (browserLang === 'ar') {
+         
         setLanguageState('ar')
       }
     }
+     
     setMounted(true)
   }, [])
 

@@ -1,0 +1,27 @@
+@startuml
+title System Architecture
+skinparam componentStyle rectangle
+actor User
+component "Mind Care" as App
+component "Next.js API" as API
+database "PostgreSQL" as DB
+cloud "AI/Search Providers" as Providers
+User --> App
+App --> API
+API --> DB
+API --> Providers
+note bottom
+Source summary:
+  UserUser Browser
+  NextNext.js App Router
+  APIAPI Route Handlers
+  AIVercel AI SDK
+  DBPostgreSQL + Drizzle
+  AuthSupabase Auth/Storage
+  RedisRedis Cache
+  SearchSearXNG
+  FirecrawlFirecrawl
+  ModelsOpenAI/Gemini/Anthropic/Ollama
+  User  ->  Next  ->  API
+end note
+@enduml

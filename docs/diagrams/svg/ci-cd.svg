@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-bi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e40af" />
+    </marker>
+  </defs>
+  
+  <!-- Canvas background -->
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  
+  <!-- Outer card container -->
+  <rect x="30" y="30" width="1140" height="700" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  
+  <!-- Header section -->
+  <text x="60" y="80" font-size="26" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#0f172a">CI/CD Pipeline</text>
+  <text x="60" y="105" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="500" fill="#64748b">Automated Validation, Integration, and Container Building Stages</text>
+  <line x1="60" y1="125" x2="1140" y2="125" stroke="#f1f5f9" stroke-width="2"/>
+  
+  <!-- Diagram Content -->
+  
+  <!-- Node 1: Push -->
+  <g transform="translate(50, 340)">
+    <rect x="0" y="0" width="130" height="80" rx="8" fill="#dcfce7" stroke="#166534" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="65" y="45" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#166534" text-anchor="middle">Git Push / PR</text>
+    <text x="65" y="65" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Trigger Event</text>
+  </g>
+  <path d="M 180 380 L 230 380" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Node 2: Lint -->
+  <g transform="translate(230, 340)">
+    <rect x="0" y="0" width="130" height="80" rx="8" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="65" y="45" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#1e3a8a" text-anchor="middle">Code Quality</text>
+    <text x="65" y="65" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">ESLint checks</text>
+  </g>
+  <path d="M 360 380 L 410 380" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Node 3: Typecheck -->
+  <g transform="translate(410, 340)">
+    <rect x="0" y="0" width="130" height="80" rx="8" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="65" y="45" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#1e3a8a" text-anchor="middle">Type Checking</text>
+    <text x="65" y="65" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">TypeScript Compiler</text>
+  </g>
+  <path d="M 540 380 L 590 380" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Node 4: Tests -->
+  <g transform="translate(590, 340)">
+    <rect x="0" y="0" width="130" height="80" rx="8" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="65" y="45" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#1e3a8a" text-anchor="middle">Test Suite</text>
+    <text x="65" y="65" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Vitest &amp; E2E runs</text>
+  </g>
+  <path d="M 720 380 L 770 380" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Node 5: Next Build -->
+  <g transform="translate(770, 340)">
+    <rect x="0" y="0" width="130" height="80" rx="8" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="65" y="45" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#1e3a8a" text-anchor="middle">Production Build</text>
+    <text x="65" y="65" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Next.js compilation</text>
+  </g>
+  <path d="M 900 380 L 950 380" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Node 6: Docker Push -->
+  <g transform="translate(950, 340)">
+    <rect x="0" y="0" width="190" height="80" rx="8" fill="#dcfce7" stroke="#166534" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="95" y="45" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#166534" text-anchor="middle">Container Distribution</text>
+    <text x="95" y="65" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Docker image registry push</text>
+  </g>
+
+</svg>

@@ -281,11 +281,16 @@ async function advancedSearchXNGSearch(
       const crawledResults = await Promise.all(
         generalResults
           .slice(0, maxResults * SEARXNG_CRAWL_MULTIPLIER)
-          .map(result => crawlPage(result, query))
+          .map(async result => {
+            const originalContent = result.content || ''
+            const crawled = await crawlPage({ ...result }, query)
+            if (!crawled.content || !isQualityContent(crawled.content)) {
+              crawled.content = originalContent
+            }
+            return crawled
+          })
       )
-      generalResults = crawledResults
-        .filter(result => result !== null && isQualityContent(result.content))
-        .map(result => result as SearXNGResult)
+      generalResults = crawledResults.filter((result): result is SearXNGResult => result !== null)
 
       const MIN_RELEVANCE_SCORE = 0
       generalResults = generalResults
@@ -674,16 +679,21 @@ function timeout(ms: number, message: string): Promise<never> {
 }
 
 function isQualityContent(text: string): boolean {
-  const words = text.split(/\s+/).length
-  const sentences = text.split(/[.!?]+/).length
-  const avgWordsPerSentence = words / sentences
+  if (!text) return false
+  if (
+    text.includes('Content unavailable due to crawling error') ||
+    text.includes('Error fetching content:')
+  ) {
+    return false
+  }
 
-  return (
-    words > 50 &&
-    sentences > 3 &&
-    avgWordsPerSentence > 5 &&
-    avgWordsPerSentence < 30 &&
-    !text.includes('Content unavailable due to crawling error') &&
-    !text.includes('Error fetching content:')
-  )
+  const words = text.split(/\s+/).length
+  // Check if CJK characters exist
+  const isCJK = /[\u3000-\u303f\u3040-\u309f\u30a0-\u30ff\uff00-\uff9f\u4e00-\u9faf\uac00-\ud7a3]/.test(text)
+
+  if (isCJK) {
+    return text.length > 100
+  }
+
+  return words > 30 || text.length > 150
 }

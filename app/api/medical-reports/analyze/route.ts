@@ -1,13 +1,15 @@
-import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
+import { NextRequest, NextResponse } from 'next/server'
+
+import { generateText } from 'ai'
+import { and,eq } from 'drizzle-orm'
+
 import { getCurrentUserId } from '@/lib/auth/get-current-user'
 import { db } from '@/lib/db'
-import { medicalReports } from '@/lib/db/schema'
-import { eq, and } from 'drizzle-orm'
-import { generateText } from 'ai'
-import { getModel } from '@/lib/utils/registry'
-import { selectModel } from '@/lib/utils/model-selection'
 import { updateMedicalReportAnalysis } from '@/lib/db/profile-actions'
+import { medicalReports } from '@/lib/db/schema'
+import { selectModel } from '@/lib/utils/model-selection'
+import { getModel } from '@/lib/utils/registry'
 
 export async function POST(request: NextRequest) {
   try {

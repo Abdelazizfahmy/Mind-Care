@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database Schema — Mind Care</title>
+  <meta name="description" content="Mind Care documentation page for Database Schema.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <a href="index.html" class="top-nav__brand">
+    <span class="top-nav__brand-icon">🧠</span>
+    Mind Care Docs
+  </a>
+  <button class="top-nav__toggle" onclick="document.querySelector('.top-nav__links').classList.toggle('top-nav__links--open')" aria-label="Toggle navigation">☰</button>
+  <ul class="top-nav__links">
+    <li><a href="index.html" class="top-nav__link">Home</a></li>
+<li><a href="thesis.html" class="top-nav__link">Thesis</a></li>
+<li><a href="architecture.html" class="top-nav__link">Architecture</a></li>
+<li><a href="api.html" class="top-nav__link">API Reference</a></li>
+<li><a href="database.html" class="top-nav__link top-nav__link--active">Database Schema</a></li>
+    
+    <li class="top-nav__select-item">
+      <div class="top-nav__select-container">
+        <select class="top-nav__select" onchange="if(this.value) window.location.href=this.value" aria-label="Select documentation section">
+          <option value="" disabled>More Guides...</option>
+          <option value="index.html" >Home</option>
+<option value="thesis.html" >Thesis</option>
+<option value="architecture.html" >Architecture</option>
+<option value="api.html" >API Reference</option>
+<option value="database.html" selected>Database Schema</option>
+<option value="security.html" >Security Policy</option>
+<option value="testing.html" >Testing Guide</option>
+<option value="datasets.html" >Datasets &amp; Data</option>
+<option value="models.html" >AI Models</option>
+<option value="deployment.html" >Deployment Guide</option>
+<option value="user-guide.html" >User Guide</option>
+<option value="developer-guide.html" >Developer Guide</option>
+<option value="contributing.html" >Contributing Guide</option>
+<option value="changelog.html" >Changelog</option>
+<option value="roadmap.html" >Roadmap</option>
+<option value="troubleshooting.html" >Troubleshooting</option>
+<option value="installation.html" >Installation Guide</option>
+        </select>
+      </div>
+    </li>
+  
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <main class="page-content">
+    <h1 id="mind-care-database-documentation">Mind Care Database Documentation</h1>
+<p>Schema source: <code>drizzle/schema.ts</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>users</td>
+<td>Core user accounts and roles</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>chats</td>
+<td>Conversation containers, visibility, and title metadata</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>messages</td>
+<td>Message records linked to chats</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>parts</td>
+<td>AI SDK message parts, files, sources, tools, and data payloads</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>feedback</td>
+<td>User feedback ratings, sentiment, and message text</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>knowledge_items</td>
+<td>Knowledge base items scraped, crawled, or entered manually</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>bookmarks</td>
+<td>User-bookmarked web pages and references</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>user_profiles</td>
+<td>Detailed user demographic details, focus areas, and clinical history</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>medical_reports</td>
+<td>Medical reports and scans uploaded by the user with AI analysis results</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>personality_profiles</td>
+<td>User strengths, weaknesses, and personality notes</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>doctors</td>
+<td>Registered clinical specialists and geographical details</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>user_sessions</td>
+<td>User login sessions, IP logs, activity status, and client info</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>user_devices</td>
+<td>User-trusted and logged devices</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>ip_address_logs</td>
+<td>Logged IP addresses, geo location, ISP, and risk score metrics</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>user_activity_logs</td>
+<td>Granular logs of user interactions (creation, updates, deletes)</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>mood_entries</td>
+<td>User daily mood tracking scores and triggers</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>sleep_entries</td>
+<td>User sleep quality, bedtime, wake time, and dream diaries</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>activity_entries</td>
+<td>User physical activity logs, duration, intensity, and mood correlation</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>nutrition_entries</td>
+<td>User daily food logs, calories, macronutrients, and hydration</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>social_entries</td>
+<td>User social interactions, isolation scores, and event types</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>stress_events</td>
+<td>User stress logs, severity, coping responses, and notes</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>environment_entries</td>
+<td>User environmental data (weather, temp, noise, PM2.5)</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>substance_entries</td>
+<td>User substance logs, amounts, frequencies, and medication adherence</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>thought_records</td>
+<td>CBT thought records: situation, automatic thoughts, distortions, rational responses</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>therapy_goals</td>
+<td>User-defined therapeutic goals, progress metrics, and milestones</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>clinical_assessments</td>
+<td>Administered clinical assessment questionnaires (PHQ-9, GAD-7, DASS-21)</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>personality_assessments</td>
+<td>Administered personality assessments (Big Five, MBTI, attachment styles)</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>mental_health_scores</td>
+<td>Composite health indexes, risk levels, and AI-generated analysis</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>drug_interactions</td>
+<td>Verified database of drug-to-drug interaction alerts</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>user_medications</td>
+<td>User medication schedules, dosages, frequencies, and side effects</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>preventive_recommendations</td>
+<td>Health recommendation cards based on user age and sex</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>local_facilities</td>
+<td>Local mental health facility listings and distance coordinates</td>
+<td>lib/db/schema.ts</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="relationship-summary">Relationship Summary</h2>
+<ul>
+<li><code>chats</code> has many <code>messages</code>.</li>
+<li><code>messages</code> has many <code>parts</code>.</li>
+<li><code>feedback</code> stores user feedback independently.</li>
+</ul>
+<p>Here is the Entity Relationship Diagram showing the database schema relationships:</p>
+<p><img src="../diagrams/png/entity-relationship.png" alt="Entity Relationship Diagram" class="doc-img"></p>
+  </main>
+  <footer class="page-footer">
+    <p>Mind Care Documentation &middot; Generated June 2026 &middot; <span class="doc-link text-sm" onclick="window.open('https://github.com', '_blank', 'noopener,noreferrer')" role="link" tabindex="0">View Repository</span></p>
+  </footer>
+</div>
+
+<button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<script>
+  window.addEventListener('scroll', () => {
+    document.querySelector('.back-to-top').classList.toggle('back-to-top--visible', window.scrollY > 300);
+  });
+
+  // Handle accessibility for keyboard navigation on custom clickable items
+  document.querySelectorAll('[role="link"][tabindex="0"]').forEach(el => {
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  });
+</script>
+</body>
+</html>

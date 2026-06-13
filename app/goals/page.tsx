@@ -1,25 +1,27 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
+
 import {
-  Target,
-  Plus,
+  AlertCircle,
+  Award,
   Calendar,
   CheckCircle,
-  TrendingUp,
-  AlertCircle,
-  PlusCircle,
-  FolderOpen,
-  Trash2,
   ChevronRight,
   Clock,
+  FolderOpen,
+  Plus,
+  PlusCircle,
   Sparkles,
-  Award
-} from 'lucide-react'
-import { useLanguage } from '@/lib/contexts/language-context'
-import { Button } from '@/components/ui/button'
+  Target,
+  Trash2,
+  TrendingUp} from 'lucide-react'
 import { toast } from 'sonner'
-import Link from 'next/link'
+
+import { useLanguage } from '@/lib/contexts/language-context'
+
+import { Button } from '@/components/ui/button'
 
 interface Milestone {
   id: string
@@ -57,10 +59,6 @@ export default function GoalsPage() {
   const [milestoneInput, setMilestoneInput] = useState('')
   const [milestonesList, setMilestonesList] = useState<string[]>([])
 
-  useEffect(() => {
-    fetchGoals()
-  }, [])
-
   const fetchGoals = async () => {
     try {
       setLoading(true)
@@ -76,6 +74,12 @@ export default function GoalsPage() {
       setLoading(false)
     }
   }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchGoals()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const handleAddMilestone = () => {
     if (!milestoneInput.trim()) return

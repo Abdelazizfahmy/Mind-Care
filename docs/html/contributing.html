@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contributing Guide — Mind Care</title>
+  <meta name="description" content="Mind Care documentation page for Contributing Guide.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <a href="index.html" class="top-nav__brand">
+    <span class="top-nav__brand-icon">🧠</span>
+    Mind Care Docs
+  </a>
+  <button class="top-nav__toggle" onclick="document.querySelector('.top-nav__links').classList.toggle('top-nav__links--open')" aria-label="Toggle navigation">☰</button>
+  <ul class="top-nav__links">
+    <li><a href="index.html" class="top-nav__link">Home</a></li>
+<li><a href="thesis.html" class="top-nav__link">Thesis</a></li>
+<li><a href="architecture.html" class="top-nav__link">Architecture</a></li>
+<li><a href="api.html" class="top-nav__link">API Reference</a></li>
+<li><a href="database.html" class="top-nav__link">Database Schema</a></li>
+    
+    <li class="top-nav__select-item">
+      <div class="top-nav__select-container">
+        <select class="top-nav__select" onchange="if(this.value) window.location.href=this.value" aria-label="Select documentation section">
+          <option value="" disabled>More Guides...</option>
+          <option value="index.html" >Home</option>
+<option value="thesis.html" >Thesis</option>
+<option value="architecture.html" >Architecture</option>
+<option value="api.html" >API Reference</option>
+<option value="database.html" >Database Schema</option>
+<option value="security.html" >Security Policy</option>
+<option value="testing.html" >Testing Guide</option>
+<option value="datasets.html" >Datasets &amp; Data</option>
+<option value="models.html" >AI Models</option>
+<option value="deployment.html" >Deployment Guide</option>
+<option value="user-guide.html" >User Guide</option>
+<option value="developer-guide.html" >Developer Guide</option>
+<option value="contributing.html" selected>Contributing Guide</option>
+<option value="changelog.html" >Changelog</option>
+<option value="roadmap.html" >Roadmap</option>
+<option value="troubleshooting.html" >Troubleshooting</option>
+<option value="installation.html" >Installation Guide</option>
+        </select>
+      </div>
+    </li>
+  
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <main class="page-content">
+    <h1 id="contributing-to-mind-care">Contributing to Mind Care</h1>
+<p>Thank you for contributing to Mind Care. Keep changes focused, documented, and verified.</p>
+<h2 id="code-of-conduct">Code of Conduct</h2>
+<p>By participating in this project, you are expected to uphold <a class="doc-link" href="code-of-conduct.html">CODE_OF_CONDUCT.md</a>.</p>
+<h2 id="development-setup">Development Setup</h2>
+<pre><code>
+npm install
+
+npm run dev
+
+</code></pre>
+<h2 id="required-checks">Required Checks</h2>
+<p>Run these before submitting changes:</p>
+<pre><code>
+npm run lint
+
+npm run typecheck
+
+npx vitest run
+
+npm run build
+
+npm run docs:validate
+
+</code></pre>
+<h2 id="documentation">Documentation</h2>
+<p>When changing routes, schema, Docker services, or user-facing workflows, regenerate docs with:</p>
+<pre><code>
+npm run docs:all
+
+</code></pre>
+<h2 id="commit-convention">Commit Convention</h2>
+<p>Use conventional commits such as <code>feat:</code>, <code>fix:</code>, <code>docs:</code>, <code>chore:</code>, and <code>refactor:</code>.</p>
+<h2 id="license">License</h2>
+<p>By contributing, you agree that your contributions will be licensed under the Apache-2.0 License.</p>
+  </main>
+  <footer class="page-footer">
+    <p>Mind Care Documentation &middot; Generated June 2026 &middot; <span class="doc-link text-sm" onclick="window.open('https://github.com', '_blank', 'noopener,noreferrer')" role="link" tabindex="0">View Repository</span></p>
+  </footer>
+</div>
+
+<button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<script>
+  window.addEventListener('scroll', () => {
+    document.querySelector('.back-to-top').classList.toggle('back-to-top--visible', window.scrollY > 300);
+  });
+
+  // Handle accessibility for keyboard navigation on custom clickable items
+  document.querySelectorAll('[role="link"][tabindex="0"]').forEach(el => {
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  });
+</script>
+</body>
+</html>

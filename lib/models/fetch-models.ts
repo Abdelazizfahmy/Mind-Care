@@ -298,37 +298,48 @@ export async function fetchOllamaModels(): Promise<Model[]> {
     return []
   }
 
+  const baselineOllama = [
+    { id: 'deepseek-r1:8b', name: 'DeepSeek R1 8B', provider: 'Ollama', providerId: 'ollama', providerOptions: { ollama: { think: true } } },
+    { id: 'deepseek-r1:1.5b', name: 'DeepSeek R1 1.5B', provider: 'Ollama', providerId: 'ollama', providerOptions: { ollama: { think: true } } },
+    { id: 'llama3.2', name: 'Llama 3.2', provider: 'Ollama', providerId: 'ollama', providerOptions: { ollama: { think: true } } },
+    { id: 'qwen2.5', name: 'Qwen 2.5', provider: 'Ollama', providerId: 'ollama', providerOptions: { ollama: { think: true } } },
+    { id: 'phi4', name: 'Phi-4', provider: 'Ollama', providerId: 'ollama', providerOptions: { ollama: { think: true } } }
+  ]
+
   try {
     const baseUrl = process.env.OLLAMA_BASE_URL
     const url = new URL('/api/tags', baseUrl).toString()
     const json = await fetchJson(url, {})
     const data = Array.isArray(json?.models) ? json.models : []
 
-    return sortModels(
-      dedupeModels(
-        data
-          .map(item => String(item?.name ?? ''))
-          .filter(Boolean)
-          .filter(name => !name.toLowerCase().includes('embed'))
-          .map(
-            name =>
-              ({
-                id: name,
-                name,
-                provider: 'Ollama',
-                providerId: 'ollama',
-                providerOptions: {
-                  ollama: {
-                    think: true
-                  }
-                }
-              }) satisfies Model
-          )
+    const fetched = data
+      .map(item => String(item?.name ?? ''))
+      .filter(Boolean)
+      .filter(name => !name.toLowerCase().includes('embed'))
+      .map(
+        name =>
+          ({
+            id: name,
+            name,
+            provider: 'Ollama',
+            providerId: 'ollama',
+            providerOptions: {
+              ollama: {
+                think: true
+              }
+            }
+          }) satisfies Model
       )
+
+    return sortModels(
+      dedupeModels([
+        ...fetched,
+        ...baselineOllama
+      ])
     )
   } catch (error) {
-    console.warn('[ModelFetch] Failed to fetch Ollama models:', error)
-    return []
+    console.warn('[ModelFetch] Failed to fetch Ollama models, returning baseline:', error)
+    return baselineOllama
   }
 }
 
@@ -374,28 +385,43 @@ export async function fetchOpenAICompatibleModels(): Promise<Model[]> {
     return []
   }
 
+  const baselineOpenRouter = [
+    { id: 'meta-llama/llama-3.3-70b-instruct', name: 'Llama 3.3 70B Instruct', provider: 'OpenRouter', providerId: 'openai-compatible' },
+    { id: 'deepseek/deepseek-chat', name: 'DeepSeek V3', provider: 'OpenRouter', providerId: 'openai-compatible' },
+    { id: 'deepseek/deepseek-r1', name: 'DeepSeek R1', provider: 'OpenRouter', providerId: 'openai-compatible' },
+    { id: 'google/gemini-2.5-flash', name: 'Gemini 2.5 Flash', provider: 'OpenRouter', providerId: 'openai-compatible' },
+    { id: 'google/gemini-2.5-pro', name: 'Gemini 2.5 Pro', provider: 'OpenRouter', providerId: 'openai-compatible' },
+    { id: 'qwen/qwen-2.5-72b-instruct', name: 'Qwen 2.5 72B Instruct', provider: 'OpenRouter', providerId: 'openai-compatible' },
+    { id: 'anthropic/claude-3.5-sonnet', name: 'Claude 3.5 Sonnet', provider: 'OpenRouter', providerId: 'openai-compatible' },
+    { id: 'mistralai/mistral-large-2411', name: 'Mistral Large 2', provider: 'OpenRouter', providerId: 'openai-compatible' },
+    { id: 'microsoft/phi-4', name: 'Phi-4', provider: 'OpenRouter', providerId: 'openai-compatible' }
+  ]
+
   try {
     const json = await fetchJson(`${process.env.OPENAI_COMPATIBLE_API_BASE_URL}/models`, {
       Authorization: `Bearer ${process.env.OPENAI_COMPATIBLE_API_KEY}`
     })
 
     const data = Array.isArray(json?.data) ? json.data : []
+    const fetched = data
+      .map(item => String(item?.id ?? ''))
+      .filter(Boolean)
+      .map(id => ({
+        id,
+        name: id,
+        provider: 'OpenAI Compatible',
+        providerId: 'openai-compatible'
+      }))
+
     return sortModels(
-      dedupeModels(
-        data
-          .map(item => String(item?.id ?? ''))
-          .filter(Boolean)
-          .map(id => ({
-            id,
-            name: id,
-            provider: 'OpenAI Compatible',
-            providerId: 'openai-compatible'
-          }))
-      )
+      dedupeModels([
+        ...fetched,
+        ...baselineOpenRouter
+      ])
     )
   } catch (error) {
-    console.warn('[ModelFetch] Failed to fetch OpenAI Compatible models:', error)
-    return []
+    console.warn('[ModelFetch] Failed to fetch OpenAI Compatible models, returning baseline:', error)
+    return baselineOpenRouter
   }
 }
 

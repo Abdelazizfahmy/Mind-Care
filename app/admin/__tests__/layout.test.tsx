@@ -3,6 +3,8 @@ import React from 'react'
 import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { LanguageProvider } from '@/lib/contexts/language-context'
+
 const {
   getUserMock,
   redirectMock,
@@ -44,6 +46,11 @@ import AdminLayout from '../layout'
 describe('AdminLayout', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.stubGlobal('localStorage', {
+      getItem: vi.fn(() => null),
+      setItem: vi.fn(),
+      removeItem: vi.fn()
+    })
     whereMock.mockReturnValue({ limit: limitMock })
     fromMock.mockReturnValue({ where: whereMock })
     selectMock.mockReturnValue({ from: fromMock })
@@ -89,7 +96,7 @@ describe('AdminLayout', () => {
       children: <div>Admin Content</div>
     })
 
-    render(result)
+    render(<LanguageProvider>{result}</LanguageProvider>)
 
     expect(screen.getByText('Admin Content')).toBeInTheDocument()
     expect(redirectMock).not.toHaveBeenCalled()

@@ -1,0 +1,2125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thesis — Mind Care</title>
+  <meta name="description" content="Mind Care documentation page for Thesis.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <a href="index.html" class="top-nav__brand">
+    <span class="top-nav__brand-icon">🧠</span>
+    Mind Care Docs
+  </a>
+  <button class="top-nav__toggle" onclick="document.querySelector('.top-nav__links').classList.toggle('top-nav__links--open')" aria-label="Toggle navigation">☰</button>
+  <ul class="top-nav__links">
+    <li><a href="index.html" class="top-nav__link">Home</a></li>
+<li><a href="thesis.html" class="top-nav__link top-nav__link--active">Thesis</a></li>
+<li><a href="architecture.html" class="top-nav__link">Architecture</a></li>
+<li><a href="api.html" class="top-nav__link">API Reference</a></li>
+<li><a href="database.html" class="top-nav__link">Database Schema</a></li>
+    
+    <li class="top-nav__select-item">
+      <div class="top-nav__select-container">
+        <select class="top-nav__select" onchange="if(this.value) window.location.href=this.value" aria-label="Select documentation section">
+          <option value="" disabled>More Guides...</option>
+          <option value="index.html" >Home</option>
+<option value="thesis.html" selected>Thesis</option>
+<option value="architecture.html" >Architecture</option>
+<option value="api.html" >API Reference</option>
+<option value="database.html" >Database Schema</option>
+<option value="security.html" >Security Policy</option>
+<option value="testing.html" >Testing Guide</option>
+<option value="datasets.html" >Datasets &amp; Data</option>
+<option value="models.html" >AI Models</option>
+<option value="deployment.html" >Deployment Guide</option>
+<option value="user-guide.html" >User Guide</option>
+<option value="developer-guide.html" >Developer Guide</option>
+<option value="contributing.html" >Contributing Guide</option>
+<option value="changelog.html" >Changelog</option>
+<option value="roadmap.html" >Roadmap</option>
+<option value="troubleshooting.html" >Troubleshooting</option>
+<option value="installation.html" >Installation Guide</option>
+        </select>
+      </div>
+    </li>
+  
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <main class="page-content">
+    
+      <div class="toc-select-wrapper">
+        <label for="toc-select" class="toc-select-label">Table of Contents</label>
+        <select id="toc-select" onchange="const el = document.getElementById(this.value); if(el) el.scrollIntoView({behavior:'smooth'})" class="toc-select">
+          <option value="" disabled selected>Select Chapter...</option>
+          <option value="chapter-1-introduction">Chapter 1 - Introduction</option>
+<option value="chapter-2-literature-review">Chapter 2 - Literature Review</option>
+<option value="chapter-3-system-analysis-and-design">Chapter 3 - System Analysis and Design</option>
+<option value="chapter-4-datasets-and-data">Chapter 4 - Datasets and Data</option>
+<option value="chapter-5-proposed-system">Chapter 5 - Proposed System</option>
+<option value="chapter-6-implementation">Chapter 6 - Implementation</option>
+<option value="chapter-7-testing-and-results">Chapter 7 - Testing and Results</option>
+<option value="chapter-8-conclusion">Chapter 8 - Conclusion</option>
+<option value="chapter-9-future-work">Chapter 9 - Future Work</option>
+<option value="appendices">Appendices</option>
+<option value="references">References</option>
+        </select>
+      </div>
+      <h1 id="mind-care-academic-thesis-and-technical-documentation">Mind Care: Academic Thesis and Technical Documentation</h1>
+<h2 id="cover-page">Cover Page</h2>
+<p><strong>Project Title:</strong> Mind Care: AI-Assisted Mental Care, Research, and Personal Health Support Platform</p>
+<p><strong>Supervisor:</strong> TBD</p>
+<p><strong>Faculty:</strong> TBD</p>
+<p><strong>Department:</strong> TBD</p>
+<p><strong>University:</strong> TBD</p>
+<p><strong>Academic Year:</strong> TBD</p>
+<p><strong>Logos:</strong> TBD</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Student ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>محمد عبدالعظيم الحسيني السيد</td>
+<td>C2201137</td>
+</tr>
+<tr>
+<td>محمد اكمل محمد فؤاد</td>
+<td>C2200131</td>
+</tr>
+<tr>
+<td>عبدالعزيز فهمي ابوالفتوح فهمي</td>
+<td>C2200041</td>
+</tr>
+<tr>
+<td>احمد رزق علي مسعود</td>
+<td>C2200144</td>
+</tr>
+<tr>
+<td>محمد يوسف حلمي اللمعي</td>
+<td>C2200430</td>
+</tr>
+<tr>
+<td>عبدالله السيد عبدالوهاب السيد</td>
+<td>C2200358</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="table-of-contents">Table of Contents</h2>
+<p>1. Introduction</p>
+<p>2. Literature Review</p>
+<p>3. System Analysis and Design</p>
+<p>4. Datasets and Data</p>
+<p>5. Proposed System</p>
+<p>6. Implementation</p>
+<p>7. Testing and Results</p>
+<p>8. Conclusion</p>
+<p>9. Future Work</p>
+<p>10. Appendices</p>
+<p>11. References</p>
+<h2 id="table-of-figures">Table of Figures</h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Figure</th>
+<th>Title</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figure 1</td>
+<td>System Architecture Overview</td>
+<td>docs/diagrams/mermaid/system-architecture.mmd</td>
+</tr>
+<tr>
+<td>Figure 2</td>
+<td>Use Case Diagram</td>
+<td>docs/diagrams/mermaid/use-case.mmd</td>
+</tr>
+<tr>
+<td>Figure 3</td>
+<td>Entity Relationship Diagram</td>
+<td>docs/diagrams/mermaid/entity-relationship.mmd</td>
+</tr>
+<tr>
+<td>Figure 4</td>
+<td>AI Inference and Search Pipeline</td>
+<td>docs/diagrams/mermaid/ai-pipeline.mmd</td>
+</tr>
+<tr>
+<td>Figure 5</td>
+<td>Deployment Architecture</td>
+<td>docs/diagrams/mermaid/deployment.mmd</td>
+</tr>
+<tr>
+<td>Figure 6</td>
+<td>CI/CD Pipeline</td>
+<td>docs/diagrams/mermaid/ci-cd.mmd</td>
+</tr>
+<tr>
+<td>Figure 7</td>
+<td>Mind Care Authenticated Homepage</td>
+<td>docs/images/mindcare_homepage_auth.png</td>
+</tr>
+<tr>
+<td>Figure 8</td>
+<td>Mental Health Dashboard</td>
+<td>docs/images/mindcare_dashboard.png</td>
+</tr>
+<tr>
+<td>Figure 9</td>
+<td>Clinical Assessments Center</td>
+<td>docs/images/mindcare_assessments.png</td>
+</tr>
+<tr>
+<td>Figure 10</td>
+<td>CBT Journaling System</td>
+<td>docs/images/mindcare_journal.png</td>
+</tr>
+<tr>
+<td>Figure 11</td>
+<td>Therapy Goals and Tracking</td>
+<td>docs/images/mindcare_goals.png</td>
+</tr>
+<tr>
+<td>Figure 12</td>
+<td>Mood &amp; Lifestyle Tracking Hub</td>
+<td>docs/images/mindcare_tracking.png</td>
+</tr>
+<tr>
+<td>Figure 13</td>
+<td>Pharmacology and Medication Safety</td>
+<td>docs/images/mindcare_pharmacology.png</td>
+</tr>
+<tr>
+<td>Figure 14</td>
+<td>User Profile and Preferences</td>
+<td>docs/images/mindcare_profile.png</td>
+</tr>
+<tr>
+<td>Figure 15</td>
+<td>Admin Dashboard</td>
+<td>docs/images/mindcare_admin.png</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="table-of-tables">Table of Tables</h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 1</td>
+<td>Functional Requirements</td>
+</tr>
+<tr>
+<td>Table 2</td>
+<td>Non-Functional Requirements</td>
+</tr>
+<tr>
+<td>Table 3</td>
+<td>API Endpoint Inventory</td>
+</tr>
+<tr>
+<td>Table 4</td>
+<td>Database Inventory</td>
+</tr>
+<tr>
+<td>Table 5</td>
+<td>Dependency Inventory</td>
+</tr>
+<tr>
+<td>Table 6</td>
+<td>Risk Register</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="chapter-1-introduction">Chapter 1 - Introduction</h2>
+<h3 id="1-1-introduction">1.1 Introduction</h3>
+<p>Mind Care is a full-stack AI-assisted mental-care and research application. Code inspection shows a Next.js App Router frontend and backend, React components, Vercel AI SDK streaming, Supabase authentication and storage, PostgreSQL persistence through Drizzle ORM, Redis caching, SearXNG search, Firecrawl web extraction tooling, and optional external or local model providers.</p>
+<h3 id="1-2-background">1.2 Background</h3>
+<p>Digital mental-care tools increasingly combine conversational interfaces, structured self-tracking, and evidence gathering. Mind Care focuses on personal support workflows such as mood logging, stress tracking, sleep and substance logs, medical report upload and analysis, clinical/personality assessment endpoints, nutrition and medication support, and AI-powered search. It should be positioned as a graduation-project MVP and technical prototype, not as a certified medical device.</p>
+<h3 id="1-3-problem-statement">1.3 Problem Statement</h3>
+<p>Students and individual users need a single application that can combine AI conversations, structured wellness data, research retrieval, and local-first deployment. The repository solves part of this by composing web UI, API routes, database tables, local Docker infrastructure, and AI/search providers in one controlled runtime.</p>
+<h3 id="1-4-motivation">1.4 Motivation</h3>
+<p>The motivation is to reduce fragmentation between AI chat, personal mental-health records, educational research, and deployment tooling. The repository already contains route-level support for mood, stress, sleep, goals, medical reports, medications, nutrition, drugs, and analytics.</p>
+<h3 id="1-5-objectives">1.5 Objectives</h3>
+<ul>
+<li>Provide conversational AI support with streaming responses.</li>
+<li>Store chat history and feedback where persistence is enabled.</li>
+<li>Support self-hosted search through SearXNG and web extraction through Firecrawl.</li>
+<li>Provide personal health tracking APIs and pages.</li>
+<li>Package local deployment through Docker Compose.</li>
+<li>Maintain security documentation that clearly separates prototype behavior from production requirements.</li>
+</ul>
+<h3 id="1-6-scope">1.6 Scope</h3>
+<p>In scope: web app, API routes, database schema, Docker stack, CI workflows, AI/search integration, documentation site, thesis, diagrams, image prompts, and validation report. Out of scope: clinical certification, guaranteed diagnosis, verified model accuracy claims, and undocumented production compliance.</p>
+<h3 id="1-7-functional-requirements">1.7 Functional Requirements</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01</td>
+<td>User can start AI chat sessions and receive streamed responses.</td>
+<td><span class="badge badge--high">High</span></td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>User can upload files or medical reports for supported analysis flows.</td>
+<td><span class="badge badge--high">High</span></td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>User can create and retrieve wellness tracking records.</td>
+<td><span class="badge badge--high">High</span></td>
+</tr>
+<tr>
+<td>FR-04</td>
+<td>User can use search and research tools backed by configured providers.</td>
+<td><span class="badge badge--high">High</span></td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>System can persist chats, messages, parts, and feedback in PostgreSQL.</td>
+<td><span class="badge badge--medium">Medium</span></td>
+</tr>
+<tr>
+<td>FR-06</td>
+<td>Admin and analytics pages expose operational visibility where implemented.</td>
+<td><span class="badge badge--medium">Medium</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="1-8-non-functional-requirements">1.8 Non-Functional Requirements</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-01</td>
+<td>Type safety</td>
+<td>TypeScript configuration and typecheck script</td>
+</tr>
+<tr>
+<td>NFR-02</td>
+<td>Local deployability</td>
+<td>Dockerfile and docker-compose.yaml</td>
+</tr>
+<tr>
+<td>NFR-03</td>
+<td>Testability</td>
+<td>Vitest and Playwright tests</td>
+</tr>
+<tr>
+<td>NFR-04</td>
+<td>Security posture</td>
+<td>Supabase auth, route-level user checks, security docs</td>
+</tr>
+<tr>
+<td>NFR-05</td>
+<td>Maintainability</td>
+<td>Component, lib, app, and drizzle separation</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="1-9-constraints">1.9 Constraints</h3>
+<ul>
+<li>Several environment values are secret-bearing and must not be copied into documentation.</li>
+<li>Some infrastructure is intended for local development rather than production.</li>
+<li>Bun is listed in package engines, but this machine currently exposes npm/node rather than Bun on PATH.</li>
+<li>Clinical claims require evidence not present in repository code.</li>
+</ul>
+<h3 id="1-10-limitations">1.10 Limitations</h3>
+<p>No verified production medical approval, no measured model accuracy in code, no complete clinical safety evidence, and no guaranteed external API availability.</p>
+<h3 id="1-11-expected-results">1.11 Expected Results</h3>
+<p>Expected result is a reproducible local AI support platform with documented architecture, deploy steps, API inventory, database inventory, risks, and validation evidence.</p>
+<h3 id="1-12-project-schedule">1.12 Project Schedule</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Duration</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discovery and inventory</td>
+<td>1 week</td>
+<td>Team</td>
+</tr>
+<tr>
+<td>Architecture documentation</td>
+<td>1 week</td>
+<td>Team</td>
+</tr>
+<tr>
+<td>Implementation stabilization</td>
+<td>2 weeks</td>
+<td>Development subgroup</td>
+</tr>
+<tr>
+<td>Testing and validation</td>
+<td>1 week</td>
+<td>QA subgroup</td>
+</tr>
+<tr>
+<td>Final thesis and presentation package</td>
+<td>1 week</td>
+<td>Documentation subgroup</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="chapter-2-literature-review">Chapter 2 - Literature Review</h2>
+<p>Mind Care relies on established web and AI platform patterns. Next.js App Router supports route handlers and React Server Components [1]. React provides component-driven UI behavior [2]. Vercel AI SDK supports streaming generative interfaces [3]. Supabase provides authentication, storage, and local development services [4]. Drizzle ORM provides typed PostgreSQL schema modeling [5]. SearXNG supports self-hosted metasearch [6]. Firecrawl supports scrape, crawl, map, and extraction workflows [7]. Docker Compose is used for multi-container local orchestration [8]. Security evaluation should align with OWASP ASVS [9], while AI risk framing should consider NIST AI RMF [10].</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Observed System Choice</th>
+<th>Comparable Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend</td>
+<td>Next.js App Router and React</td>
+<td>Server-rendered full-stack frameworks</td>
+</tr>
+<tr>
+<td>AI UI</td>
+<td>Vercel AI SDK streaming</td>
+<td>Streaming chat applications</td>
+</tr>
+<tr>
+<td>Auth and storage</td>
+<td>Supabase local stack</td>
+<td>Backend-as-a-service platforms</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>SearXNG and Firecrawl</td>
+<td>Metasearch plus web extraction</td>
+</tr>
+<tr>
+<td>Data persistence</td>
+<td>PostgreSQL and Drizzle ORM</td>
+<td>Relational typed schema approach</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="chapter-3-system-analysis-and-design">Chapter 3 - System Analysis and Design</h2>
+<h3 id="3-1-use-cases">3.1 Use Cases</h3>
+<p>Core actors are anonymous/local user, authenticated user, admin user, AI provider, search provider, Supabase service, and external data sources. See Figure 2.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Actor</th>
+<th>Use Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User</td>
+<td>Chat, upload report, track mood/sleep/stress, manage goals, search knowledge</td>
+</tr>
+<tr>
+<td>Admin</td>
+<td>View admin pages and analytics where implemented</td>
+</tr>
+<tr>
+<td>AI Provider</td>
+<td>Generate streamed responses and analysis output</td>
+</tr>
+<tr>
+<td>Search Provider</td>
+<td>Return web, nutrition, drug, and environment lookup data</td>
+</tr>
+<tr>
+<td>Supabase</td>
+<td>Authenticate users and store data</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="3-2-user-stories">3.2 User Stories</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>User Story</th>
+<th>Acceptance Signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01</td>
+<td>As a user, I want to chat with an AI assistant so that I can explore mental-care questions.</td>
+<td>/api/chat accepts POST requests</td>
+</tr>
+<tr>
+<td>US-02</td>
+<td>As a user, I want to log wellness data so that I can track changes over time.</td>
+<td>Mood, sleep, stress, social, nutrition, and substance routes exist</td>
+</tr>
+<tr>
+<td>US-03</td>
+<td>As a user, I want report upload support so that health documents can be analyzed.</td>
+<td>/api/upload and medical report routes exist</td>
+</tr>
+<tr>
+<td>US-04</td>
+<td>As an admin, I want visibility into analytics so that usage and system status can be reviewed.</td>
+<td>Admin and analytics routes/pages exist</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="3-3-api-endpoint-inventory">3.3 API Endpoint Inventory</h3>
+<p>Table 3 lists detected route-handler endpoints.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Methods</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/api/activity</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/activity/route.ts</td>
+</tr>
+<tr>
+<td>/api/advanced-search</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/advanced-search/route.ts</td>
+</tr>
+<tr>
+<td>/api/analytics/dashboard</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/analytics/dashboard/route.ts</td>
+</tr>
+<tr>
+<td>/api/assessments/clinical</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/assessments/clinical/route.ts</td>
+</tr>
+<tr>
+<td>/api/assessments/personality</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/assessments/personality/route.ts</td>
+</tr>
+<tr>
+<td>/api/bookmarks</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span> <span class="badge badge--delete">DELETE</span></td>
+<td>app/api/bookmarks/route.ts</td>
+</tr>
+<tr>
+<td>/api/chat</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/chat/route.ts</td>
+</tr>
+<tr>
+<td>/api/chats</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/chats/route.ts</td>
+</tr>
+<tr>
+<td>/api/drugs/interaction</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/drugs/interaction/route.ts</td>
+</tr>
+<tr>
+<td>/api/drugs/search</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/drugs/search/route.ts</td>
+</tr>
+<tr>
+<td>/api/environment</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/environment/route.ts</td>
+</tr>
+<tr>
+<td>/api/environment/weather</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/environment/weather/route.ts</td>
+</tr>
+<tr>
+<td>/api/export</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/export/route.ts</td>
+</tr>
+<tr>
+<td>/api/feedback</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/feedback/route.ts</td>
+</tr>
+<tr>
+<td>/api/goals</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span> <span class="badge badge--patch">PATCH</span></td>
+<td>app/api/goals/route.ts</td>
+</tr>
+<tr>
+<td>/api/health/recommendations</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/health/recommendations/route.ts</td>
+</tr>
+<tr>
+<td>/api/knowledge</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span> <span class="badge badge--delete">DELETE</span></td>
+<td>app/api/knowledge/route.ts</td>
+</tr>
+<tr>
+<td>/api/medical-reports</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span> <span class="badge badge--delete">DELETE</span></td>
+<td>app/api/medical-reports/route.ts</td>
+</tr>
+<tr>
+<td>/api/medical-reports/analyze</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/medical-reports/analyze/route.ts</td>
+</tr>
+<tr>
+<td>/api/medications</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span> <span class="badge badge--delete">DELETE</span></td>
+<td>app/api/medications/route.ts</td>
+</tr>
+<tr>
+<td>/api/mental-health/score</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/mental-health/score/route.ts</td>
+</tr>
+<tr>
+<td>/api/mood</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/mood/route.ts</td>
+</tr>
+<tr>
+<td>/api/nutrition</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/nutrition/route.ts</td>
+</tr>
+<tr>
+<td>/api/nutrition/search</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/nutrition/search/route.ts</td>
+</tr>
+<tr>
+<td>/api/profile/delete</td>
+<td><span class="badge badge--delete">DELETE</span></td>
+<td>app/api/profile/delete/route.ts</td>
+</tr>
+<tr>
+<td>/api/profile/export</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/profile/export/route.ts</td>
+</tr>
+<tr>
+<td>/api/searxng/engines</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/searxng/engines/route.ts</td>
+</tr>
+<tr>
+<td>/api/services/locator</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/api/services/locator/route.ts</td>
+</tr>
+<tr>
+<td>/api/sleep</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/sleep/route.ts</td>
+</tr>
+<tr>
+<td>/api/social</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/social/route.ts</td>
+</tr>
+<tr>
+<td>/api/stress</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/stress/route.ts</td>
+</tr>
+<tr>
+<td>/api/substance</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/substance/route.ts</td>
+</tr>
+<tr>
+<td>/api/thought-records</td>
+<td><span class="badge badge--get">GET</span> <span class="badge badge--post">POST</span></td>
+<td>app/api/thought-records/route.ts</td>
+</tr>
+<tr>
+<td>/api/upload</td>
+<td><span class="badge badge--post">POST</span></td>
+<td>app/api/upload/route.ts</td>
+</tr>
+<tr>
+<td>/auth/confirm</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/auth/confirm/route.ts</td>
+</tr>
+<tr>
+<td>/auth/oauth</td>
+<td><span class="badge badge--get">GET</span></td>
+<td>app/auth/oauth/route.ts</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="3-4-page-inventory">3.4 Page Inventory</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/admin</td>
+<td>app/admin/page.tsx</td>
+</tr>
+<tr>
+<td>/admin/monitoring</td>
+<td>app/admin/monitoring/page.tsx</td>
+</tr>
+<tr>
+<td>/admin/users</td>
+<td>app/admin/users/page.tsx</td>
+</tr>
+<tr>
+<td>/assessments</td>
+<td>app/assessments/page.tsx</td>
+</tr>
+<tr>
+<td>/auth/error</td>
+<td>app/auth/error/page.tsx</td>
+</tr>
+<tr>
+<td>/auth/forgot-password</td>
+<td>app/auth/forgot-password/page.tsx</td>
+</tr>
+<tr>
+<td>/auth/login</td>
+<td>app/auth/login/page.tsx</td>
+</tr>
+<tr>
+<td>/auth/sign-up</td>
+<td>app/auth/sign-up/page.tsx</td>
+</tr>
+<tr>
+<td>/auth/sign-up-success</td>
+<td>app/auth/sign-up-success/page.tsx</td>
+</tr>
+<tr>
+<td>/auth/update-password</td>
+<td>app/auth/update-password/page.tsx</td>
+</tr>
+<tr>
+<td>/dashboard</td>
+<td>app/dashboard/page.tsx</td>
+</tr>
+<tr>
+<td>/goals</td>
+<td>app/goals/page.tsx</td>
+</tr>
+<tr>
+<td>/journal</td>
+<td>app/journal/page.tsx</td>
+</tr>
+<tr>
+<td>/page.tsx</td>
+<td>app/page.tsx</td>
+</tr>
+<tr>
+<td>/pharmacology</td>
+<td>app/pharmacology/page.tsx</td>
+</tr>
+<tr>
+<td>/profile</td>
+<td>app/profile/page.tsx</td>
+</tr>
+<tr>
+<td>/search</td>
+<td>app/search/page.tsx</td>
+</tr>
+<tr>
+<td>/search/:id</td>
+<td>app/search/[id]/page.tsx</td>
+</tr>
+<tr>
+<td>/tracking</td>
+<td>app/tracking/page.tsx</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="chapter-4-datasets-and-data">Chapter 4 - Datasets and Data</h2>
+<p>The repository does not contain a committed clinical training dataset. Data flows are application records, user-provided uploads, AI/search provider responses, and PostgreSQL tables. Therefore, any model accuracy, precision, recall, or confusion matrix values are not claimed.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Data Source</th>
+<th>Storage/Flow</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat data</td>
+<td>chats, messages, parts tables</td>
+<td>Implemented schema</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>feedback table</td>
+<td>Implemented schema</td>
+</tr>
+<tr>
+<td>Medical report uploads</td>
+<td>Supabase Storage/API route</td>
+<td>Implemented route-level support</td>
+</tr>
+<tr>
+<td>Search results</td>
+<td>SearXNG/Firecrawl/provider responses</td>
+<td>Runtime external data</td>
+</tr>
+<tr>
+<td>Clinical training datasets</td>
+<td>None committed</td>
+<td>Not implemented</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="chapter-5-proposed-system">Chapter 5 - Proposed System</h2>
+<h3 id="5-1-proposed-system-architecture">5.1 Proposed System Architecture</h3>
+<p>The proposed system is a layered full-stack application. Browser UI communicates with Next.js pages and API route handlers. Server-side code calls AI providers, search tools, Supabase, PostgreSQL, Redis, SearXNG, and Firecrawl. Docker Compose supplies local services. See Figures 1, 4, and 5.</p>
+<h3 id="5-2-user-interface-and-screen-composition">5.2 User Interface and Screen Composition</h3>
+<p>The browser UI exposes a unified wellness dashboard, chat container with streamed feedback, goals mapping tool, assessments panel, and local medical report analysis interface. Figures 7 through 15 illustrate the actual user interface screens of the running application in dark mode.</p>
+<h4 id="5-2-1-authenticated-chat-interface-homepage-">5.2.1 Authenticated Chat Interface (Homepage)</h4>
+<p>The core chat view features a modern conversational window supporting streamed AI responses with side-by-side sources and active query status. See Figure 7.</p>
+<p><img src="../images/mindcare_homepage_auth.png" alt="Mind Care Authenticated Homepage" class="doc-img"></p>
+<h4 id="5-2-2-mental-health-dashboard">5.2.2 Mental Health Dashboard</h4>
+<p>The dashboard displays aggregated self-tracking metrics, score confidence, personalized AI wellness insights, and quick links to core tracking and screening assessment modules. See Figure 8.</p>
+<p><img src="../images/mindcare_dashboard.png" alt="Mental Health Dashboard" class="doc-img"></p>
+<h4 id="5-2-3-clinical-assessments-center">5.2.3 Clinical Assessments Center</h4>
+<p>The assessments center allows users to complete validated clinical scales (e.g., PHQ-9 for depression, GAD-7 for anxiety) and view current screening classifications. See Figure 9.</p>
+<p><img src="../images/mindcare_assessments.png" alt="Clinical Assessments Center" class="doc-img"></p>
+<h4 id="5-2-4-cbt-journaling-system">5.2.4 CBT Journaling System</h4>
+<p>The cognitive behavioral therapy journal supports user entries, mood triggers, and therapeutic reflections stored securely. See Figure 10.</p>
+<p><img src="../images/mindcare_journal.png" alt="CBT Journaling System" class="doc-img"></p>
+<h4 id="5-2-5-therapy-goals-and-tracking">5.2.5 Therapy Goals and Tracking</h4>
+<p>The goals view features user-defined therapeutic milestones with percentage tracking, target completion status, and detail mapping. See Figure 11.</p>
+<p><img src="../images/mindcare_goals.png" alt="Therapy Goals and Tracking" class="doc-img"></p>
+<h4 id="5-2-6-mood-lifestyle-tracking-hub">5.2.6 Mood &amp; Lifestyle Tracking Hub</h4>
+<p>The tracking hub charts longitudinal mood fluctuations, sleep quality, stress levels, and active environmental factors over a 30-day window. See Figure 12.</p>
+<p><img src="../images/mindcare_tracking.png" alt="Mood &amp; Lifestyle Tracking Hub" class="doc-img"></p>
+<h4 id="5-2-7-pharmacology-and-medication-safety">5.2.7 Pharmacology and Medication Safety</h4>
+<p>The pharmacology module logs user medications, schedules, and alerts, encrypting entries at the application layer with AES-256-GCM. See Figure 13.</p>
+<p><img src="../images/mindcare_pharmacology.png" alt="Pharmacology and Medication Safety" class="doc-img"></p>
+<h4 id="5-2-8-user-profile-preferences">5.2.8 User Profile &amp; Preferences</h4>
+<p>The profile settings allow customization of personal coping mechanisms, core targets, and preference configurations. See Figure 14.</p>
+<p><img src="../images/mindcare_profile.png" alt="User Profile &amp; Preferences" class="doc-img"></p>
+<h4 id="5-2-9-admin-panel">5.2.9 Admin Panel</h4>
+<p>The administrative dashboard displays real-time platform diagnostics, active docker container health, and system logging feeds. See Figure 15.</p>
+<p><img src="../images/mindcare_admin.png" alt="Admin Panel" class="doc-img"></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Next.js app</td>
+<td>Routing, SSR/RSC, API handlers, UI pages</td>
+</tr>
+<tr>
+<td>React components</td>
+<td>Chat, sidebar, user menu, dashboards, forms</td>
+</tr>
+<tr>
+<td>AI tools</td>
+<td>Search, scrape, crawl, map, question, mental-health analysis</td>
+</tr>
+<tr>
+<td>PostgreSQL/Drizzle</td>
+<td>Persistent relational storage</td>
+</tr>
+<tr>
+<td>Supabase</td>
+<td>Auth, storage, studio, local services</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>Cache support</td>
+</tr>
+<tr>
+<td>SearXNG/Firecrawl</td>
+<td>Search and extraction services</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="chapter-6-implementation">Chapter 6 - Implementation</h2>
+<h3 id="6-1-technology-inventory">6.1 Technology Inventory</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>@ai-sdk/anthropic</td>
+<td>^3.0.68</td>
+</tr>
+<tr>
+<td>@ai-sdk/gateway</td>
+<td>^3.0.95</td>
+</tr>
+<tr>
+<td>@ai-sdk/google</td>
+<td>^3.0.61</td>
+</tr>
+<tr>
+<td>@ai-sdk/openai</td>
+<td>^3.0.52</td>
+</tr>
+<tr>
+<td>@ai-sdk/react</td>
+<td>^3.0.158</td>
+</tr>
+<tr>
+<td>@aws-sdk/client-s3</td>
+<td>^3.850.0</td>
+</tr>
+<tr>
+<td>@json-render/core</td>
+<td>^0.16.0</td>
+</tr>
+<tr>
+<td>@json-render/react</td>
+<td>^0.16.0</td>
+</tr>
+<tr>
+<td>@opentelemetry/api-logs</td>
+<td>0.57.2</td>
+</tr>
+<tr>
+<td>@opentelemetry/instrumentation</td>
+<td>0.57.2</td>
+</tr>
+<tr>
+<td>@opentelemetry/sdk-logs</td>
+<td>0.57.2</td>
+</tr>
+<tr>
+<td>@paralleldrive/cuid2</td>
+<td>^2.2.2</td>
+</tr>
+<tr>
+<td>@radix-ui/react-alert-dialog</td>
+<td>^1.0.5</td>
+</tr>
+<tr>
+<td>@radix-ui/react-avatar</td>
+<td>^1.1.9</td>
+</tr>
+<tr>
+<td>@radix-ui/react-checkbox</td>
+<td>^1.0.4</td>
+</tr>
+<tr>
+<td>@radix-ui/react-collapsible</td>
+<td>^1.0.3</td>
+</tr>
+<tr>
+<td>@radix-ui/react-dialog</td>
+<td>^1.1.11</td>
+</tr>
+<tr>
+<td>@radix-ui/react-dropdown-menu</td>
+<td>^2.1.16</td>
+</tr>
+<tr>
+<td>@radix-ui/react-hover-card</td>
+<td>^1.1.15</td>
+</tr>
+<tr>
+<td>@radix-ui/react-label</td>
+<td>^2.1.6</td>
+</tr>
+<tr>
+<td>@radix-ui/react-popover</td>
+<td>^1.1.5</td>
+</tr>
+<tr>
+<td>@radix-ui/react-select</td>
+<td>^2.1.2</td>
+</tr>
+<tr>
+<td>@radix-ui/react-separator</td>
+<td>^1.1.4</td>
+</tr>
+<tr>
+<td>@radix-ui/react-slider</td>
+<td>^1.1.2</td>
+</tr>
+<tr>
+<td>@radix-ui/react-slot</td>
+<td>^1.2.2</td>
+</tr>
+<tr>
+<td>@radix-ui/react-switch</td>
+<td>^1.0.3</td>
+</tr>
+<tr>
+<td>@radix-ui/react-toggle</td>
+<td>^1.1.1</td>
+</tr>
+<tr>
+<td>@radix-ui/react-tooltip</td>
+<td>^1.2.4</td>
+</tr>
+<tr>
+<td>@streamdown/math</td>
+<td>^1.0.2</td>
+</tr>
+<tr>
+<td>@supabase/auth-helpers-nextjs</td>
+<td>^0.10.0</td>
+</tr>
+<tr>
+<td>@supabase/auth-ui-react</td>
+<td>^0.4.7</td>
+</tr>
+<tr>
+<td>@supabase/auth-ui-shared</td>
+<td>^0.1.8</td>
+</tr>
+<tr>
+<td>@supabase/ssr</td>
+<td>^0.6.1</td>
+</tr>
+<tr>
+<td>@supabase/supabase-js</td>
+<td>^2.49.4</td>
+</tr>
+<tr>
+<td>@tailwindcss/typography</td>
+<td>^0.5.12</td>
+</tr>
+<tr>
+<td>@upstash/redis</td>
+<td>^1.35.5</td>
+</tr>
+<tr>
+<td>@vercel/analytics</td>
+<td>^1.5.0</td>
+</tr>
+<tr>
+<td>@vercel/otel</td>
+<td>^1.13.0</td>
+</tr>
+<tr>
+<td>ai</td>
+<td>^6.0.156</td>
+</tr>
+<tr>
+<td>ai-sdk-ollama</td>
+<td>^3.8.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="6-2-database-inventory">6.2 Database Inventory</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>users</td>
+<td>Core user accounts and roles</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>chats</td>
+<td>Conversation containers, visibility, and title metadata</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>messages</td>
+<td>Message records linked to chats</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>parts</td>
+<td>AI SDK message parts, files, sources, tools, and data payloads</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>feedback</td>
+<td>User feedback ratings, sentiment, and message text</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>knowledge_items</td>
+<td>Knowledge base items scraped, crawled, or entered manually</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>bookmarks</td>
+<td>User-bookmarked web pages and references</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>user_profiles</td>
+<td>Detailed user demographic details, focus areas, and clinical history</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>medical_reports</td>
+<td>Medical reports and scans uploaded by the user with AI analysis results</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>personality_profiles</td>
+<td>User strengths, weaknesses, and personality notes</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>doctors</td>
+<td>Registered clinical specialists and geographical details</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>user_sessions</td>
+<td>User login sessions, IP logs, activity status, and client info</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>user_devices</td>
+<td>User-trusted and logged devices</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>ip_address_logs</td>
+<td>Logged IP addresses, geo location, ISP, and risk score metrics</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>user_activity_logs</td>
+<td>Granular logs of user interactions (creation, updates, deletes)</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>mood_entries</td>
+<td>User daily mood tracking scores and triggers</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>sleep_entries</td>
+<td>User sleep quality, bedtime, wake time, and dream diaries</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>activity_entries</td>
+<td>User physical activity logs, duration, intensity, and mood correlation</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>nutrition_entries</td>
+<td>User daily food logs, calories, macronutrients, and hydration</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>social_entries</td>
+<td>User social interactions, isolation scores, and event types</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>stress_events</td>
+<td>User stress logs, severity, coping responses, and notes</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>environment_entries</td>
+<td>User environmental data (weather, temp, noise, PM2.5)</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>substance_entries</td>
+<td>User substance logs, amounts, frequencies, and medication adherence</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>thought_records</td>
+<td>CBT thought records: situation, automatic thoughts, distortions, rational responses</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>therapy_goals</td>
+<td>User-defined therapeutic goals, progress metrics, and milestones</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>clinical_assessments</td>
+<td>Administered clinical assessment questionnaires (PHQ-9, GAD-7, DASS-21)</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>personality_assessments</td>
+<td>Administered personality assessments (Big Five, MBTI, attachment styles)</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>mental_health_scores</td>
+<td>Composite health indexes, risk levels, and AI-generated analysis</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>drug_interactions</td>
+<td>Verified database of drug-to-drug interaction alerts</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>user_medications</td>
+<td>User medication schedules, dosages, frequencies, and side effects</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>preventive_recommendations</td>
+<td>Health recommendation cards based on user age and sex</td>
+<td>lib/db/schema.ts</td>
+</tr>
+<tr>
+<td>local_facilities</td>
+<td>Local mental health facility listings and distance coordinates</td>
+<td>lib/db/schema.ts</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="6-3-ci-cd-inventory">6.3 CI/CD Inventory</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI</td>
+<td>.github/workflows/ci.yml</td>
+</tr>
+<tr>
+<td>Docker Build and Push</td>
+<td>.github/workflows/docker-build.yml</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>.github/workflows/release.yml</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="6-4-docker-service-inventory">6.4 Docker Service Inventory</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mindcare</td>
+<td>Next.js application container</td>
+</tr>
+<tr>
+<td>mindcare-redis</td>
+<td>Redis cache</td>
+</tr>
+<tr>
+<td>mailpit</td>
+<td>Local email capture</td>
+</tr>
+<tr>
+<td>supabase-db</td>
+<td>PostgreSQL database</td>
+</tr>
+<tr>
+<td>supabase-analytics</td>
+<td>Docker Compose service discovered from docker-compose.yaml</td>
+</tr>
+<tr>
+<td>supabase-kong</td>
+<td>Docker Compose service discovered from docker-compose.yaml</td>
+</tr>
+<tr>
+<td>supabase-auth</td>
+<td>Supabase authentication service</td>
+</tr>
+<tr>
+<td>supabase-rest</td>
+<td>PostgREST API</td>
+</tr>
+<tr>
+<td>supabase-imgproxy</td>
+<td>Docker Compose service discovered from docker-compose.yaml</td>
+</tr>
+<tr>
+<td>supabase-storage</td>
+<td>Supabase storage API</td>
+</tr>
+<tr>
+<td>supabase-meta</td>
+<td>Docker Compose service discovered from docker-compose.yaml</td>
+</tr>
+<tr>
+<td>supabase-edge-functions</td>
+<td>Docker Compose service discovered from docker-compose.yaml</td>
+</tr>
+<tr>
+<td>supabase-studio</td>
+<td>Local Supabase admin UI</td>
+</tr>
+<tr>
+<td>searxng</td>
+<td>Self-hosted metasearch service</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="chapter-7-testing-and-results">Chapter 7 - Testing and Results</h2>
+<p>Testing assets include Vitest tests under source and tests directories plus Playwright E2E specs. Current validation should run lint, typecheck, unit tests, build, docs validation, and Antigravity checklist.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Test Type</th>
+<th>Command</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lint</td>
+<td>npm run lint</td>
+<td>No ESLint errors</td>
+</tr>
+<tr>
+<td>Typecheck</td>
+<td>npm run typecheck</td>
+<td>No TypeScript errors</td>
+</tr>
+<tr>
+<td>Unit/integration</td>
+<td>npx vitest run</td>
+<td>Tests pass</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>npm run build</td>
+<td>Next.js build succeeds</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>npm run docs:validate</td>
+<td>Required docs and outputs exist</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="7-1-results-limitations">7.1 Results Limitations</h3>
+<p>No committed benchmark dataset or evaluation scripts provide model accuracy, precision, recall, F1 score, or confusion matrix outputs. These are listed as future validation work rather than fabricated metrics.</p>
+<h2 id="chapter-8-conclusion">Chapter 8 - Conclusion</h2>
+<p>Mind Care is a substantial full-stack prototype for AI-assisted personal mental-care support and research. The codebase already includes AI streaming, route handlers, wellness APIs, report upload, local infrastructure, database schema, tests, and CI workflows. The system is suitable for graduation-project submission as a prototype when limitations and non-clinical scope are clearly stated.</p>
+<h2 id="chapter-9-future-work">Chapter 9 - Future Work</h2>
+<ul>
+<li>Add medically reviewed safety guardrails and escalation flows.</li>
+<li>Add validated datasets and repeatable model evaluation scripts.</li>
+<li>Complete production hardening: TLS, reverse proxy, least-privilege secrets, backups, and monitoring.</li>
+<li>Expand admin settings, user settings, and real-time data flows.</li>
+<li>Add accessibility audits and mobile UX verification.</li>
+</ul>
+<h2 id="appendices">Appendices</h2>
+<h3 id="appendix-a-useful-commands">Appendix A - Useful Commands</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>npm run dev</td>
+<td>Start local Next.js dev server</td>
+</tr>
+<tr>
+<td>npm run build</td>
+<td>Build production app</td>
+</tr>
+<tr>
+<td>npm run lint</td>
+<td>Run ESLint</td>
+</tr>
+<tr>
+<td>npm run typecheck</td>
+<td>Run TypeScript checks</td>
+</tr>
+<tr>
+<td>npm run test</td>
+<td>Run Vitest tests</td>
+</tr>
+<tr>
+<td>docker compose up -d --build</td>
+<td>Start local Docker stack</td>
+</tr>
+<tr>
+<td>npm run docs:all</td>
+<td>Regenerate documentation package</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="appendix-b-environment-variable-keys">Appendix B - Environment Variable Keys</h3>
+<h4 id="-env-local">.env.local</h4>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ANONYMOUS_USER_ID</td>
+</tr>
+<tr>
+<td>DATABASE_RESTRICTED_URL</td>
+</tr>
+<tr>
+<td>DATABASE_SSL_DISABLED</td>
+</tr>
+<tr>
+<td>DATABASE_URL</td>
+</tr>
+<tr>
+<td>ENABLE_AUTH</td>
+</tr>
+<tr>
+<td>FIRECRAWL_API_KEY</td>
+</tr>
+<tr>
+<td>GOOGLE_GENERATIVE_AI_API_KEY</td>
+</tr>
+<tr>
+<td>GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID</td>
+</tr>
+<tr>
+<td>GOTRUE_EXTERNAL_GOOGLE_ENABLED</td>
+</tr>
+<tr>
+<td>GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI</td>
+</tr>
+<tr>
+<td>GOTRUE_EXTERNAL_GOOGLE_SECRET</td>
+</tr>
+<tr>
+<td>LOCAL_REDIS_URL</td>
+</tr>
+<tr>
+<td>NEXT_PUBLIC_SUPABASE_ANON_KEY</td>
+</tr>
+<tr>
+<td>NEXT_PUBLIC_SUPABASE_URL</td>
+</tr>
+<tr>
+<td>OLLAMA_BASE_URL</td>
+</tr>
+<tr>
+<td>OPENAI_COMPATIBLE_API_BASE_URL</td>
+</tr>
+<tr>
+<td>OPENAI_COMPATIBLE_API_KEY</td>
+</tr>
+<tr>
+<td>POSTGRES_DB</td>
+</tr>
+<tr>
+<td>POSTGRES_PASSWORD</td>
+</tr>
+<tr>
+<td>POSTGRES_PORT</td>
+</tr>
+<tr>
+<td>POSTGRES_USER</td>
+</tr>
+<tr>
+<td>SEARCH_API</td>
+</tr>
+<tr>
+<td>SEARXNG_API_URL</td>
+</tr>
+<tr>
+<td>SEARXNG_DEFAULT_DEPTH</td>
+</tr>
+<tr>
+<td>SEARXNG_ENGINES</td>
+</tr>
+<tr>
+<td>SEARXNG_IMAGE_PROXY</td>
+</tr>
+<tr>
+<td>SEARXNG_LIMITER</td>
+</tr>
+<tr>
+<td>SEARXNG_MAX_RESULTS</td>
+</tr>
+<tr>
+<td>SUPABASE_SERVICE_ROLE_KEY</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4 id="-env-docker">.env.docker</h4>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ANONYMOUS_USER_ID</td>
+</tr>
+<tr>
+<td>ANON_KEY</td>
+</tr>
+<tr>
+<td>API_EXTERNAL_URL</td>
+</tr>
+<tr>
+<td>AUTH_JWT_SECRET</td>
+</tr>
+<tr>
+<td>CRYPTO_KEY</td>
+</tr>
+<tr>
+<td>DASHBOARD_PASSWORD</td>
+</tr>
+<tr>
+<td>DASHBOARD_USERNAME</td>
+</tr>
+<tr>
+<td>DATABASE_RESTRICTED_URL</td>
+</tr>
+<tr>
+<td>DATABASE_SSL_DISABLED</td>
+</tr>
+<tr>
+<td>DATABASE_URL</td>
+</tr>
+<tr>
+<td>DB_DATABASE</td>
+</tr>
+<tr>
+<td>DB_HOSTNAME</td>
+</tr>
+<tr>
+<td>DB_PASSWORD</td>
+</tr>
+<tr>
+<td>DB_PORT</td>
+</tr>
+<tr>
+<td>DB_SCHEMA</td>
+</tr>
+<tr>
+<td>DB_USERNAME</td>
+</tr>
+<tr>
+<td>DEFAULT_ORGANIZATION_NAME</td>
+</tr>
+<tr>
+<td>DEFAULT_PROJECT_NAME</td>
+</tr>
+<tr>
+<td>ENABLE_AUTH</td>
+</tr>
+<tr>
+<td>ENABLE_IMAGE_TRANSFORMATION</td>
+</tr>
+<tr>
+<td>FILE_SIZE_LIMIT</td>
+</tr>
+<tr>
+<td>FILE_STORAGE_BACKEND_PATH</td>
+</tr>
+<tr>
+<td>FIRECRAWL_API_KEY</td>
+</tr>
+<tr>
+<td>GLOBAL_S3_BUCKET</td>
+</tr>
+<tr>
+<td>GOOGLE_GENERATIVE_AI_API_KEY</td>
+</tr>
+<tr>
+<td>GOTRUE_API_HOST</td>
+</tr>
+<tr>
+<td>GOTRUE_API_PORT</td>
+</tr>
+<tr>
+<td>GOTRUE_DB_DATABASE_URL</td>
+</tr>
+<tr>
+<td>GOTRUE_DB_DRIVER</td>
+</tr>
+<tr>
+<td>GOTRUE_DISABLE_SIGNUP</td>
+</tr>
+<tr>
+<td>GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED</td>
+</tr>
+<tr>
+<td>GOTRUE_EXTERNAL_EMAIL_ENABLED</td>
+</tr>
+<tr>
+<td>GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID</td>
+</tr>
+<tr>
+<td>GOTRUE_EXTERNAL_GOOGLE_ENABLED</td>
+</tr>
+<tr>
+<td>GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI</td>
+</tr>
+<tr>
+<td>GOTRUE_EXTERNAL_GOOGLE_SECRET</td>
+</tr>
+<tr>
+<td>GOTRUE_EXTERNAL_PHONE_ENABLED</td>
+</tr>
+<tr>
+<td>GOTRUE_JWT_ADMIN_ROLES</td>
+</tr>
+<tr>
+<td>GOTRUE_JWT_AUD</td>
+</tr>
+<tr>
+<td>GOTRUE_JWT_DEFAULT_GROUP_NAME</td>
+</tr>
+<tr>
+<td>GOTRUE_JWT_EXP</td>
+</tr>
+<tr>
+<td>GOTRUE_JWT_SECRET</td>
+</tr>
+<tr>
+<td>GOTRUE_MAILER_AUTOCONFIRM</td>
+</tr>
+<tr>
+<td>GOTRUE_MAILER_EXTERNAL_HOSTS</td>
+</tr>
+<tr>
+<td>GOTRUE_MAILER_URLPATHS_CONFIRMATION</td>
+</tr>
+<tr>
+<td>GOTRUE_MAILER_URLPATHS_EMAIL_CHANGE</td>
+</tr>
+<tr>
+<td>GOTRUE_MAILER_URLPATHS_INVITE</td>
+</tr>
+<tr>
+<td>GOTRUE_MAILER_URLPATHS_RECOVERY</td>
+</tr>
+<tr>
+<td>GOTRUE_SITE_URL</td>
+</tr>
+<tr>
+<td>GOTRUE_SMS_AUTOCONFIRM</td>
+</tr>
+<tr>
+<td>GOTRUE_SMTP_ADMIN_EMAIL</td>
+</tr>
+<tr>
+<td>GOTRUE_SMTP_HOST</td>
+</tr>
+<tr>
+<td>GOTRUE_SMTP_PASS</td>
+</tr>
+<tr>
+<td>GOTRUE_SMTP_PORT</td>
+</tr>
+<tr>
+<td>GOTRUE_SMTP_SENDER_NAME</td>
+</tr>
+<tr>
+<td>GOTRUE_SMTP_USER</td>
+</tr>
+<tr>
+<td>GOTRUE_URI_ALLOW_LIST</td>
+</tr>
+<tr>
+<td>HOSTNAME</td>
+</tr>
+<tr>
+<td>IMGPROXY_BIND</td>
+</tr>
+<tr>
+<td>IMGPROXY_ENABLE_WEBP_DETECTION</td>
+</tr>
+<tr>
+<td>IMGPROXY_LOCAL_FILESYSTEM_ROOT</td>
+</tr>
+<tr>
+<td>IMGPROXY_URL</td>
+</tr>
+<tr>
+<td>IMGPROXY_USE_ETAG</td>
+</tr>
+<tr>
+<td>JWT_EXP</td>
+</tr>
+<tr>
+<td>JWT_SECRET</td>
+</tr>
+<tr>
+<td>KONG_DATABASE</td>
+</tr>
+<tr>
+<td>KONG_DECLARATIVE_CONFIG</td>
+</tr>
+<tr>
+<td>KONG_DNS_ORDER</td>
+</tr>
+<tr>
+<td>KONG_NGINX_PROXY_PROXY_BUFFERS</td>
+</tr>
+<tr>
+<td>KONG_NGINX_PROXY_PROXY_BUFFER_SIZE</td>
+</tr>
+<tr>
+<td>KONG_PLUGINS</td>
+</tr>
+<tr>
+<td>LOCAL_ADMIN_EMAIL</td>
+</tr>
+<tr>
+<td>LOCAL_ADMIN_PASSWORD</td>
+</tr>
+<tr>
+<td>LOCAL_REDIS_URL</td>
+</tr>
+<tr>
+<td>LOGFLARE_API_KEY</td>
+</tr>
+<tr>
+<td>LOGFLARE_FEATURE_FLAG_OVERRIDE</td>
+</tr>
+<tr>
+<td>LOGFLARE_NODE_HOST</td>
+</tr>
+<tr>
+<td>LOGFLARE_PRIVATE_ACCESS_TOKEN</td>
+</tr>
+<tr>
+<td>LOGFLARE_PUBLIC_ACCESS_TOKEN</td>
+</tr>
+<tr>
+<td>LOGFLARE_SINGLE_TENANT</td>
+</tr>
+<tr>
+<td>LOGFLARE_SUPABASE_MODE</td>
+</tr>
+<tr>
+<td>LOGFLARE_URL</td>
+</tr>
+<tr>
+<td>MINDCARE_CLOUD_DEPLOYMENT</td>
+</tr>
+<tr>
+<td>NEXT_ANALYTICS_BACKEND_PROVIDER</td>
+</tr>
+<tr>
+<td>NEXT_PUBLIC_ENABLE_LOGS</td>
+</tr>
+<tr>
+<td>NEXT_PUBLIC_SUPABASE_ANON_KEY</td>
+</tr>
+<tr>
+<td>NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET</td>
+</tr>
+<tr>
+<td>NEXT_PUBLIC_SUPABASE_URL</td>
+</tr>
+<tr>
+<td>OLLAMA_BASE_URL</td>
+</tr>
+<tr>
+<td>OPENAI_API_KEY</td>
+</tr>
+<tr>
+<td>OPENAI_COMPATIBLE_API_BASE_URL</td>
+</tr>
+<tr>
+<td>OPENAI_COMPATIBLE_API_KEY</td>
+</tr>
+<tr>
+<td>PGDATABASE</td>
+</tr>
+<tr>
+<td>PGPASSWORD</td>
+</tr>
+<tr>
+<td>PGPORT</td>
+</tr>
+<tr>
+<td>PGRST_APP_SETTINGS_JWT_EXP</td>
+</tr>
+<tr>
+<td>PGRST_APP_SETTINGS_JWT_SECRET</td>
+</tr>
+<tr>
+<td>PGRST_DB_ANON_ROLE</td>
+</tr>
+<tr>
+<td>PGRST_DB_SCHEMAS</td>
+</tr>
+<tr>
+<td>PGRST_DB_URI</td>
+</tr>
+<tr>
+<td>PGRST_DB_USE_LEGACY_GUCS</td>
+</tr>
+<tr>
+<td>PGRST_JWT_SECRET</td>
+</tr>
+<tr>
+<td>PG_META_CRYPTO_KEY</td>
+</tr>
+<tr>
+<td>PG_META_DB_HOST</td>
+</tr>
+<tr>
+<td>PG_META_DB_NAME</td>
+</tr>
+<tr>
+<td>PG_META_DB_PASSWORD</td>
+</tr>
+<tr>
+<td>PG_META_DB_PORT</td>
+</tr>
+<tr>
+<td>PG_META_DB_USER</td>
+</tr>
+<tr>
+<td>PG_META_PORT</td>
+</tr>
+<tr>
+<td>POSTGREST_URL</td>
+</tr>
+<tr>
+<td>POSTGRES_BACKEND_SCHEMA</td>
+</tr>
+<tr>
+<td>POSTGRES_BACKEND_URL</td>
+</tr>
+<tr>
+<td>POSTGRES_DB</td>
+</tr>
+<tr>
+<td>POSTGRES_HOST</td>
+</tr>
+<tr>
+<td>POSTGRES_PASSWORD</td>
+</tr>
+<tr>
+<td>POSTGRES_PORT</td>
+</tr>
+<tr>
+<td>REGION</td>
+</tr>
+<tr>
+<td>REQUEST_ALLOW_X_FORWARDED_PATH</td>
+</tr>
+<tr>
+<td>SEARCH_API</td>
+</tr>
+<tr>
+<td>SEARXNG_API_URL</td>
+</tr>
+<tr>
+<td>SEARXNG_DEFAULT_DEPTH</td>
+</tr>
+<tr>
+<td>SEARXNG_ENGINES</td>
+</tr>
+<tr>
+<td>SEARXNG_IMAGE_PROXY</td>
+</tr>
+<tr>
+<td>SEARXNG_LIMITER</td>
+</tr>
+<tr>
+<td>SEARXNG_MAX_RESULTS</td>
+</tr>
+<tr>
+<td>SERVICE_KEY</td>
+</tr>
+<tr>
+<td>STORAGE_BACKEND</td>
+</tr>
+<tr>
+<td>STUDIO_PG_META_URL</td>
+</tr>
+<tr>
+<td>SUPABASE_ADDITIONAL_REDIRECT_URLS</td>
+</tr>
+<tr>
+<td>SUPABASE_ANON_KEY</td>
+</tr>
+<tr>
+<td>SUPABASE_API_EXTERNAL_URL</td>
+</tr>
+<tr>
+<td>SUPABASE_DASHBOARD_PASSWORD</td>
+</tr>
+<tr>
+<td>SUPABASE_DASHBOARD_USERNAME</td>
+</tr>
+<tr>
+<td>SUPABASE_DB_URL</td>
+</tr>
+<tr>
+<td>SUPABASE_INTERNAL_URL</td>
+</tr>
+<tr>
+<td>SUPABASE_JWT_EXPIRY</td>
+</tr>
+<tr>
+<td>SUPABASE_JWT_SECRET</td>
+</tr>
+<tr>
+<td>SUPABASE_POSTGRES_DB</td>
+</tr>
+<tr>
+<td>SUPABASE_POSTGRES_PASSWORD</td>
+</tr>
+<tr>
+<td>SUPABASE_POSTGRES_PORT</td>
+</tr>
+<tr>
+<td>SUPABASE_PUBLIC_URL</td>
+</tr>
+<tr>
+<td>SUPABASE_SECRET_KEY_BASE</td>
+</tr>
+<tr>
+<td>SUPABASE_SERVICE_KEY</td>
+</tr>
+<tr>
+<td>SUPABASE_SERVICE_ROLE_KEY</td>
+</tr>
+<tr>
+<td>SUPABASE_SITE_URL</td>
+</tr>
+<tr>
+<td>SUPABASE_URL</td>
+</tr>
+<tr>
+<td>TENANT_ID</td>
+</tr>
+<tr>
+<td>VERIFY_JWT</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4 id="-env-local-example">.env.local.example</h4>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ANONYMOUS_USER_ID</td>
+</tr>
+<tr>
+<td>DATABASE_RESTRICTED_URL</td>
+</tr>
+<tr>
+<td>DATABASE_SSL_DISABLED</td>
+</tr>
+<tr>
+<td>DATABASE_URL</td>
+</tr>
+<tr>
+<td>ENABLE_AUTH</td>
+</tr>
+<tr>
+<td>FIRECRAWL_API_KEY</td>
+</tr>
+<tr>
+<td>FIRECRAWL_BASE_URL</td>
+</tr>
+<tr>
+<td>GOOGLE_GENERATIVE_AI_API_KEY</td>
+</tr>
+<tr>
+<td>LOCAL_ADMIN_EMAIL</td>
+</tr>
+<tr>
+<td>LOCAL_ADMIN_PASSWORD</td>
+</tr>
+<tr>
+<td>LOCAL_REDIS_URL</td>
+</tr>
+<tr>
+<td>MINDCARE_CLOUD_DEPLOYMENT</td>
+</tr>
+<tr>
+<td>NEXT_PUBLIC_SUPABASE_ANON_KEY</td>
+</tr>
+<tr>
+<td>NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET</td>
+</tr>
+<tr>
+<td>NEXT_PUBLIC_SUPABASE_URL</td>
+</tr>
+<tr>
+<td>OLLAMA_BASE_URL</td>
+</tr>
+<tr>
+<td>SEARCH_API</td>
+</tr>
+<tr>
+<td>SEARXNG_API_URL</td>
+</tr>
+<tr>
+<td>SEARXNG_DEFAULT_DEPTH</td>
+</tr>
+<tr>
+<td>SEARXNG_ENGINES</td>
+</tr>
+<tr>
+<td>SEARXNG_IMAGE_PROXY</td>
+</tr>
+<tr>
+<td>SEARXNG_LIMITER</td>
+</tr>
+<tr>
+<td>SEARXNG_MAX_RESULTS</td>
+</tr>
+<tr>
+<td>SUPABASE_SERVICE_ROLE_KEY</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="references">References</h2>
+<p>[1] Vercel, &quot;Next.js Documentation,&quot; https://nextjs.org/docs.</p>
+<p>[2] Meta Open Source, &quot;React Documentation,&quot; https://react.dev/reference/react.</p>
+<p>[3] Vercel, &quot;AI SDK Documentation,&quot; https://ai-sdk.dev/docs.</p>
+<p>[4] Supabase, &quot;Supabase Documentation,&quot; https://supabase.com/docs.</p>
+<p>[5] Drizzle Team, &quot;Drizzle ORM Documentation,&quot; https://orm.drizzle.team/docs/overview.</p>
+<p>[6] SearXNG Project, &quot;SearXNG Documentation,&quot; https://docs.searxng.org/.</p>
+<p>[7] Firecrawl, &quot;Firecrawl Documentation,&quot; https://docs.firecrawl.dev/.</p>
+<p>[8] Docker Inc., &quot;Docker Compose Documentation,&quot; https://docs.docker.com/compose/.</p>
+<p>[9] OWASP Foundation, &quot;OWASP Application Security Verification Standard,&quot; https://owasp.org/www-project-application-security-verification-standard/.</p>
+<p>[10] NIST, &quot;NIST AI Risk Management Framework,&quot; https://www.nist.gov/itl/ai-risk-management-framework.</p>
+  </main>
+  <footer class="page-footer">
+    <p>Mind Care Documentation &middot; Generated June 2026 &middot; <span class="doc-link text-sm" onclick="window.open('https://github.com', '_blank', 'noopener,noreferrer')" role="link" tabindex="0">View Repository</span></p>
+  </footer>
+</div>
+
+<button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<script>
+  window.addEventListener('scroll', () => {
+    document.querySelector('.back-to-top').classList.toggle('back-to-top--visible', window.scrollY > 300);
+  });
+
+  // Handle accessibility for keyboard navigation on custom clickable items
+  document.querySelectorAll('[role="link"][tabindex="0"]').forEach(el => {
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  });
+</script>
+</body>
+</html>

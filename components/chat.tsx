@@ -14,6 +14,11 @@ import { stripSpecBlocks } from '@/lib/render/strip-spec-blocks'
 import { UploadedFile } from '@/lib/types'
 import type { UIMessage } from '@/lib/types/ai'
 import {
+  getCookie,
+  setCookie,
+  subscribeToCookieChange
+} from '@/lib/utils/cookies'
+import {
   isDynamicToolPart,
   isToolCallPart,
   isToolTypePart
@@ -57,6 +62,19 @@ export function Chat({
   // - Otherwise, generate a new ID (e.g., / homepage for new chats)
   const [chatId, setChatId] = useState(() => providedId || generateId())
 
+  const searchMode = useSyncExternalStore(
+    subscribeToCookieChange,
+    () => {
+      const savedMode = getCookie('searchMode')
+      return savedMode === 'adaptive'
+        ? 'adaptive'
+        : savedMode === 'chat'
+          ? 'chat'
+          : 'quick'
+    },
+    () => 'quick'
+  )
+
   // Callback to reset chat state when user clicks "New" button
   const handleNewChat = () => {
     const newId = generateId()
@@ -98,7 +116,7 @@ export function Chat({
   } = useChat({
     id: chatId, // use the client-generated or provided chatId
     transport: new DefaultChatTransport({
-      api: '/api/chat',
+      api: searchMode === 'chat' ? '/api/chat-mode' : '/api/chat',
       prepareSendMessagesRequest: ({ messages, trigger, messageId }) => {
         // Simplify by passing AI SDK's default trigger values directly
         const lastMessage = messages[messages.length - 1]
@@ -123,7 +141,8 @@ export function Chat({
             isNewChat:
               trigger === 'submit-message' &&
               messages.length === 1 &&
-              savedMessages.length === 0
+              savedMessages.length === 0,
+            generateSummary: searchMode === 'chat' && messages.length % 2 === 0
           }
         }
       }

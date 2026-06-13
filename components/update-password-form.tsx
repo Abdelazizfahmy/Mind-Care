@@ -64,6 +64,7 @@ export function UpdatePasswordForm({
     }
 
     void initializeRecoverySession()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const handleForgotPassword = async (e: React.FormEvent) => {

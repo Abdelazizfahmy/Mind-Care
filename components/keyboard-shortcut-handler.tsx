@@ -21,7 +21,8 @@ const THEME_CYCLE: Record<string, string> = {
 
 const SEARCH_MODE_LABELS: Record<SearchMode, string> = {
   quick: 'Quick',
-  adaptive: 'Adaptive'
+  adaptive: 'Adaptive',
+  chat: 'Chat'
 }
 
 export function KeyboardShortcutHandler() {
@@ -48,7 +49,8 @@ export function KeyboardShortcutHandler() {
 
   useKeyboardShortcut(SHORTCUTS.toggleSearchMode, () => {
     const current = getCookie('searchMode') || 'quick'
-    const next: SearchMode = current === 'quick' ? 'adaptive' : 'quick'
+    const next: SearchMode =
+      current === 'quick' ? 'adaptive' : current === 'adaptive' ? 'chat' : 'quick'
     setCookie('searchMode', next)
     toast.info(`Search mode: ${SEARCH_MODE_LABELS[next]}`)
   })

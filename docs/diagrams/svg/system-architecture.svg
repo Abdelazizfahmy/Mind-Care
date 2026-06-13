@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-bi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e40af" />
+    </marker>
+  </defs>
+  
+  <!-- Canvas background -->
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  
+  <!-- Outer card container -->
+  <rect x="30" y="30" width="1140" height="700" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  
+  <!-- Header section -->
+  <text x="60" y="80" font-size="26" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#0f172a">System Architecture Overview</text>
+  <text x="60" y="105" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="500" fill="#64748b">Mind Care Platform — Hybrid Layered Full-Stack Monolith with Local Service Stack</text>
+  <line x1="60" y1="125" x2="1140" y2="125" stroke="#f1f5f9" stroke-width="2"/>
+  
+  <!-- Diagram Content -->
+  
+  <!-- User Agent -->
+  <rect x="60" y="340" width="160" height="80" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="140" y="385" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="700" fill="#0f172a" text-anchor="middle">User Browser</text>
+  <text x="140" y="405" font-size="11" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">React Chat UI / Forms</text>
+
+  <!-- Core App Layer -->
+  <rect x="320" y="320" width="220" height="120" rx="12" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="430" y="365" font-size="16" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#1e3a8a" text-anchor="middle">Next.js App Router</text>
+  <text x="430" y="390" font-size="12" font-family="system-ui, -apple-system, sans-serif" font-weight="600" fill="#1d4ed8" text-anchor="middle">React Server Components</text>
+  <text x="430" y="410" font-size="11" font-family="system-ui, -apple-system, sans-serif" fill="#475569" text-anchor="middle">API Route Handlers</text>
+
+  <!-- Connect User to App -->
+  <path d="M 220 380 L 320 380" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="270" y="370" font-size="11" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">HTTPS / SSE</text>
+
+  <!-- Supporting Service Stack (Right Side) -->
+  
+  <!-- DB -->
+  <rect x="680" y="160" width="240" height="70" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="800" y="195" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="700" fill="#166534" text-anchor="middle">PostgreSQL + Drizzle ORM</text>
+  <text x="800" y="215" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Relational Schema &amp; RLS Policies</text>
+  <path d="M 540 350 L 680 195" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Redis -->
+  <rect x="680" y="250" width="240" height="70" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="800" y="285" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="700" fill="#991b1b" text-anchor="middle">Redis Cache</text>
+  <text x="800" y="305" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Session summaries &amp; quick logs</text>
+  <path d="M 540 370 L 680 285" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Supabase -->
+  <rect x="680" y="340" width="240" height="70" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="800" y="375" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="700" fill="#92400e" text-anchor="middle">Supabase Services</text>
+  <text x="800" y="395" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Auth Manager &amp; Report Storage</text>
+  <path d="M 540 380 L 680 375" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- SearXNG -->
+  <rect x="680" y="430" width="240" height="70" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="800" y="465" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="700" fill="#075985" text-anchor="middle">SearXNG Metasearch Engine</text>
+  <text x="800" y="485" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">Self-hosted local research API</text>
+  <path d="M 540 390 L 680 465" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Firecrawl -->
+  <rect x="680" y="520" width="240" height="70" rx="8" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="800" y="555" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="700" fill="#581c87" text-anchor="middle">Firecrawl Extractor</text>
+  <text x="800" y="575" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">LLM-optimized web scraping</text>
+  <path d="M 540 410 L 680 555" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Ollama -->
+  <rect x="680" y="610" width="240" height="70" rx="8" fill="#faf5ff" stroke="#5b21b6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="800" y="645" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="700" fill="#4c1d95" text-anchor="middle">Local Ollama LLM Engine</text>
+  <text x="800" y="665" font-size="10" font-family="system-ui, -apple-system, sans-serif" fill="#64748b" text-anchor="middle">qwen2.5:14b local GPU inference</text>
+  <path d="M 540 430 L 680 645" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+</svg>
